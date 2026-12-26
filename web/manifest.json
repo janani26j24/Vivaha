@@ -1,0 +1,11 @@
+{
+    "name": "Vivaha — Wedding Customs",
+    "short_name": "Vivaha",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FFF8F5",
+    "theme_color": "#9B1B4B",
+    "description": "Learn wedding customs, rituals and etiquette from cultures around the world, offline.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false
+}
