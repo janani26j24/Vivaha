@@ -1,174 +1,117 @@
 # Vivaha — Wedding Customs
 
-**Vivaha** (Sanskrit for "marriage") is an offline-first Flutter app for learning wedding customs, rituals and etiquette from cultures around the world. It is made for couples planning a wedding, guests preparing to attend one, students, and anyone curious about how different communities celebrate marriage.
-
-The name of the app is **Vivaha**, the Flutter package is `vivaha`, and the bundle ID uses the `com.example.vivaha` org prefix until you set your own.
-
----
-
-## What the app does
-
-| Tab | What you can do |
-|---|---|
-| **Learn** | See a daily "custom of the day", continue with customs you have not marked as learned yet, jump into categories, and track your learning streak. |
-| **Explore** | Search all customs by title, culture, region or summary, and filter by region and category. |
-| **Custom detail** | Read what a custom means, how it is practiced, and how to take part respectfully. Bookmark it, mark it as learned, or jump to related customs. |
-| **Quiz** | Choose a region (or all regions), answer up to 5 multiple-choice questions with an explanation after every answer, then review your answers. |
-| **Progress** | See customs learned, bookmarks, day streak, best quiz score, saved customs and recent quiz attempts. Reset progress when you want a fresh start. |
-
-- Material 3 design with light and dark themes (follows the system by default; the app bar button cycles system → light → dark).
-- No login, no network calls, no ads. All lessons are bundled in the app; all progress stays on the device.
-- 32 customs from 7 regions and 26 quiz questions.
-
----
-
-## Content coverage
-
-| Region | Customs | Examples |
-|---|---|---|
-| South Asia | 5 | Haldi Ceremony, Mehndi, Saptapadi, Anand Karaj & the Four Laavan, Baraat |
-| East Asia | 5 | Chinese Tea Ceremony, Door Games, Double Happiness Symbol, SanSanKudo, Paebaek |
-| Middle East & Central Asia | 7 | Nikah, Sofreh Aghd, Kalleh Qand, Kina Gecesi, Chuppah, Breaking the Glass, Bedeken |
-| Europe | 5 | Handfasting, Quaich, Stefana, Something Old/New/Borrowed/Blue, Karavai |
-| Africa | 3 | Knocking Ceremony (Kokooko), Kente Cloth, Igba Nkwu |
-| Americas | 4 | Jumping the Broom, El Lazo, Las Arras, Unity Sand Ceremony |
-| Pacific | 3 | Maile Lei, Veil and Cord, Ngatu |
-
-Categories: Pre-wedding, Ceremony ritual, Attire & symbols, Feast & celebration, Gifts & blessings, Modern & interfaith.
-
-> Vivaha is an introduction to living traditions. Customs vary between families, regions and religious communities, and many couples blend or adapt them. Content is written to be respectful and informative, not prescriptive.
-
----
-
-## How it is built
-
-- **Framework:** Flutter with Material 3, targeting Android and web (`android`, `web`).
-- **State:** `AppState` (`ChangeNotifier`) holds learned customs, bookmarks, quiz history, the day streak and the theme mode. It is shared through `AppScope`, an `InheritedNotifier`, so there is no extra state-management package to learn.
-- **Persistence (offline-first):** `ProgressStore` abstracts storage. `SharedPreferencesStore` saves progress on the device with `shared_preferences`; `InMemoryProgressStore` is used by tests. Stored values are JSON strings and corrupt entries are ignored safely.
-- **Content:** Plain Dart lists in `lib/data/` (`kCustoms`, `kQuizQuestions`) compiled into the app, so everything works with no connection.
-- **Streak logic:** Marking a custom as learned or finishing a quiz counts as activity for the day. Consecutive days build the streak; missing a day resets it.
-- **Daily custom:** Deterministic rotation by calendar day, so everyone sees the same "custom of the day" and it changes each day.
-
-### Project structure
+**Vivaha** (Sanskrit for "marriage") is a learning app for wedding customs, rituals and etiquette from cultures around the world. The repository has two parts:
 
 ```text
-lib/
-  main.dart                     App entry: loads preferences and runs VivahaApp
-  app.dart                      AppScope (InheritedNotifier), VivahaApp, MaterialApp
-  data/
-    customs_data.dart           32 wedding customs + lookup by id
-    quiz_data.dart              26 quiz questions tied to customs
-  models/
-    custom.dart                 WeddingCustom, regions and categories
-    quiz_question.dart          QuizQuestion
-    quiz_result.dart            QuizResult with JSON support
-  screens/
-    home_shell.dart             App bar, theme switch, bottom navigation
-    learn_screen.dart           Learn tab
-    explore_screen.dart         Search + region/category filters
-    custom_detail_screen.dart   Lesson page
-    custom_list_screen.dart     Category / full list page
-    quiz_screen.dart            Quiz setup, questions, results, review
-    progress_screen.dart        Stats, saved customs, quiz history, reset
-  services/
-    app_state.dart              ChangeNotifier with persistence
-    progress_store.dart         ProgressStore, SharedPreferencesStore, InMemoryProgressStore
-  theme/
-    app_theme.dart              Material 3 light + dark ColorScheme
-  utils/
-    daily_custom.dart           Custom of the day
-    quiz_builder.dart           Region filtering and question picking
-    date_format.dart            Short date labels
-  widgets/
-    attempt_tile.dart           Quiz attempt row
-    category_badge.dart         Category pill
-    category_style.dart         Category icons and colours
-    custom_card.dart            Custom summary card
-    empty_state.dart            Empty / no-results placeholder
-    section_header.dart         Section title
-    stat_card.dart              Progress stat tile
-web/
-  index.html                    Web bootstrap page with splash
-  manifest.json                 Web app manifest
-test/
-  app_state_test.dart           Persistence, streak, reset, corrupt data
-  custom_content_test.dart      Content integrity (ids, regions, links)
-  daily_custom_test.dart        Daily rotation
-  quiz_logic_test.dart          Quiz bank integrity and picking
-  widget_test.dart              Learn, Explore, Detail, Quiz and theme flows
-apk/
-  README.md                     Where release binaries are copied (git-ignored)
-assets/screenshots/             Screenshots to be captured after first run
+Vivaha/
+  frontend/   Flutter app (Material 3, offline-first) — Android + web targets
+  backend/    Node.js + Express REST API and static host for the web build
 ```
 
-### On-device storage keys
+| Part | Stack | Docs |
+|---|---|---|
+| `frontend/` | Flutter 3.22+ / Dart 3.4+, `shared_preferences` | [`frontend/README.md`](frontend/README.md) |
+| `backend/` | Node.js 20+ (tested on 26), Express 5, zero-dependency JSON file store | this file |
 
-| Key | Contents |
-|---|---|
-| `learned_ids` | JSON list of custom ids marked as learned |
-| `bookmarked_ids` | JSON list of bookmarked custom ids |
-| `quiz_results` | JSON list of `{takenAt, score, total, region}` |
-| `streak` | Consecutive active days |
-| `last_active_day` | Last activity date (`YYYY-MM-DD`) |
-| `theme_mode` | `system`, `light` or `dark` |
+The Flutter app bundles all of its content and keeps progress on the device, so it works without the backend. The backend mirrors the same content as JSON over REST and serves the compiled Flutter web build at `/`.
 
 ---
 
-## Getting started
-
-Prerequisites: Flutter 3.22+ (Dart 3.4+) on your `PATH`, Chrome for the web preview, and the Android SDK for Android builds.
+## Backend
 
 ```powershell
-# from the repository root
-flutter --version
-
-# One-time: adds the android/ project and any missing platform files
-# (web/ and lib/ already exist and are kept)
-flutter create . --platforms=android,web
-
-flutter pub get
-flutter run -d chrome --web-port=8080   # web preview
-flutter run                              # Android device or emulator
+cd backend
+npm install
+npm start            # http://127.0.0.1:8080
+npm run dev          # same, restarting on file changes (node --watch)
+npm test             # node --test, 15 API tests
+npm run export-data  # regenerate src/data/*.json from frontend/lib/data/*.dart
 ```
 
-Quality checks:
+### Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8080` | Port the API listens on |
+| `HOST` | `127.0.0.1` | Interface to bind (use `0.0.0.0` to reach it from a phone on your network) |
+| `VIVAHA_PROGRESS_FILE` | `backend/storage/progress.json` | Where saved quiz results are persisted (git-ignored) |
+| `VIVAHA_FRONTEND_DIR` | `frontend/build/web` | Compiled web build to host statically |
+
+### Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/health` | Service status and content counts |
+| `GET` | `/api/meta` | Regions, categories and counts per region |
+| `GET` | `/api/customs` | All 32 customs. Optional filters: `region`, `category`, `q` (case-insensitive search). `region=All regions` / `category=All categories` mean no filter |
+| `GET` | `/api/customs/:id` | One custom with meaning, how it is practiced, etiquette and related ids (`404` if unknown) |
+| `GET` | `/api/quiz/questions` | Up to 5 shuffled questions. Optional `region`, `count` (1–20) |
+| `GET` | `/api/progress/quiz-results` | `{ summary: { attempts, bestPercent, averagePercent }, results: [...] }` newest first |
+| `POST` | `/api/progress/quiz-results` | Record `{ score, total, region? }`; returns `201` with `{ id, score, total, percent, region, completedAt }` |
+| `DELETE` | `/api/progress/quiz-results` | Clear saved results (`204`) |
+
+Errors are JSON: `{ "error": "..." }` with `400` for invalid input, `404` for unknown ids/routes and `413` for oversized bodies.
 
 ```powershell
-flutter analyze
-flutter test
+# examples
+Invoke-RestMethod http://127.0.0.1:8080/api/customs?region=Europe
+Invoke-RestMethod http://127.0.0.1:8080/api/quiz/questions?region=Pacific&count=2
+Invoke-RestMethod -Method Post http://127.0.0.1:8080/api/progress/quiz-results `
+  -ContentType 'application/json' -Body '{"score":4,"total":5,"region":"Europe"}'
 ```
 
-Release builds:
+### Static hosting
 
-```powershell
-flutter build apk --release
-Copy-Item build\app\outputs\flutter-apk\app-release.apk apk\vivaha-1.0.0.apk
+When `frontend/build/web` exists (create it with `flutter build web` inside `frontend/`), the backend serves it at `/` and falls back to `index.html` for client-side routes. Unknown `/api/*` paths still return JSON `404`s. Without a build, `/` returns a short plain-text note explaining how to build the frontend.
 
-flutter build appbundle --release
-Copy-Item build\app\outputs\bundle\release\app-release.aab apk\vivaha-1.0.0.aab
+### Source layout
+
+```text
+backend/
+  package.json
+  scripts/
+    export-data.mjs       Dart content -> JSON exporter with integrity checks
+  src/
+    server.js             Entry point: reads PORT/HOST, listens
+    app.js                createApp(): Express app factory (routes, static, errors)
+    catalog.js            Loads customs.json/quiz_questions.json, filtering helpers
+    quiz.js               Shuffled question picking
+    progress-store.js     ProgressStore: JSON file persistence, summary stats
+    routes/
+      customs.js          /api/customs
+      quiz.js             /api/quiz
+      progress.js         /api/progress
+    data/
+      customs.json        Generated from frontend/lib/data/customs_data.dart
+      quiz_questions.json Generated from frontend/lib/data/quiz_data.dart
+  test/
+    api.test.js           15 node:test cases covering all routes and static hosting
+  storage/                Runtime quiz results (git-ignored)
 ```
 
-Release binaries are written to `apk/` and are git-ignored.
+### Content data
+
+`src/data/*.json` is generated from the Dart data files in `frontend/lib/data/` by `npm run export-data`. That keeps the offline Flutter content and the API in sync from one source of truth; edit the Dart files, then re-run the exporter. The script checks duplicate ids, option counts, `correctIndex` bounds and related/custom references before writing.
 
 ---
 
 ## Verification status
 
-This repository was scaffolded on a machine that has Git and Node.js but **no Flutter or Dart SDK on PATH**, so the following have **not** been run yet and no screenshots exist yet:
+| Area | Status |
+|---|---|
+| Backend | `npm install` done; **15/15 tests pass** on Node v26.15.0 (`node --test`); server smoke-tested with `GET /api/health`, `/api/customs?region=Europe`, `/api/quiz/questions`, `/` |
+| Frontend | **Not verified**: this machine has no Flutter/Dart SDK, so `flutter pub get`, `flutter analyze`, `flutter test` and builds have not been run and `frontend/android/` is not generated |
+| Static hosting with a real build | Not exercised with a compiled Flutter bundle (no Flutter SDK); covered by tests with a placeholder `index.html` |
 
-- `flutter create . --platforms=android,web` (the `android/` folder is not generated yet)
-- `flutter pub get`
-- `flutter analyze`
-- `flutter test`
-- `flutter run` and release builds
+To finish the frontend setup on a machine with Flutter (see [`frontend/README.md`](frontend/README.md)):
 
-Everything that can be prepared without the SDK has been: application code, web bootstrap files, content, unit tests and widget tests. Once Flutter is installed, run the commands above; `android/` can be generated with `flutter create . --platforms=android,web` and all tests should be executed before shipping.
+```powershell
+cd frontend
+flutter create . --platforms=android,web
+flutter pub get
+flutter analyze
+flutter test
+flutter build web
+```
 
----
-
-## Ideas for later
-
-- More regions and customs, plus pronunciation clips for terms.
-- "Plan your wedding" checklist that combines customs from different traditions.
-- Optional cloud sync and text scaling/localisation.
-- Share a custom as an image card.
+Then start the backend and open `http://127.0.0.1:8080/`.

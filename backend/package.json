@@ -1,0 +1,20 @@
+{
+  "name": "vivaha-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "REST API and static host for the Vivaha wedding customs learning app",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/",
+    "export-data": "node scripts/export-data.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
