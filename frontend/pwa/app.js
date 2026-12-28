@@ -30,6 +30,7 @@ const ui = {
   quizSession: null,
   scenarioIndex: 0,
   scenarioChoice: null,
+  welcomeBanner: null,
 };
 
 function esc(value) {
@@ -1256,7 +1257,15 @@ function updateAuthControls() {
   headerLogoutBtn.hidden = !signedIn;
 }
 
+function timeGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
 function performLogout({ redirectTo = '#/login' } = {}) {
+  ui.welcomeBanner = null;
   clearSession();
   updateAuthControls();
   showToast('Logged out successfully.');
@@ -1749,6 +1758,7 @@ function renderLogin() {
         return;
       }
       saveSession(stored.email);
+      ui.welcomeBanner = { name: stored.name, email: stored.email };
       updateAuthControls();
       pwInput.value = '';
       showToast(`Welcome back, ${stored.name}!`);
@@ -1783,7 +1793,33 @@ function renderNotebook() {
     ? Math.round((state.learnedIds.length / bundle.counts.traditions) * 100)
     : 0;
 
+  const welcomeName = ui.welcomeBanner?.name || displayName;
+  const showWelcome = Boolean(isSignedIn && ui.welcomeBanner && ui.welcomeBanner.email === account.email);
+
   appEl.innerHTML = `
+    ${
+      showWelcome
+        ? `
+      <section class="welcome-banner" role="status" aria-live="polite">
+        <div class="welcome-banner-main">
+          <span class="welcome-badge" aria-hidden="true">${icon('spark')}</span>
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.2rem">${esc(timeGreeting())} · Login successful</p>
+            <h2>Welcome back, ${esc(welcomeName)}!</h2>
+            <p>
+              Great to see you again. You've learned <strong>${state.learnedIds.length} of ${bundle.counts.traditions}</strong> wedding traditions${state.streak > 0 ? ` and kept a <strong>${state.streak}-day streak</strong>` : ''}.
+            </p>
+          </div>
+        </div>
+        <div class="welcome-banner-actions">
+          <a class="btn btn-primary btn-sm" href="#/categories">Explore customs</a>
+          <a class="btn btn-secondary btn-sm" href="#/quiz">Take a quiz</a>
+          <button class="btn btn-secondary btn-sm" type="button" id="dismiss-welcome" aria-label="Dismiss welcome message">Dismiss</button>
+        </div>
+      </section>
+    `
+        : ''
+    }
     <section class="profile-hero">
       <div class="profile-hero-top">
         <div class="profile-identity">
@@ -1996,6 +2032,11 @@ function renderNotebook() {
     </div>
   `;
 
+  document.getElementById('dismiss-welcome')?.addEventListener('click', () => {
+    ui.welcomeBanner = null;
+    renderNotebook();
+  });
+
   const editForm = document.getElementById('profile-edit-form');
   document.getElementById('toggle-edit-profile').addEventListener('click', () => {
     editForm.hidden = !editForm.hidden;
@@ -2041,6 +2082,7 @@ function renderNotebook() {
 
   document.getElementById('remove-account')?.addEventListener('click', () => {
     if (!window.confirm('Remove the local account profile from this device?')) return;
+    ui.welcomeBanner = null;
     clearAccount();
     updateAuthControls();
     showToast('Local account removed.');
