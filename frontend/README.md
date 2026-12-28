@@ -4,7 +4,7 @@
 
 The name of the app is **Vivaha**, the Flutter package is `vivaha`, and the bundle ID uses the `com.example.vivaha` org prefix until you set your own.
 
-This Flutter app is the **frontend** of the monorepo and lives in `frontend/`. A companion Node.js + Express API lives in `../backend` and can also host the compiled web build; see the repository root `README.md`. The app itself is offline-first and does not call the API.
+This Flutter app lives in `frontend/` as an alternative native client. The default runnable app is an offline-first web PWA in `../web`, served by the companion Node.js + Express API in `../backend`; see the repository root `README.md`. The Flutter app bundles its own content and does not call the API.
 
 ---
 
@@ -151,13 +151,13 @@ flutter build appbundle --release
 Copy-Item build\app\outputs\bundle\release\app-release.aab apk\vivaha-1.0.0.aab
 ```
 
-Release binaries are written to `frontend/apk/` and are git-ignored. To serve the web build through the backend, run `flutter build web` here and then start the backend from `../backend`; it serves `frontend/build/web` at `/`.
+Release binaries are written to `frontend/apk/` and are git-ignored. To serve the Flutter web build through the backend instead of the default `../web` app, run `flutter build web` here, then start the backend with `VIVAHA_FRONTEND_DIR` pointing at `frontend/build/web`.
 
 ---
 
 ## Verification status
 
-This repository was scaffolded on a machine that has Git and Node.js but **no Flutter or Dart SDK on PATH**, so the following have **not** been run yet and no screenshots exist yet:
+This repository was scaffolded on a machine that has Git and Node.js but **no Flutter or Dart SDK on PATH**, so the following have **not** been run yet:
 
 - `flutter create . --platforms=android,web` (the `android/` folder is not generated yet)
 - `flutter pub get`

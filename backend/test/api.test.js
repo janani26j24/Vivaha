@@ -161,6 +161,16 @@ describe('customs API', () => {
 });
 
 describe('quiz API', () => {
+  it('returns the full question bank for offline caching', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await getJson(`${base}/api/quiz/bank`);
+      assert.equal(status, 200);
+      assert.equal(body.length, 26);
+      assert.equal(new Set(body.map((question) => question.id)).size, 26);
+      assert.ok(body.every((question) => question.options.length === 4));
+    });
+  });
+
   it('returns five unique questions by default', async () => {
     await withServer({}, async (base) => {
       const { status, body } = await getJson(`${base}/api/quiz/questions`);
@@ -311,19 +321,33 @@ describe('progress API', () => {
 });
 
 describe('static hosting', () => {
-  it('serves the Flutter web build with a single-page fallback when present', async () => {
+  it('serves the web app shell with a single-page fallback for routes', async () => {
     const frontendDir = tempFile('web');
-    fs.mkdirSync(frontendDir, { recursive: true });
+    fs.mkdirSync(path.join(frontendDir, 'assets'), { recursive: true });
     fs.writeFileSync(path.join(frontendDir, 'index.html'), '<html><body>Vivaha shell</body></html>');
+    fs.writeFileSync(path.join(frontendDir, 'sw.js'), '// service worker');
+    fs.writeFileSync(path.join(frontendDir, 'assets', 'app.js'), 'console.log("ok");');
 
     await withServer({ frontendDir }, async (base) => {
       const root = await fetch(`${base}/`);
       assert.equal(root.status, 200);
       assert.match(await root.text(), /Vivaha shell/);
 
-      const deepLink = await fetch(`${base}/some/client/route`);
-      assert.equal(deepLink.status, 200);
-      assert.match(await deepLink.text(), /Vivaha shell/);
+      const asset = await fetch(`${base}/assets/app.js`);
+      assert.equal(asset.status, 200);
+      assert.match(await asset.text(), /console\.log/);
+
+      const worker = await fetch(`${base}/sw.js`);
+      assert.equal(worker.status, 200);
+      assert.equal(worker.headers.get('cache-control'), 'no-cache');
+
+      for (const route of ['/explore', '/custom/haldi', '/quiz?region=Europe']) {
+        const deepLink = await fetch(`${base}${route}`, {
+          headers: { accept: 'text/html' },
+        });
+        assert.equal(deepLink.status, 200, `expected shell for ${route}`);
+        assert.match(await deepLink.text(), /Vivaha shell/);
+      }
 
       const api = await getJson(`${base}/api/unknown`);
       assert.equal(api.status, 404);
@@ -334,13 +358,30 @@ describe('static hosting', () => {
     });
   });
 
-  it('explains how to build the frontend when no build exists', async () => {
-    await withServer({ frontendDir: path.join(tempRoot, 'missing-build') }, async (base) => {
+  it('returns 404 for missing static files instead of the app shell', async () => {
+    const frontendDir = tempFile('web');
+    fs.mkdirSync(path.join(frontendDir, 'assets'), { recursive: true });
+    fs.writeFileSync(path.join(frontendDir, 'index.html'), '<html><body>Vivaha shell</body></html>');
+
+    await withServer({ frontendDir }, async (base) => {
+      for (const missing of ['/assets/missing.js', '/missing.css', '/icons/missing.png']) {
+        const response = await fetch(`${base}${missing}`);
+        assert.equal(response.status, 404, `expected 404 for ${missing}`);
+        assert.doesNotMatch(await response.text(), /Vivaha shell/);
+      }
+    });
+  });
+
+  it('explains how to start the app when the web folder is missing', async () => {
+    await withServer({ frontendDir: path.join(tempRoot, 'missing-web') }, async (base) => {
       const root = await fetch(`${base}/`);
       assert.equal(root.status, 200);
       const text = await root.text();
       assert.match(text, /Vivaha API is running/);
-      assert.match(text, /flutter build web/);
+      assert.match(text, /npm start/);
+
+      const missing = await fetch(`${base}/explore`);
+      assert.equal(missing.status, 404);
     });
   });
 });

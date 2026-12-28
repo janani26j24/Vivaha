@@ -12,9 +12,14 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test test/",
+    "test:e2e": "node --test e2e/",
+    "screenshots": "node scripts/capture-screenshots.mjs",
     "export-data": "node scripts/export-data.mjs"
   },
   "dependencies": {
     "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

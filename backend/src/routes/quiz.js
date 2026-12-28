@@ -5,6 +5,10 @@ import { DEFAULT_QUIZ_COUNT, MAX_QUIZ_COUNT, pickQuestions } from '../quiz.js';
 export function createQuizRouter(catalog, { random = Math.random } = {}) {
   const router = Router();
 
+  router.get('/bank', (req, res) => {
+    res.json(catalog.quizQuestions);
+  });
+
   router.get('/questions', (req, res) => {
     const { region, count } = req.query;
     if (region !== undefined && typeof region !== 'string') {
