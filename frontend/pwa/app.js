@@ -9,6 +9,7 @@ const appEl = document.getElementById('app');
 const toastEl = document.getElementById('toast');
 const offlineChip = document.getElementById('offline-chip');
 const themeToggleBtn = document.getElementById('theme-toggle');
+const headerLogoutBtn = document.getElementById('header-logout');
 
 let bundle = null;
 let state = loadState();
@@ -1234,6 +1235,29 @@ function clearSession() {
   }
 }
 
+function isUserSignedIn() {
+  const account = loadAccount();
+  const session = loadSession();
+  return Boolean(account && session && session.email === account.email);
+}
+
+function updateAuthControls() {
+  if (!headerLogoutBtn) return;
+  const signedIn = isUserSignedIn();
+  headerLogoutBtn.hidden = !signedIn;
+}
+
+function performLogout({ redirectTo = '#/login' } = {}) {
+  clearSession();
+  updateAuthControls();
+  showToast('Logged out successfully.');
+  if (location.hash === redirectTo) {
+    route();
+  } else {
+    location.hash = redirectTo;
+  }
+}
+
 function fromBase64(b64) {
   const binary = atob(b64);
   const bytes = new Uint8Array(binary.length);
@@ -1518,6 +1542,7 @@ function renderRegister() {
       };
       localStorage.setItem(STORAGE_ACCOUNT, JSON.stringify(account));
       saveSession(email);
+      updateAuthControls();
       pwInput.value = '';
       showToast('Account created locally!');
       renderRegisterSuccess(account);
@@ -1582,8 +1607,9 @@ function renderLogin() {
         `
             : isSignedIn
               ? `
-          <div class="feedback-box ok" style="margin-bottom:1.15rem">
-            You're already signed in as <strong>${esc(account.name)}</strong> (${esc(account.email)}).
+          <div class="feedback-box ok signed-in-banner" style="margin-bottom:1.15rem">
+            <span>You're already signed in as <strong>${esc(account.name)}</strong> (${esc(account.email)}).</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="login-banner-logout">${icon('logout')} Log out</button>
           </div>
         `
               : ''
@@ -1651,6 +1677,10 @@ function renderLogin() {
     else input.removeAttribute('aria-invalid');
   }
 
+  document.getElementById('login-banner-logout')?.addEventListener('click', () => {
+    performLogout({ redirectTo: '#/login' });
+  });
+
   pwToggle.addEventListener('click', () => {
     const showing = pwInput.type === 'text';
     pwInput.type = showing ? 'password' : 'text';
@@ -1710,6 +1740,7 @@ function renderLogin() {
         return;
       }
       saveSession(stored.email);
+      updateAuthControls();
       pwInput.value = '';
       showToast(`Welcome back, ${stored.name}!`);
       location.hash = '#/profile';
@@ -1760,7 +1791,7 @@ function renderNotebook() {
         <div class="hero-actions">
           ${
             isSignedIn
-              ? '<button class="btn btn-secondary btn-sm" type="button" id="sign-out-btn">Sign out</button>'
+              ? `<button class="btn btn-secondary btn-sm" type="button" id="sign-out-btn">${icon('logout')} Log out</button>`
               : '<a class="btn btn-primary btn-sm" href="#/login">Sign in</a>'
           }
           <a class="btn btn-secondary btn-sm" href="#/register">Register different</a>
@@ -1910,14 +1941,13 @@ function renderNotebook() {
   });
 
   document.getElementById('sign-out-btn')?.addEventListener('click', () => {
-    clearSession();
-    showToast('Signed out.');
-    renderNotebook();
+    performLogout({ redirectTo: '#/profile' });
   });
 
   document.getElementById('remove-account')?.addEventListener('click', () => {
     if (!window.confirm('Remove the local account profile from this device?')) return;
     clearAccount();
+    updateAuthControls();
     showToast('Local account removed.');
     renderNotebook();
   });
@@ -1985,6 +2015,7 @@ async function fetchBundle() {
 async function bootstrap() {
   applyTheme();
   updateOnlineBadge();
+  updateAuthControls();
   try {
     bundle = await fetchBundle();
     route();
@@ -1993,6 +2024,10 @@ async function bootstrap() {
     renderError(`Unable to load wedding customs data (${err.message}).`);
   }
 }
+
+headerLogoutBtn?.addEventListener('click', () => {
+  performLogout({ redirectTo: '#/login' });
+});
 
 themeToggleBtn.addEventListener('click', () => {
   const current = resolveTheme(state.theme);
