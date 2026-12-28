@@ -25,7 +25,8 @@ frontend/
 - `#/traditions/:id` — **Lesson Detail** (pronunciation, steps, symbols, guest etiquette, personal study note)
 - `#/compare` — **Compare** (side-by-side comparison with shared theme detection)
 - `#/quiz` (alias `#/practice`) — **Quiz** (Knowledge Quiz & Guest Etiquette Scenarios)
-- `#/profile` (alias `#/notebook`) — **Profile** (stats, streak, badges, bookmarks, notes, quiz history, theme, export/reset)
+- `#/profile` (alias `#/notebook`) — **Profile** (local account card, stats, streak, badges, bookmarks, notes, quiz history, theme, export/reset)
+- `#/register` — **Register** (local name, email, and password form with inline validation, strength meter, and PBKDF2-SHA-256 hashing)
 
 ## Running & Checking
 

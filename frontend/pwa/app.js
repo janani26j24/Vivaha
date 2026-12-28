@@ -1,6 +1,8 @@
 const STORAGE_STATE = 'knotlore.state.v1';
 const STORAGE_BUNDLE = 'knotlore.bundle.v1';
 const STORAGE_DEVICE = 'knotlore.device.v1';
+const STORAGE_ACCOUNT = 'knotlore.account.v1';
+const PBKDF2_ITERATIONS = 150000;
 
 const appEl = document.getElementById('app');
 const toastEl = document.getElementById('toast');
@@ -1181,8 +1183,301 @@ function renderPractice() {
   else renderQuizTab(host);
 }
 
+function loadAccount() {
+  try {
+    const raw = localStorage.getItem(STORAGE_ACCOUNT);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.name && parsed.email ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function clearAccount() {
+  try {
+    localStorage.removeItem(STORAGE_ACCOUNT);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function evaluatePassword(pw) {
+  let score = 0;
+  if (pw.length >= 8) score += 1;
+  if (pw.length >= 12) score += 1;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score += 1;
+  if (/\d/.test(pw)) score += 1;
+  if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+
+  if (!pw) return { score: 0, label: 'Enter a password', tone: '' };
+  if (pw.length < 8) return { score: 1, label: 'Too short (min 8 chars)', tone: 'weak' };
+  if (score <= 2) return { score: 2, label: 'Fair', tone: 'fair' };
+  if (score <= 3) return { score: 3, label: 'Good', tone: 'good' };
+  return { score: 4, label: 'Strong', tone: 'strong' };
+}
+
+function toBase64(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+
+async function hashPasswordPBKDF2(password) {
+  if (!window.crypto || !window.crypto.subtle) {
+    throw new Error('Secure password hashing requires localhost or HTTPS.');
+  }
+  const encoder = new TextEncoder();
+  const salt = new Uint8Array(16);
+  window.crypto.getRandomValues(salt);
+  const keyMaterial = await window.crypto.subtle.importKey(
+    'raw',
+    encoder.encode(password),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveBits'],
+  );
+  const bits = await window.crypto.subtle.deriveBits(
+    {
+      name: 'PBKDF2',
+      salt,
+      iterations: PBKDF2_ITERATIONS,
+      hash: 'SHA-256',
+    },
+    keyMaterial,
+    256,
+  );
+  return {
+    algorithm: 'PBKDF2-SHA-256',
+    iterations: PBKDF2_ITERATIONS,
+    salt: toBase64(salt),
+    passwordHash: toBase64(new Uint8Array(bits)),
+  };
+}
+
+function initialsOf(name) {
+  return String(name || 'KL')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'KL';
+}
+
+function renderRegister() {
+  setActiveNav('profile');
+  const existing = loadAccount();
+
+  appEl.innerHTML = `
+    <a class="back-link" href="#/profile">${icon('arrow-left')} Back to Profile</a>
+
+    <section class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-header">
+          <p class="eyebrow">Local Account</p>
+          <h1>Create your account</h1>
+          <p class="auth-sub">
+            Save your personal KnotLore profile on this device. Your password is hashed locally with
+            PBKDF2-SHA-256 and never leaves your browser.
+          </p>
+        </div>
+
+        ${
+          existing
+            ? `
+          <div class="nuance-box" style="margin-bottom:1.1rem">
+            Currently registered as <strong>${esc(existing.name)}</strong> (${esc(existing.email)}).
+            Submitting this form replaces the local profile on this device.
+          </div>
+        `
+            : ''
+        }
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="reg-name">Full Name</label>
+            <input
+              id="reg-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="e.g. Janani R."
+              value=""
+              required
+            />
+            <span class="field-error" id="err-name" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email Address</label>
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+            <span class="field-error" id="err-email" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="password-wrap">
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="At least 8 characters"
+                required
+              />
+              <button type="button" class="pw-toggle" id="toggle-pw" aria-label="Show password">Show</button>
+            </div>
+            <div class="strength-meter" aria-hidden="true">
+              <div class="strength-bar" id="pw-bar"></div>
+            </div>
+            <div class="strength-row">
+              <span class="strength-label" id="pw-label">Enter a password</span>
+              <span class="field-error" id="err-password" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field-error" id="err-form" role="alert" style="margin-bottom:0.75rem"></div>
+
+          <div class="hero-actions" style="margin-top:0.4rem">
+            <button type="submit" class="btn btn-primary" id="reg-submit" style="flex:1">Create account</button>
+            <a class="btn btn-secondary" href="#/profile">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  `;
+
+  const form = document.getElementById('register-form');
+  const nameInput = document.getElementById('reg-name');
+  const emailInput = document.getElementById('reg-email');
+  const pwInput = document.getElementById('reg-password');
+  const pwToggle = document.getElementById('toggle-pw');
+  const pwBar = document.getElementById('pw-bar');
+  const pwLabel = document.getElementById('pw-label');
+  const submitBtn = document.getElementById('reg-submit');
+  const errName = document.getElementById('err-name');
+  const errEmail = document.getElementById('err-email');
+  const errPw = document.getElementById('err-password');
+  const errForm = document.getElementById('err-form');
+
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setFieldError(input, errEl, msg) {
+    errEl.textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  pwToggle.addEventListener('click', () => {
+    const showing = pwInput.type === 'text';
+    pwInput.type = showing ? 'password' : 'text';
+    pwToggle.textContent = showing ? 'Show' : 'Hide';
+    pwToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  });
+
+  pwInput.addEventListener('input', () => {
+    const result = evaluatePassword(pwInput.value);
+    pwBar.dataset.tone = result.tone;
+    pwBar.style.width = `${(result.score / 4) * 100}%`;
+    pwLabel.textContent = result.label;
+    if (errPw.textContent) setFieldError(pwInput, errPw, '');
+  });
+
+  nameInput.addEventListener('input', () => {
+    if (errName.textContent) setFieldError(nameInput, errName, '');
+  });
+
+  emailInput.addEventListener('input', () => {
+    if (errEmail.textContent) setFieldError(emailInput, errEmail, '');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errForm.textContent = '';
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
+    const password = pwInput.value;
+
+    let valid = true;
+    if (name.length < 2) {
+      setFieldError(nameInput, errName, 'Please enter at least 2 characters.');
+      valid = false;
+    } else {
+      setFieldError(nameInput, errName, '');
+    }
+
+    if (!emailRe.test(email)) {
+      setFieldError(emailInput, errEmail, 'Please enter a valid email address.');
+      valid = false;
+    } else {
+      setFieldError(emailInput, errEmail, '');
+    }
+
+    if (password.length < 8) {
+      setFieldError(pwInput, errPw, 'Use at least 8 characters.');
+      valid = false;
+    } else {
+      setFieldError(pwInput, errPw, '');
+    }
+
+    if (!valid) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Securing profile…';
+    try {
+      const hashed = await hashPasswordPBKDF2(password);
+      const account = {
+        name,
+        email,
+        createdAt: todayKey(),
+        ...hashed,
+      };
+      localStorage.setItem(STORAGE_ACCOUNT, JSON.stringify(account));
+      pwInput.value = '';
+      showToast('Account created locally!');
+      renderRegisterSuccess(account);
+    } catch (err) {
+      errForm.textContent = err.message || 'Unable to save your local account.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Create account';
+    }
+  });
+}
+
+function renderRegisterSuccess(account) {
+  setActiveNav('profile');
+  appEl.innerHTML = `
+    <section class="auth-shell">
+      <div class="auth-card" style="text-align:center">
+        <div class="account-avatar account-avatar-lg">${esc(initialsOf(account.name))}</div>
+        <p class="eyebrow">Profile Ready</p>
+        <h1>Welcome, ${esc(account.name)}!</h1>
+        <p class="auth-sub">
+          Your local account (<strong>${esc(account.email)}</strong>) is saved securely on this device
+          with ${esc(account.algorithm)} (${Number(account.iterations).toLocaleString()} iterations).
+        </p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="#/profile">Go to Profile</a>
+          <a class="btn btn-secondary" href="#/categories">Explore Categories</a>
+          <button class="btn btn-secondary btn-sm" type="button" id="register-another">Register another</button>
+        </div>
+      </div>
+    </section>
+  `;
+  document.getElementById('register-another').addEventListener('click', () => renderRegister());
+}
+
 function renderNotebook() {
   setActiveNav('profile');
+  const account = loadAccount();
   const badges = computeBadges();
   const savedItems = state.bookmarkedIds.map(getTradition).filter(Boolean);
   const noteEntries = Object.entries(state.notes)
@@ -1193,7 +1488,7 @@ function renderNotebook() {
   appEl.innerHTML = `
     <div class="section-header" style="margin-top:0.2rem">
       <div>
-        <p class="eyebrow">Personal Notebook</p>
+        <p class="eyebrow">Profile & Notebook</p>
         <h1>Your learning journey</h1>
         <p>Progress stays on your device first. Status: <strong>${esc(syncStatus)}</strong></p>
       </div>
@@ -1202,6 +1497,32 @@ function renderNotebook() {
         <button class="btn btn-danger btn-sm" type="button" id="reset-progress">Reset progress</button>
       </div>
     </div>
+
+    <section class="panel account-card">
+      ${
+        account
+          ? `
+        <div class="account-info">
+          <div class="account-avatar">${esc(initialsOf(account.name))}</div>
+          <div>
+            <strong>${esc(account.name)}</strong>
+            <span>${esc(account.email)} · Joined ${esc(account.createdAt)}</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-secondary btn-sm" href="#/register">Register different account</a>
+          <button class="btn btn-danger btn-sm" type="button" id="remove-account">Remove account</button>
+        </div>
+      `
+          : `
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1.12rem; display:block;">Create a local profile</strong>
+          <span style="color:var(--ink-muted); font-size:0.9rem;">Add your name, email, and password to personalize your KnotLore profile on this device.</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#/register">${icon('user')} Register account</a>
+      `
+      }
+    </section>
 
     <div class="stat-grid">
       <div class="stat-card">
@@ -1332,6 +1653,13 @@ function renderNotebook() {
     showToast('Notebook exported as JSON.');
   });
 
+  document.getElementById('remove-account')?.addEventListener('click', () => {
+    if (!window.confirm('Remove the local account profile from this device?')) return;
+    clearAccount();
+    showToast('Local account removed.');
+    renderNotebook();
+  });
+
   document.getElementById('reset-progress').addEventListener('click', () => {
     if (!window.confirm('Reset all learned customs, bookmarks, notes, and quiz history?')) return;
     const keptTheme = state.theme;
@@ -1359,6 +1687,8 @@ function route() {
   } else if (hash === '#/quiz' || hash === '#/practice') {
     if (hash === '#/quiz') ui.practiceTab = 'quiz';
     renderPractice();
+  } else if (hash === '#/register') {
+    renderRegister();
   } else if (hash === '#/profile' || hash === '#/notebook') {
     renderNotebook();
   } else {
