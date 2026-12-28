@@ -190,5 +190,29 @@
         "feedback": "No choreography expertise needed—the Hora is famously forgiving and all about joyful energy!"
       }
     ]
+  },
+  {
+    "id": "sc-hindu-mandap",
+    "traditionId": "ganesh-puja",
+    "regionId": "south-asia",
+    "title": "Joining a Hindu Wedding Ceremony",
+    "prompt": "You’re seated near the decorated wedding pavilion (mandap) as Ganesh Puja begins and the priest hands around prasad sweets.",
+    "options": [
+      {
+        "label": "Walk onto the mandap platform in your outdoor shoes to get a closer selfie.",
+        "verdict": "tricky",
+        "feedback": "The mandap is a sacred prayer space—always remove shoes if invited closer and stay respectfully in guest seating."
+      },
+      {
+        "label": "Keep your shoes off near the prayer area, stay calm during chants, and accept prasad warmly with your right or both hands.",
+        "verdict": "best",
+        "feedback": "Gracious and respectful! Following those small gestures shows genuine warmth toward the host family and their traditions."
+      },
+      {
+        "label": "Decline the sweet loudly and start a phone call while the mantras are chanted.",
+        "verdict": "tricky",
+        "feedback": "If you have dietary restrictions you can decline quietly and politely—and always silence phones during sacred prayers."
+      }
+    ]
   }
 ]

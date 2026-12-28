@@ -1078,5 +1078,288 @@
       "polterabend"
     ],
     "categoryId": "feasts-homecomings"
+  },
+  {
+    "id": "ganesh-puja",
+    "title": "Ganesh Puja (Opening Invocation)",
+    "origin": "India & Nepal (Hindu traditions)",
+    "regionId": "south-asia",
+    "stageId": "pre-wedding",
+    "categoryId": "blessings-cleansing",
+    "pronunciation": "guh-naysh poo-jah",
+    "literalMeaning": "Prayer to Lord Ganesha",
+    "duration": "20–40 minutes",
+    "summary": "Before wedding festivities begin, families pray to Lord Ganesha—remover of obstacles—inviting peace, wisdom, and smooth celebrations for both households.",
+    "meaning": "In Hindu tradition, every auspicious chapter starts by pausing in gratitude and clearing mental or practical hurdles so the marriage unfolds with harmony.",
+    "familyRole": "Parents, grandparents, and close relatives gather around a decorated altar with fresh flowers, oil lamps, betel leaves, and sweet modaks while a priest chants.",
+    "steps": [
+      "A small shrine is prepared with turmeric, vermilion, marigolds, coconut, and a clay lamp (diya).",
+      "The priest chants opening mantras inviting positive energy and honoring family ancestors.",
+      "Parents place sacred red threads (kalava) around wrists as a sign of blessing and protection.",
+      "Sweet prasad is shared among everyone present to begin the wedding week warmly."
+    ],
+    "symbols": [
+      {
+        "item": "Lit Diya (Oil Lamp)",
+        "meaning": "Clarity, warmth, and guiding light over the days ahead."
+      },
+      {
+        "item": "Coconut & Betel Leaf",
+        "meaning": "Humility, prosperity, and auspicious beginnings."
+      },
+      {
+        "item": "Sweet Modaks / Laddoos",
+        "meaning": "Wishes for sweetness and generous hospitality."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Remove footwear before stepping near the prayer space and accept prasad with your right hand (or both hands).",
+        "Dress neatly in bright, comfortable traditional or smart-casual attire."
+      ],
+      "avoid": [
+        "Avoid pointing the soles of your feet directly toward the altar or priest.",
+        "Avoid interrupting quiet Sanskrit invocations with loud phone calls."
+      ]
+    },
+    "nuance": "Often held separately at both homes the morning before the wedding; in South Indian weddings it is closely paired with Vratham and Kashi Yatra traditions.",
+    "relatedIds": [
+      "haldi-ceremony",
+      "saptapadi",
+      "kanyadaan"
+    ]
+  },
+  {
+    "id": "jaimala-varmala",
+    "title": "Jaimala / Varmala (Garland Exchange)",
+    "origin": "India & Nepal (Hindu traditions)",
+    "regionId": "south-asia",
+    "stageId": "ceremony",
+    "categoryId": "sacred-vows",
+    "pronunciation": "jai-mah-lah / var-mah-lah",
+    "literalMeaning": "Garland of victory / choice",
+    "duration": "10–20 minutes",
+    "summary": "Standing face to face beneath cheering relatives and drifting flower petals, the bride and groom place fragrant rose and marigold garlands around each other’s necks.",
+    "meaning": "Rooted in ancient swayamvara traditions of mutual consent, the garland exchange is the couple’s first public embrace—declaring joyful acceptance of one another.",
+    "familyRole": "Playful siblings and friends sometimes lift the groom or bride briefly on their shoulders for laughs, turning the sacred welcome into a crowd favorite.",
+    "steps": [
+      "Both partners walk toward the stage surrounded by music, lanterns, and loved ones.",
+      "Family members hand over lush garlands woven from fresh roses, jasmine, or marigolds.",
+      "After a moment of friendly teasing and cheers, each partner drapes a garland over the other.",
+      "Guests shower the smiling couple with fresh flower petals."
+    ],
+    "symbols": [
+      {
+        "item": "Fresh Flower Garlands",
+        "meaning": "Mutual affection, freshness, fragrance, and joyful acceptance."
+      },
+      {
+        "item": "Unbroken Circle of Flowers",
+        "meaning": "Two lives intertwined as equals in honor and care."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Stand ready to cheer, clap, and toss flower petals gently when invited.",
+        "Keep the aisle clear for photographers and elderly relatives seated near the stage."
+      ],
+      "avoid": [
+        "Avoid throwing heavy whole flowers or stems—stick to soft, loose petals."
+      ]
+    },
+    "nuance": "In Tamil Hindu weddings, the joyful garland exchange (maalai maatral) is performed three times as uncles hoist the bride and groom playfully.",
+    "relatedIds": [
+      "saptapadi",
+      "baraat-procession",
+      "mangalsutra-sindoor"
+    ]
+  },
+  {
+    "id": "kanyadaan",
+    "title": "Kanyadaan (Parents’ Blessing)",
+    "origin": "India & Nepal (Hindu traditions)",
+    "regionId": "south-asia",
+    "stageId": "ceremony",
+    "categoryId": "family-elders",
+    "pronunciation": "kun-yah-dahn",
+    "literalMeaning": "Honoring and entrusting the bride",
+    "duration": "15–20 minutes",
+    "summary": "An emotional ceremonial moment where parents place their daughter’s hand into her partner’s, bathed with sacred water and flowers while asking both to cherish each other.",
+    "meaning": "Today many couples frame kanyadaan as a heartfelt transfer of love, trust, and shared stewardship between two families rather than ownership—honoring decades of parental care.",
+    "familyRole": "The bride’s parents sit prominently at the mandap; a sibling or relative often pours sacred water over betel leaves and flowers while elders whisper blessings.",
+    "steps": [
+      "The bride’s parents wash or bless the couple’s hands in a brass plate as a sign of deep respect.",
+      "The bride’s palm is placed over the groom’s palm holding a coin, flowers, or betel leaf.",
+      "Sacred water is gently poured while the priest recites promises of love, friendship, and mutual care.",
+      "The groom solemnly vows to honor his partner in dharma (purpose), artha (prosperity), and kama (joy)."
+    ],
+    "symbols": [
+      {
+        "item": "Joined Palms & Sacred Water",
+        "meaning": "Trust, purity, transparency, and lifelong blessing."
+      },
+      {
+        "item": "Betel Leaf & Coin",
+        "meaning": "Enduring abundance, respect, and gratitude toward parents."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Keep conversations hushed—this is often the most tender, emotional moment for parents.",
+        "Respect couples who adapt or reinterpret the wording to reflect modern equality."
+      ],
+      "avoid": [
+        "Avoid crowding right beside the mandap steps with phones during the family blessing."
+      ]
+    },
+    "nuance": "Many contemporary Hindu couples perform a mutual blessing where both sets of parents exchange garlands and entrust both partners equally to one another.",
+    "relatedIds": [
+      "saptapadi",
+      "ganesh-puja",
+      "chinese-tea-ceremony"
+    ]
+  },
+  {
+    "id": "mangalsutra-sindoor",
+    "title": "Mangalsutra & Sindoor",
+    "origin": "India & Nepal (Hindu traditions)",
+    "regionId": "south-asia",
+    "stageId": "attire-symbols",
+    "categoryId": "attire-heirlooms",
+    "pronunciation": "mun-gul-soo-truh / sin-door",
+    "literalMeaning": "Auspicious thread & crimson vermilion",
+    "duration": "10 minutes",
+    "summary": "As part of the main ceremony, the groom ties a sacred gold-and-black-beaded necklace (mangalsutra or thaali) and applies a soft touch of red vermilion (sindoor) along the hair parting.",
+    "meaning": "The black beads traditionally ward off misfortune while the gold emblems express warmth, loyalty, and shared prosperity. Sindoor radiates vitality, love, and devotion.",
+    "familyRole": "Relatives hold auspicious rice or turmeric beside the couple; in South India the groom ties the first two knots and his sister lovingly ties the third knot as a seal of family unity.",
+    "steps": [
+      "A priest blesses the mangalsutra or turmeric-dipped thaali thread and passes it to elders for silent wishes.",
+      "Accompanied by rhythmic drums (nadaswaram and thavil in South India), the necklace is tied with three sacred knots.",
+      "A delicate pinch of crimson sindoor is applied gently with a gold ring or coin.",
+      "Guests throw auspicious rice and petals (akshata) shouting joyous blessings."
+    ],
+    "symbols": [
+      {
+        "item": "Three Sacred Knots",
+        "meaning": "Unity of thought, word, and action across a shared life."
+      },
+      {
+        "item": "Black & Gold Beads",
+        "meaning": "Protection paired with warmth, strength, and good fortune."
+      },
+      {
+        "item": "Crimson Sindoor",
+        "meaning": "Energy, devotion, and celebration of partnership."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Join the joyous shower of petals or turmeric rice at the exact cue of the music (getti melam).",
+        "Ask kindly before taking close-up photos of family heirloom thaalis or jewelry."
+      ],
+      "avoid": [
+        "Avoid assuming every married Hindu woman chooses to wear sindoor daily—personal expression varies widely."
+      ]
+    },
+    "nuance": "Shapes vary gorgeously by community: Maharashtrian vati pendants, Tamil and Malayalam thaali designs, Kashmiri athoor ear ornaments, and Bengali iron-and-coral bangles (shakha pola).",
+    "relatedIds": [
+      "saptapadi",
+      "jaimala-varmala",
+      "red-silk-attire"
+    ]
+  },
+  {
+    "id": "sangeet-night",
+    "title": "Sangeet (Musical Evening)",
+    "origin": "North India & global Hindu diaspora",
+    "regionId": "south-asia",
+    "stageId": "feast-music",
+    "categoryId": "music-processions",
+    "pronunciation": "sun-geet",
+    "literalMeaning": "Sung together",
+    "duration": "3–5 hours",
+    "summary": "An exuberant pre-wedding night of folk singing, family comedy skits, choreographed Bollywood dances, sparkling outfits, and overflowing feasts uniting both sides.",
+    "meaning": "Originally intimate evenings where women sang folk songs teasing both families with warmth, the modern sangeet melts every barrier so guests from both sides become friends before the vows.",
+    "familyRole": "Grandparents, parents, cousins, and college friends rehearse for weeks to surprise the couple with heartfelt dance medleys and playful skits.",
+    "steps": [
+      "Guests arrive in glittering lehengas, kurtas, sarees, or festive fusion attire.",
+      "An emcee introduces dance performances alternating between the bride’s and groom’s families.",
+      "The couple shares a celebratory duet, followed by an open dance floor for every guest.",
+      "Live street-food counters, sweets, and late-night chai keep spirits soaring."
+    ],
+    "symbols": [
+      {
+        "item": "Shared Stage & Music",
+        "meaning": "Dissolving formality so two extended families celebrate as one."
+      },
+      {
+        "item": "Dholak & Folk Songs",
+        "meaning": "Oral storytelling passed affectionately across generations."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Wear outfits you can move comfortably in—and pack light flats if you plan to dance!",
+        "Cheer loudly for every performer, from shy uncles to energetic kids."
+      ],
+      "avoid": [
+        "Avoid leaving early right after dinner; the open dance floor is often the highlight of the night."
+      ]
+    },
+    "nuance": "Today many Hindu weddings combine the Mehendi and Sangeet into a single vibrant afternoon-to-evening garden party.",
+    "relatedIds": [
+      "mehendi-night",
+      "baraat-procession",
+      "hora-chair-dance"
+    ]
+  },
+  {
+    "id": "vidaai-griha-pravesh",
+    "title": "Vidaai & Griha Pravesh",
+    "origin": "India & Nepal (Hindu traditions)",
+    "regionId": "south-asia",
+    "stageId": "post-wedding",
+    "categoryId": "feasts-homecomings",
+    "pronunciation": "vih-dye / gree-huh pruh-vaysh",
+    "literalMeaning": "Farewell & entering the new home",
+    "duration": "30–60 minutes",
+    "summary": "At the close of the wedding, the bride tosses puffed rice backward toward her parents’ home in gratitude (vidaai), then gently steps into her new home by tipping a rice vessel and leaving delicate vermilion footprints (griha pravesh).",
+    "meaning": "These paired threshold rituals honor the sorrow and love of leaving a childhood home while blessing the new household with abundance, warmth, and Goddess Lakshmi’s grace.",
+    "familyRole": "The bride’s parents and siblings embrace her tearfully at vidaai; at the new doorway, the groom’s mother performs aarti, places a brass vessel of rice, and welcomes both partners warmly.",
+    "steps": [
+      "During vidaai, the bride walks backward slowly tossing handfuls of puffed rice (kheel) over her shoulders.",
+      "Close family offers embraces, blessings, and lighthearted songs as the couple departs.",
+      "At the new home’s threshold, the mother-in-law performs a welcoming lamp aarti.",
+      "The bride gently nudges a rice-filled vessel (kalash) inward with her right foot and steps across red alta water onto white cloth, followed by playful ring-finding games."
+    ],
+    "symbols": [
+      {
+        "item": "Tossed Puffed Rice",
+        "meaning": "Thanking parents for lifelong care and wishing them lasting prosperity."
+      },
+      {
+        "item": "Tipped Rice Kalash",
+        "meaning": "Bringing nourishment, luck, and abundance into the new home."
+      },
+      {
+        "item": "Crimson Alta Footprints",
+        "meaning": "Blessing the threshold as a welcoming home of warmth and grace."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Offer tissues, warm smiles, and quiet space during emotional family goodbyes.",
+        "Cheer playfully if invited to watch post-arrival games like searching for a ring in milky water."
+      ],
+      "avoid": [
+        "Avoid rushing the couple out the door before elders finish parting blessings."
+      ]
+    },
+    "nuance": "Modern couples moving into their own shared home increasingly perform griha pravesh together with both sets of parents celebrating side by side.",
+    "relatedIds": [
+      "bread-and-salt",
+      "ethiopian-melse",
+      "kanyadaan"
+    ]
   }
 ]

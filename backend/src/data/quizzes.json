@@ -250,5 +250,47 @@
     ],
     "answerIndex": 1,
     "explanation": "The unbroken circle celebrates equality and wraps the couple in collective love before hoisting them on chairs."
+  },
+  {
+    "id": "q-jaimala-meaning",
+    "regionId": "south-asia",
+    "traditionId": "jaimala-varmala",
+    "question": "What does the joyful Jaimala / Varmala garland exchange represent in a Hindu wedding?",
+    "options": [
+      "The end of the wedding reception feast",
+      "Mutual choice, welcome, and joyful acceptance of one another",
+      "Predicting the weather for the next harvest",
+      "Saying farewell to the wedding musicians"
+    ],
+    "answerIndex": 1,
+    "explanation": "Rooted in ancient swayamvara traditions, placing fresh garlands around each other’s necks publicly celebrates mutual consent and affection."
+  },
+  {
+    "id": "q-mangalsutra-knots",
+    "regionId": "south-asia",
+    "traditionId": "mangalsutra-sindoor",
+    "question": "In many Hindu ceremonies, why is the sacred mangalsutra or thaali tied with three knots?",
+    "options": [
+      "To make room for extra silver bells",
+      "To symbolize unity of thought, word, and action in marriage",
+      "To count the number of cities visited by the couple",
+      "To honor three different dance songs"
+    ],
+    "answerIndex": 1,
+    "explanation": "The three sacred knots honor harmony in mind, speech, and deed—and in South India, the groom’s sister often ties the final knot."
+  },
+  {
+    "id": "q-vidaai-rice",
+    "regionId": "south-asia",
+    "traditionId": "vidaai-griha-pravesh",
+    "question": "Why does the bride toss puffed rice backward toward her family’s home during Vidaai?",
+    "options": [
+      "To show gratitude for her parents’ care and wish them lasting prosperity",
+      "To challenge the groom to catch the most grains",
+      "To feed local pigeons as a timed game",
+      "To signal the DJ to begin the Sangeet"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tossing puffed rice (kheel) expresses deep thanks to the bride’s parents and asks that abundance remain in their home."
   }
 ]
