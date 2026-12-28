@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '..', '..');
-const customsSource = path.join(repoRoot, 'frontend', 'lib', 'data', 'customs_data.dart');
-const quizSource = path.join(repoRoot, 'frontend', 'lib', 'data', 'quiz_data.dart');
+const customsSource = path.join(repoRoot, 'frontend', 'flutter', 'lib', 'data', 'customs_data.dart');
+const quizSource = path.join(repoRoot, 'frontend', 'flutter', 'lib', 'data', 'quiz_data.dart');
 const outDir = path.resolve(here, '..', 'src', 'data');
 
 function fail(message) {

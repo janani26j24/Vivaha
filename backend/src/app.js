@@ -12,7 +12,7 @@ import { createProgressRouter } from './routes/progress.js';
 const backendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(backendRoot, '..');
 
-export const defaultWebDir = path.resolve(repoRoot, 'web');
+export const defaultWebDir = path.resolve(repoRoot, 'frontend', 'pwa');
 export const defaultProgressFile = path.resolve(backendRoot, 'storage', 'progress.json');
 
 export function createApp(options = {}) {

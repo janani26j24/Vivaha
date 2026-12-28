@@ -2,20 +2,22 @@
 
 **Vivaha** (Sanskrit for "marriage") is a learning app for wedding customs, rituals and etiquette from cultures around the world. It is made for couples planning a wedding, guests preparing to attend one, students, and anyone curious about how different communities celebrate marriage.
 
-The project ships a complete, installable web app plus a REST API, with a Flutter client kept alongside for native builds:
+The project is split into a `frontend/` and a `backend/`, with screenshots and root scripts at the top level:
 
 ```text
 Vivaha/
-  web/        Installable offline-first PWA (HTML, CSS, vanilla JS — no build step)
-  backend/    Node.js + Express REST API, JSON progress store, static host for web/
-  frontend/   Flutter app source (Android + web targets; requires the Flutter SDK)
-  assets/     Captured app screenshots in assets/screenshots/
+  frontend/
+    pwa/        Installable offline-first web app (HTML, CSS, vanilla JS — no build step)
+    flutter/    Optional Flutter client for Android and web (requires the Flutter SDK)
+  backend/      Node.js + Express REST API, JSON progress store, static host for frontend/pwa/
+  assets/       Captured app screenshots in assets/screenshots/
+  package.json  Root scripts: start, dev, test, test:e2e, screenshots, export-data
 ```
 
 | Part | Stack | Docs |
 |---|---|---|
-| `web/` + `backend/` | Node.js 20+ (tested on 26), Express 5, service worker + localStorage | this file |
-| `frontend/` | Flutter 3.22+ / Dart 3.4+, `shared_preferences` | [`frontend/README.md`](frontend/README.md) |
+| `frontend/pwa/` + `backend/` | Node.js 20+ (tested on 26), Express 5, service worker + localStorage | this file, [`frontend/README.md`](frontend/README.md), [`backend/README.md`](backend/README.md) |
+| `frontend/flutter/` | Flutter 3.22+ / Dart 3.4+, `shared_preferences` | [`frontend/flutter/README.md`](frontend/flutter/README.md) |
 
 ---
 
@@ -56,7 +58,7 @@ Open `http://127.0.0.1:8080/` in a browser. The API shares the same origin, so n
 | `npm test` | Run the 17 API and static-hosting tests (`node --test`) |
 | `npm run test:e2e` | Run the 7 Playwright browser tests (needs Chrome or Edge installed) |
 | `npm run screenshots` | Recapture the six screenshots in `assets/screenshots/` |
-| `npm run export-data` | Regenerate `backend/src/data/*.json` from `frontend/lib/data/*.dart` |
+| `npm run export-data` | Regenerate `backend/src/data/*.json` from `frontend/flutter/lib/data/*.dart` |
 
 ### Configuration
 
@@ -64,7 +66,7 @@ Open `http://127.0.0.1:8080/` in a browser. The API shares the same origin, so n
 |---|---|---|
 | `PORT` | `8080` | Port the server listens on |
 | `HOST` | `127.0.0.1` | Interface to bind (use `0.0.0.0` to reach it from a phone on your network) |
-| `VIVAHA_WEB_DIR` | `web/` | Web app directory served at `/` |
+| `VIVAHA_WEB_DIR` | `frontend/pwa/` | Web app directory served at `/` |
 | `VIVAHA_FRONTEND_DIR` | — | Fallback web directory override (for example a Flutter web build) |
 | `VIVAHA_PROGRESS_FILE` | `backend/storage/progress.json` | Where saved quiz results are persisted (git-ignored) |
 | `CHROME_PATH` | auto-detected | Browser executable used by the test and screenshot scripts |
@@ -94,51 +96,56 @@ Invoke-RestMethod -Method Post http://127.0.0.1:8080/api/progress/quiz-results `
 
 ### Static hosting and offline behaviour
 
-- `web/` is served at `/`; extensionless GET requests accepting HTML fall back to `index.html` for client-side routes such as `/explore`, `/quiz` and `/customs/:id`.
+- `frontend/pwa/` is served at `/`; extensionless GET requests accepting HTML fall back to `index.html` for client-side routes such as `/explore`, `/quiz` and `/customs/:id`.
 - Missing static assets return a real `404` instead of the app shell.
-- `web/sw.js` is served with `Cache-Control: no-cache` so updates roll out; the service worker precaches the shell and icons and caches API responses for offline use.
+- `frontend/pwa/sw.js` is served with `Cache-Control: no-cache` so updates roll out; the service worker precaches the shell and icons and caches API responses for offline use.
 - Progress is kept in `localStorage` under `vivaha.progress.v1`. Quiz results can also sync to the backend, with the server store acting as a mirror.
 
 ### Source layout
 
 ```text
-web/
-  index.html            App shell, SVG icon sprite, inline theme bootstrap
-  styles.css            Responsive Material-inspired design system, light + dark
-  app.js                Router, views, state, progress store, API sync, service worker
-  sw.js                 Offline cache and navigation fallback
-  manifest.webmanifest  Installable PWA metadata and shortcuts
-  icons/                Favicon and 192/512 app icons
+frontend/
+  README.md               Frontend overview
+  pwa/                    Default web app
+    index.html            App shell, SVG icon sprite, inline theme bootstrap
+    styles.css            Responsive Material-inspired design system, light + dark
+    app.js                Router, views, state, progress store, API sync, service worker
+    sw.js                 Offline cache and navigation fallback
+    manifest.webmanifest  Installable PWA metadata and shortcuts
+    icons/                Favicon and 192/512 app icons
+  flutter/                Optional Flutter client
+    lib/, test/, web/, pubspec.yaml, README.md
 
 backend/
+  README.md               Backend overview
   src/
-    server.js           Entry point: reads PORT/HOST, listens
-    app.js              createApp(): Express app factory (routes, static, errors)
-    catalog.js          Loads customs.json / quiz_questions.json, filtering helpers
-    quiz.js             Shuffled question picking
-    progress-store.js   ProgressStore: JSON file persistence and summary stats
-    routes/             customs.js, quiz.js, progress.js
-    data/               Generated JSON content
-  test/api.test.js      17 node:test cases covering all routes and static hosting
-  e2e/app.test.mjs      7 Playwright flows across desktop, mobile and offline mode
+    server.js             Entry point: reads PORT/HOST, listens
+    app.js                createApp(): Express app factory (routes, static, errors)
+    catalog.js            Loads customs.json / quiz_questions.json, filtering helpers
+    quiz.js               Shuffled question picking
+    progress-store.js     ProgressStore: JSON file persistence and summary stats
+    routes/               customs.js, quiz.js, progress.js
+    data/                 Generated JSON content
+  test/api.test.js        17 node:test cases covering all routes and static hosting
+  e2e/app.test.mjs        7 Playwright flows across desktop, mobile and offline mode
   scripts/
-    export-data.mjs     Dart content -> JSON exporter with integrity checks
+    export-data.mjs       Dart content -> JSON exporter with integrity checks
     capture-screenshots.mjs  Real browser captures for assets/screenshots/
-  storage/              Runtime quiz results (git-ignored)
+  storage/                Runtime quiz results (git-ignored)
 ```
 
 ### Content data
 
-`backend/src/data/*.json` and `frontend/lib/data/*.dart` hold the same material. `npm run export-data` regenerates the JSON from the Dart files and checks duplicate ids, option counts, `correctIndex` bounds and related-custom references before writing. The web app loads content from the API at runtime and caches it for offline use.
+`backend/src/data/*.json` and `frontend/flutter/lib/data/*.dart` hold the same material. `npm run export-data` regenerates the JSON from the Dart files and checks duplicate ids, option counts, `correctIndex` bounds and related-custom references before writing. The web app loads content from the API at runtime and caches it for offline use.
 
 ---
 
 ## Flutter client
 
-`frontend/` contains a Material 3 Flutter implementation of the same app, with bundled content, `shared_preferences` persistence and widget/unit tests. It is an alternative native client and is not served by default.
+`frontend/flutter/` contains a Material 3 Flutter implementation of the same app, with bundled content, `shared_preferences` persistence and widget/unit tests. It is an alternative native client and is not served by default.
 
 ```powershell
-cd frontend
+cd frontend/flutter
 flutter create . --platforms=android,web   # generates android/ once
 flutter pub get
 flutter run -d chrome --web-port=8080
@@ -146,7 +153,7 @@ flutter analyze
 flutter test
 ```
 
-See [`frontend/README.md`](frontend/README.md) for details. To host a compiled Flutter web build through the backend instead of `web/`, run `flutter build web` and set `VIVAHA_FRONTEND_DIR` to that build directory.
+See [`frontend/flutter/README.md`](frontend/flutter/README.md) for details. To host a compiled Flutter web build through the backend instead of `frontend/pwa/`, run `flutter build web` and set `VIVAHA_FRONTEND_DIR` to that build directory.
 
 ---
 
