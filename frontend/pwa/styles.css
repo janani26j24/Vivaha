@@ -1157,6 +1157,203 @@ h3,
   z-index: 80;
 }
 
+/* Simple & Attractive Home Page */
+.home-hero {
+  text-align: center;
+  padding: 3.1rem 1.25rem 2.6rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.home-hero-motif {
+  width: 120px;
+  height: 36px;
+  margin: 0 auto 1.15rem;
+  color: var(--primary);
+}
+
+.home-hero h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.25rem, 4.8vw, 3.35rem);
+  line-height: 1.09;
+  font-weight: 700;
+}
+
+.home-hero-sub {
+  margin: 0 auto 1.7rem;
+  max-width: 48ch;
+  font-size: 1.08rem;
+  color: var(--ink-muted);
+}
+
+.home-hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.65rem 1.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent, var(--gold));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin: 0.25rem 0 1.45rem;
+}
+
+.home-feature-body {
+  max-width: 68ch;
+}
+
+.home-feature-body .eyebrow {
+  color: var(--accent, var(--primary));
+  margin-bottom: 0.35rem;
+}
+
+.home-feature-body h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.55rem;
+}
+
+.home-feature-meta {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.home-feature-summary {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.home-feature-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.home-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+.pillar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+}
+
+.pillar-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pillar-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.12rem;
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.home-region-card {
+  gap: 0.45rem;
+}
+
+.home-region-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.15rem;
+}
+
+.region-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent, var(--primary));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, var(--primary)) 18%, transparent);
+}
+
+.region-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.home-region-card h3 {
+  margin: 0;
+  font-size: 1.16rem;
+}
+
+.home-region-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.home-progress-banner {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.home-progress-banner strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+}
+
+.home-progress-banner span {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.home-progress-track {
+  margin: 0.55rem 0 0;
+  max-width: 280px;
+}
+
 /* Responsive */
 @media (max-width: 920px) {
   .hero,
@@ -1164,6 +1361,14 @@ h3,
   .compare-table {
     grid-template-columns: 1fr;
   }
+  .home-feature {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .home-feature-cta {
+    flex-direction: row;
+  }
+  .home-pillars,
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1200,6 +1405,14 @@ h3,
   .site-footer {
     padding-bottom: 5.5rem;
   }
+  .home-hero {
+    padding: 2rem 0.4rem 1.8rem;
+  }
+  .home-progress-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .home-pillars,
   .grid-3,
   .grid-2,
   .badge-grid {

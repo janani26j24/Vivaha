@@ -253,106 +253,96 @@ function renderHome() {
   const daily = pickDailyTradition();
   const dailyRegion = getRegion(daily.regionId);
   const dailyStage = getStage(daily.stageId);
-  const notesCount = Object.values(state.notes).filter((v) => String(v).trim()).length;
+  const learnedCount = state.learnedIds.length;
+  const totalCount = bundle.counts.traditions;
+  const pct = totalCount ? Math.round((learnedCount / totalCount) * 100) : 0;
 
   appEl.innerHTML = `
-    <section class="hero">
-      <div class="hero-card">
-        <div>
-          <p class="eyebrow">Global Wedding Customs Field Guide</p>
-          <h1>Explore how the world ties the knot.</h1>
-          <p class="hero-lead">
-            Learn the stories, symbolism, pronunciations, and respectful guest etiquette behind
-            ${bundle.counts.traditions} wedding traditions across ${bundle.counts.regions} regions—and
-            compare any two side by side.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#/library">${icon('book')} Browse library</a>
-            <a class="btn btn-secondary" href="#/compare">${icon('compare')} Compare two customs</a>
-            <a class="btn btn-secondary" href="#/practice">${icon('spark')} Try a scenario</a>
-          </div>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <strong>${state.learnedIds.length}/${bundle.counts.traditions}</strong>
-            <span>Customs learned</span>
-          </div>
-          <div class="hero-stat">
-            <strong>${state.streak}</strong>
-            <span>Day streak</span>
-          </div>
-          <div class="hero-stat">
-            <strong>${notesCount}</strong>
-            <span>Study notes</span>
-          </div>
-        </div>
+    <section class="home-hero">
+      <div class="home-hero-motif" aria-hidden="true">
+        <svg viewBox="0 0 120 36" fill="none">
+          <path d="M4 18h34" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M82 18h34" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="52" cy="18" r="9.5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="68" cy="18" r="9.5" stroke="var(--gold)" stroke-width="2"/>
+        </svg>
       </div>
+      <h1>Wedding customs,<br />told with warmth.</h1>
+      <p class="home-hero-sub">
+        A calm guide to ${totalCount} rituals, symbols, and guest etiquette tips across ${bundle.counts.regions} regions of the world.
+      </p>
+      <div class="home-hero-actions">
+        <a class="btn btn-primary" href="#/library">${icon('book')} Explore traditions</a>
+        <a class="btn btn-secondary" href="#/practice">${icon('spark')} Try a quick quiz</a>
+      </div>
+    </section>
 
-      <article class="daily-card" style="--accent: ${esc(dailyRegion.accent)}">
-        <div>
-          <p class="eyebrow">Today's Tradition</p>
-          <h3>${esc(daily.title)}</h3>
-          <p class="daily-meta">
-            ${esc(daily.origin)} · ${esc(dailyStage.shortName)}
-          </p>
-          <p class="phonetic">Say it: "${esc(daily.pronunciation)}" (${esc(daily.literalMeaning)})</p>
-          <p class="daily-summary">${esc(daily.summary)}</p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-sm" href="#/traditions/${encodeURIComponent(daily.id)}">Read lesson</a>
-          <button class="btn btn-secondary btn-sm" type="button" data-compare-daily="${esc(daily.id)}">Compare</button>
-        </div>
-      </article>
+    <article class="home-feature" style="--accent: ${esc(dailyRegion.accent)}">
+      <div class="home-feature-body">
+        <p class="eyebrow">Featured Today · ${esc(dailyRegion.shortName)}</p>
+        <h2>${esc(daily.title)}</h2>
+        <p class="home-feature-meta">${esc(daily.origin)} · ${esc(dailyStage.shortName)} · <em>"${esc(daily.pronunciation)}"</em></p>
+        <p class="home-feature-summary">${esc(daily.summary)}</p>
+      </div>
+      <div class="home-feature-cta">
+        <a class="btn btn-primary btn-sm" href="#/traditions/${encodeURIComponent(daily.id)}">Read lesson →</a>
+        <button class="btn btn-secondary btn-sm" type="button" data-compare-daily="${esc(daily.id)}">Compare</button>
+      </div>
+    </article>
+
+    <section class="home-pillars" aria-label="How KnotLore works">
+      <a class="pillar-card" href="#/library">
+        <span class="pillar-icon">${icon('book')}</span>
+        <h3>Read</h3>
+        <p>Plain-language lessons with pronunciation, steps, and symbolism.</p>
+      </a>
+      <a class="pillar-card" href="#/compare">
+        <span class="pillar-icon">${icon('compare')}</span>
+        <h3>Compare</h3>
+        <p>Place any two customs side by side to discover shared values.</p>
+      </a>
+      <a class="pillar-card" href="#/practice">
+        <span class="pillar-icon">${icon('spark')}</span>
+        <h3>Practice</h3>
+        <p>Build confidence with short quizzes and real guest scenarios.</p>
+      </a>
     </section>
 
     <div class="section-header">
       <div>
-        <h2>Explore by Ceremony Stage</h2>
-        <p>Follow the journey from joyful pre-wedding blessings to day-after feasts.</p>
-      </div>
-      <a class="link-more" href="#/library">See all traditions →</a>
-    </div>
-    <div class="chip-row">
-      ${bundle.stages
-        .map(
-          (s) =>
-            `<button class="chip" type="button" data-jump-stage="${esc(s.id)}">${esc(s.name)} <span class="tag">${s.count}</span></button>`,
-        )
-        .join('')}
-    </div>
-
-    <div class="section-header">
-      <div>
         <h2>Explore by Region</h2>
-        <p>Six cultural regions—each with distinct colors, music, textiles, and blessings.</p>
+        <p>Pick a corner of the world to begin.</p>
       </div>
+      <a class="link-more" href="#/library">View all ${totalCount} →</a>
     </div>
     <div class="grid-3">
       ${bundle.regions
         .map(
           (r) => `
-        <a class="card card-interactive region-card" href="#/library" data-jump-region="${esc(r.id)}" style="--accent: ${esc(r.accent)}">
+        <a class="card card-interactive home-region-card" href="#/library" data-jump-region="${esc(r.id)}" style="--accent: ${esc(r.accent)}">
+          <div class="home-region-top">
+            <span class="region-dot" aria-hidden="true"></span>
+            <span class="region-count">${r.count} customs</span>
+          </div>
           <h3>${esc(r.name)}</h3>
           <p>${esc(r.tagline)}</p>
-          <div class="card-foot">
-            <span>${r.count} traditions</span>
-            <span>Explore →</span>
-          </div>
         </a>
       `,
         )
         .join('')}
     </div>
-  `;
 
-  appEl.querySelectorAll('[data-jump-stage]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      ui.libraryStage = btn.dataset.jumpStage;
-      ui.libraryRegion = '';
-      ui.libraryQ = '';
-      location.hash = '#/library';
-    });
-  });
+    <section class="home-progress-banner">
+      <div>
+        <strong>${learnedCount} of ${totalCount} traditions learned</strong>
+        <span>${state.streak > 0 ? `${state.streak}-day streak · ` : ''}Saved privately on your device</span>
+        <div class="progress-track home-progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="#/notebook">${learnedCount > 0 ? 'Open Notebook' : 'Start tracking'}</a>
+    </section>
+  `;
 
   appEl.querySelectorAll('[data-jump-region]').forEach((link) => {
     link.addEventListener('click', (e) => {
