@@ -238,5 +238,29 @@
         "feedback": "Check if the church asks for an unplugged ceremony—flash photography is usually avoided inside sanctuaries."
       }
     ]
+  },
+  {
+    "id": "sc-muslim-walima-gift",
+    "traditionId": "walima-banquet",
+    "regionId": "mediterranean-middle-east",
+    "title": "Attending a Nikah & Walima",
+    "prompt": "You’re invited to a close friend’s Nikah at the mosque followed by a joyful Walima dinner banquet.",
+    "options": [
+      {
+        "label": "Bring a bottle of champagne as a celebratory table gift and wear a sleeveless mini-dress inside the mosque.",
+        "verdict": "tricky",
+        "feedback": "Muslim weddings are traditionally alcohol-free, and modest attire (with a light headscarf in mosques for women) is appreciated."
+      },
+      {
+        "label": "Wear modest festive attire, bring a light scarf if entering the mosque, and gift a thoughtful card or homeware instead of alcohol.",
+        "verdict": "best",
+        "feedback": "Thoughtful and warm! Those simple choices honor your friend’s faith while letting you enjoy the feast completely."
+      },
+      {
+        "label": "Keep your outdoor shoes on inside the prayer hall and chat loudly through the closing du’a.",
+        "verdict": "tricky",
+        "feedback": "Always remove shoes before stepping onto mosque prayer carpets and keep quiet during prayers."
+      }
+    ]
   }
 ]

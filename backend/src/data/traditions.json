@@ -1641,5 +1641,272 @@
       "la-tornaboda",
       "ethiopian-melse"
     ]
+  },
+  {
+    "id": "nikah-ceremony",
+    "title": "Nikah (Marriage Contract)",
+    "origin": "Global Muslim communities",
+    "regionId": "mediterranean-middle-east",
+    "stageId": "ceremony",
+    "categoryId": "sacred-vows",
+    "pronunciation": "nih-kah",
+    "literalMeaning": "Sacred marriage contract",
+    "duration": "20–40 minutes",
+    "summary": "The heart of a Muslim wedding: an imam or officiant reads a short sermon (khutbah), both partners freely speak their consent (ijab-e-qubool) before witnesses, and the community offers prayers (du’a).",
+    "meaning": "Nikah honors marriage as a sacred partnership rooted in mutual consent, mercy, respect, and clear commitments written transparently in the contract (nikahnama).",
+    "familyRole": "A guardian (wali) and two trusted witnesses stand alongside the families as everyone raises cupped hands together for collective blessings.",
+    "steps": [
+      "Guests gather quietly inside a mosque, home, or decorated hall for the opening sermon on love and kindness.",
+      "The officiant confirms the agreed bridal gift (mahr) and reads the contract terms clearly.",
+      "Both partners freely express acceptance (Qubool hai / “I accept”)—often repeated three times in South Asian custom.",
+      "Everyone raises their hands in closing prayer (du’a), followed by hugs, dates, and sweet treats."
+    ],
+    "symbols": [
+      {
+        "item": "Signed Nikahnama",
+        "meaning": "Mutual consent, dignity, transparency, and written commitment."
+      },
+      {
+        "item": "Shared Dates & Sweets",
+        "meaning": "Hospitality, sweetness, and joyful beginnings (sunnah tradition)."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Dress modestly (covered shoulders and knees); women visiting a mosque typically bring a light headscarf (dupatta or hijab).",
+        "Remove shoes if entering a prayer hall and keep phones silenced during the recitation and du’a."
+      ],
+      "avoid": [
+        "Avoid loud chatter during Quranic verses or photographing guests in women-only sections without asking first."
+      ]
+    },
+    "nuance": "In some communities men and women sit in separate adjoining halls during the nikah with a floral divider (purdah), uniting afterward for family photos and dinner.",
+    "relatedIds": [
+      "mahr-gift",
+      "walima-banquet",
+      "aarsi-mushaf"
+    ]
+  },
+  {
+    "id": "mahr-gift",
+    "title": "Mahr (Bridal Gift)",
+    "origin": "Global Muslim communities",
+    "regionId": "mediterranean-middle-east",
+    "stageId": "attire-symbols",
+    "categoryId": "attire-heirlooms",
+    "pronunciation": "mah-er",
+    "literalMeaning": "Honorary gift of marriage",
+    "duration": "Agreed before nikah & presented",
+    "summary": "As a mandatory part of the Islamic marriage contract, the groom promises a thoughtful, meaningful gift—jewelry, gold, savings, or symbolic heirlooms—exclusively for the bride.",
+    "meaning": "The mahr belongs solely to the bride—never her parents or household—honoring her dignity, autonomy, and financial peace of mind from the very first day of marriage.",
+    "familyRole": "Both families discuss the gift respectfully ahead of the ceremony so it feels fair, sincere, and supportive of the couple’s future together.",
+    "steps": [
+      "Before the wedding, the couple and families agree openly on a meaningful mahr.",
+      "The agreed gift is recorded respectfully inside the marriage contract (nikahnama).",
+      "Some couples exchange it immediately at the nikah (prompt mahr), while others set aside part for the future.",
+      "Gifts may range from heirloom gold bangles and coins to education support or a treasured copy of the Quran."
+    ],
+    "symbols": [
+      {
+        "item": "Gold / Keepsake Gift",
+        "meaning": "Security, honor, generosity, and independent respect."
+      },
+      {
+        "item": "Written Promise",
+        "meaning": "Clear care and accountability from the outset of marriage."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Celebrate the gift warmly as an expression of respect rather than comparing monetary value."
+      ],
+      "avoid": [
+        "Avoid asking personal questions about the exact amount of a couple’s mahr."
+      ]
+    },
+    "nuance": "Mahr traditions vary beautifully—from gold coin sets in the Levant and Gulf to symbolic silver rings, thoughtful books, or charitable donations chosen by the bride.",
+    "relatedIds": [
+      "nikah-ceremony",
+      "red-silk-attire",
+      "kente-cloth"
+    ]
+  },
+  {
+    "id": "dholki-mehndi",
+    "title": "Dholki & Rasm-e-Heena",
+    "origin": "Pakistan, India & South Asian Muslim communities",
+    "regionId": "south-asia",
+    "stageId": "pre-wedding",
+    "categoryId": "blessings-cleansing",
+    "pronunciation": "dohl-kee / rahs-meh hee-nah",
+    "literalMeaning": "Barrel-drum night & henna ritual",
+    "duration": "2–4 hours",
+    "summary": "Lively pre-wedding evenings gathered around a two-sided dholak drum where cousins sing folk songs, trade lighthearted jokes, apply auspicious henna, and place sweet mithai on the couple’s palms.",
+    "meaning": "These joyful nights soften nervous energy before the wedding day, bringing aunts, elders, and young friends together through music, blessing leaves, and shared laughter.",
+    "familyRole": "Elders place a fresh betel or green leaf on the bride’s or groom’s palm holding a tiny dot of henna and sweet sugar (shagun) while younger relatives drum enthusiastically.",
+    "steps": [
+      "A glowing courtyard or living room fills with marigold garlands, cushions, and twinkling fairy lights.",
+      "Relatives take turns beating the dholki while singing classic wedding folk songs (tappe).",
+      "Married elders approach with brass trays of fresh henna paste, oil, and sweets to offer blessings.",
+      "Guests enjoy kebabs, biryani, tea, and henna designs late into the night."
+    ],
+    "symbols": [
+      {
+        "item": "Dholak Drum",
+        "meaning": "Warm rhythm, storytelling, and joyful announcement."
+      },
+      {
+        "item": "Green Leaf & Henna",
+        "meaning": "Baraka (blessing), renewal, and happiness in the new home."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Wear colorful, comfortable festive clothes (greens, yellows, pinks, or warm jewel tones).",
+        "Clap along enthusiastically—even if you don’t know the folk lyrics!"
+      ],
+      "avoid": [
+        "Avoid wearing pale, stain-prone silk right beside fresh henna trays."
+      ]
+    },
+    "nuance": "While often shared alongside vibrant dances in modern celebrations, some families keep dholki nights intimate and acoustic with singing and homemade snacks.",
+    "relatedIds": [
+      "mehendi-night",
+      "henna-night",
+      "sangeet-night"
+    ]
+  },
+  {
+    "id": "rukhsati-farewell",
+    "title": "Rukhsati (Farewell Blessing)",
+    "origin": "South Asian Muslim traditions",
+    "regionId": "south-asia",
+    "stageId": "post-wedding",
+    "categoryId": "family-elders",
+    "pronunciation": "rookh-suh-tee",
+    "literalMeaning": "Sending off with blessings",
+    "duration": "20–30 minutes",
+    "summary": "At the emotional close of the wedding evening, parents embrace their daughter while softly holding the Holy Quran overhead—offering prayers of protection and grace as the couple departs.",
+    "meaning": "Rukhsati honors the love and years of care within the bride’s childhood home while trusting God’s guidance over the couple’s journey forward.",
+    "familyRole": "Parents, siblings, and grandparents gather closely to offer heartfelt hugs, quiet tears, and warm smiles as the groom gently escorts his partner.",
+    "steps": [
+      "After dinner and portraits, families gather quietly near the doorway or courtyard.",
+      "Parents and elders embrace the couple one by one, speaking blessings and gratitude.",
+      "A relative often holds a cloth-wrapped Quran gently overhead as the couple walks beneath it (Quran ke saye mein).",
+      "Flower petals are scattered softly as the newlyweds wave goodbye."
+    ],
+    "symbols": [
+      {
+        "item": "Canopy of the Quran",
+        "meaning": "Divine guidance, mercy, and safe shelter over the new marriage."
+      },
+      {
+        "item": "Rose Petals",
+        "meaning": "Tenderness, gratitude, and fragrant memories carried forward."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Stand respectfully toward the side, offer warm smiles, and give immediate family quiet breathing room for goodbyes."
+      ],
+      "avoid": [
+        "Avoid interrupting hugs with selfie requests or rushing the family’s farewell pace."
+      ]
+    },
+    "nuance": "In modern households where both partners relocate together, many families turn rukhsati into a heartfelt joint send-off blessed by both sets of parents.",
+    "relatedIds": [
+      "vidaai-griha-pravesh",
+      "kanyadaan",
+      "aarsi-mushaf"
+    ]
+  },
+  {
+    "id": "walima-banquet",
+    "title": "Walima (Welcoming Banquet)",
+    "origin": "Global Muslim communities",
+    "regionId": "mediterranean-middle-east",
+    "stageId": "feast-music",
+    "categoryId": "feasts-homecomings",
+    "pronunciation": "wah-lee-mah",
+    "literalMeaning": "Wedding banquet of fellowship",
+    "duration": "2–4 hours",
+    "summary": "Hosted graciously by the groom’s family shortly after the nikah, the walima is a warm community feast welcoming guests, neighbors, friends, and those in need to celebrate together.",
+    "meaning": "In Islamic tradition, sharing a joyful meal publicly announces the marriage, deepens community bonds, and turns gratitude into generous hospitality.",
+    "familyRole": "The groom’s parents and relatives greet every table personally, ensuring elders, children, and travelers feel completely at home.",
+    "steps": [
+      "The couple enters dressed in elegant pastels, ivory, emerald, or tailored formalwear.",
+      "A brief opening prayer thanks God for the union and the shared food.",
+      "Generous platters—such as biryani, slow-roasted lamb, fragrant rice, mezzes, and kheer or baklava—are served warmly.",
+      "Families mingle, capture portraits, and share sweets late into the afternoon or evening."
+    ],
+    "symbols": [
+      {
+        "item": "Generous Feast",
+        "meaning": "Hospitality, gratitude, and blessing shared with the whole community."
+      },
+      {
+        "item": "Sweet Desserts",
+        "meaning": "Wishes for gentle conversation and lasting warmth."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Come hungry and accept hospitality warmly—sampling dishes and thanking hosts brings great joy.",
+        "If bringing a congratulatory gift, modest cash envelopes or thoughtful homewares are always appreciated."
+      ],
+      "avoid": [
+        "Avoid bringing alcohol as a gift—Muslim weddings are traditionally alcohol-free celebrations."
+      ]
+    },
+    "nuance": "From Yemeni afternoon banquets to Malaysian kenduri feasts and elegant South Asian evening receptions, the menu always reflects regional pride and family heritage.",
+    "relatedIds": [
+      "nikah-ceremony",
+      "la-tornaboda",
+      "christian-reception-cake-toast"
+    ]
+  },
+  {
+    "id": "aarsi-mushaf",
+    "title": "Aarsi Mushaf (First Glance)",
+    "origin": "India, Pakistan & South Asian Muslim traditions",
+    "regionId": "south-asia",
+    "stageId": "post-wedding",
+    "categoryId": "sacred-vows",
+    "pronunciation": "aar-see moosh-uhf",
+    "literalMeaning": "Mirror and sacred book",
+    "duration": "10–15 minutes",
+    "summary": "Seated close together beneath a shimmering silk veil, the newlyweds share their first private smile looking into a hand mirror beside an open Quran while family cheers softly.",
+    "meaning": "Originally honoring couples meeting formally on their wedding day, aarsi mushaf continues today as a poetic, playful pause to reflect upon faith, gratitude, and one another.",
+    "familyRole": "Sisters and cousins hold the delicate dupatta overhead like a canopy and playfully tease the couple before handing over sweet drinks or dates.",
+    "steps": [
+      "A richly embroidered scarf or veil is draped gently above the couple’s heads.",
+      "An ornate mirror and a cloth-bound Quran are placed softly on their laps.",
+      "The couple recites short verses or prayers of blessing together.",
+      "Smiling shyly, they look down into the mirror to meet each other’s eyes while family laughs and showers petals."
+    ],
+    "symbols": [
+      {
+        "item": "Hand Mirror",
+        "meaning": "Reflection, honesty, clarity, and seeing oneself in one’s partner."
+      },
+      {
+        "item": "Silk Canopy Veil",
+        "meaning": "Tender intimacy and shelter amid a bustling crowd."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Enjoy the warmth and laughter—if invited near the stage, let close siblings hold the dupatta and guide the photo moment."
+      ],
+      "avoid": [
+        "Avoid blocking the couple’s light or leaning directly over the open Quran."
+      ]
+    },
+    "nuance": "Many couples pair aarsi mushaf with playful customs like joota chupai (playful shoe-hiding) or sharing sweet rose milk (sharbat).",
+    "relatedIds": [
+      "nikah-ceremony",
+      "rukhsati-farewell",
+      "sofreh-aghd"
+    ]
   }
 ]

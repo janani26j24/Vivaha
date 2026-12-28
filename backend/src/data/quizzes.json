@@ -334,5 +334,47 @@
     ],
     "answerIndex": 1,
     "explanation": "Historically, blue symbolized constancy, purity, and faithful love—often worn subtly as a bouquet ribbon or hidden stitch."
+  },
+  {
+    "id": "q-nikah-consent",
+    "regionId": "mediterranean-middle-east",
+    "traditionId": "nikah-ceremony",
+    "question": "What is the essential spoken heart of a Muslim Nikah ceremony?",
+    "options": [
+      "Breaking porcelain plates on a stone courtyard",
+      "Mutual, freely spoken consent (ijab-e-qubool) before witnesses",
+      "Lighting seven tall brass candles in silence",
+      "Trading braided tartan ribbons on the wrist"
+    ],
+    "answerIndex": 1,
+    "explanation": "A nikah is a sacred marriage contract grounded in free mutual consent (Qubool hai / “I accept”), witnesses, and community prayers (du’a)."
+  },
+  {
+    "id": "q-mahr-recipient",
+    "regionId": "mediterranean-middle-east",
+    "traditionId": "mahr-gift",
+    "question": "Who does the agreed wedding Mahr gift belong to exclusively in Islamic tradition?",
+    "options": [
+      "The wedding venue coordinator",
+      "The bride herself",
+      "The neighborhood council",
+      "The groom’s oldest uncle"
+    ],
+    "answerIndex": 1,
+    "explanation": "The mahr belongs solely to the bride—honoring her dignity, autonomy, and financial security."
+  },
+  {
+    "id": "q-walima-host",
+    "regionId": "mediterranean-middle-east",
+    "traditionId": "walima-banquet",
+    "question": "Which family traditionally hosts the joyful Walima feast after the Nikah?",
+    "options": [
+      "The groom’s family",
+      "The florist’s guild",
+      "The bride’s former classmates",
+      "The local baker’s association"
+    ],
+    "answerIndex": 0,
+    "explanation": "The groom’s family hosts the walima as a generous banquet welcoming relatives, neighbors, and guests to celebrate the new marriage."
   }
 ]
