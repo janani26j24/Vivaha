@@ -1,0 +1,1370 @@
+const STORAGE_STATE = 'knotlore.state.v1';
+const STORAGE_BUNDLE = 'knotlore.bundle.v1';
+const STORAGE_DEVICE = 'knotlore.device.v1';
+
+const appEl = document.getElementById('app');
+const toastEl = document.getElementById('toast');
+const offlineChip = document.getElementById('offline-chip');
+const themeToggleBtn = document.getElementById('theme-toggle');
+
+let bundle = null;
+let state = loadState();
+let syncStatus = 'Local only';
+let syncTimer = null;
+let toastTimer = null;
+
+// Ephemeral view state
+const ui = {
+  libraryQ: '',
+  libraryRegion: '',
+  libraryStage: '',
+  libraryView: 'grid',
+  compareLeft: 'saptapadi',
+  compareRight: 'handfasting',
+  practiceTab: 'quiz',
+  quizRegion: '',
+  quizSession: null,
+  scenarioIndex: 0,
+  scenarioChoice: null,
+};
+
+function esc(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function yesterdayKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+function defaultState() {
+  return {
+    theme: 'system',
+    learnedIds: [],
+    bookmarkedIds: [],
+    notes: {},
+    quizHistory: [],
+    scenariosDone: [],
+    streak: 0,
+    lastActiveDay: '',
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_STATE);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return {
+      ...defaultState(),
+      ...parsed,
+      learnedIds: Array.isArray(parsed.learnedIds) ? parsed.learnedIds : [],
+      bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
+      notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
+      quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+      scenariosDone: Array.isArray(parsed.scenariosDone) ? parsed.scenariosDone : [],
+    };
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState({ touchStreak = false } = {}) {
+  if (touchStreak) {
+    const today = todayKey();
+    if (state.lastActiveDay !== today) {
+      state.streak = state.lastActiveDay === yesterdayKey() ? state.streak + 1 : 1;
+      state.lastActiveDay = today;
+    }
+  }
+  try {
+    localStorage.setItem(STORAGE_STATE, JSON.stringify(state));
+  } catch {
+    // Storage quota or privacy mode fallback
+  }
+  scheduleSync();
+}
+
+function getDeviceId() {
+  try {
+    let id = localStorage.getItem(STORAGE_DEVICE);
+    if (!id || id.length < 8) {
+      id = `kl_${Math.random().toString(36).slice(2, 12)}_${Date.now().toString(36)}`;
+      localStorage.setItem(STORAGE_DEVICE, id);
+    }
+    return id;
+  } catch {
+    return 'kl_ephemeral_device';
+  }
+}
+
+function bestQuizPct() {
+  if (state.quizHistory.length === 0) return 0;
+  return Math.max(...state.quizHistory.map((h) => Math.round((h.score / h.total) * 100)));
+}
+
+function scheduleSync() {
+  clearTimeout(syncTimer);
+  if (!navigator.onLine) {
+    syncStatus = 'Saved offline';
+    return;
+  }
+  syncTimer = setTimeout(async () => {
+    try {
+      const notesCount = Object.values(state.notes).filter((v) => String(v).trim()).length;
+      const res = await fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deviceId: getDeviceId(),
+          learned: state.learnedIds.length,
+          bookmarked: state.bookmarkedIds.length,
+          notesCount,
+          quizAttempts: state.quizHistory.length,
+          bestScorePct: bestQuizPct(),
+          streak: state.streak,
+        }),
+      });
+      syncStatus = res.ok ? 'Synced with server' : 'Saved locally';
+    } catch {
+      syncStatus = 'Saved offline';
+    }
+  }, 450);
+}
+
+function showToast(message) {
+  toastEl.textContent = message;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.hidden = true;
+  }, 2400);
+}
+
+function resolveTheme(theme) {
+  if (theme === 'light' || theme === 'dark') return theme;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+}
+
+function applyTheme() {
+  const resolved = resolveTheme(state.theme);
+  document.documentElement.dataset.theme = resolved;
+  themeToggleBtn.innerHTML = `<svg><use href="#${resolved === 'dark' ? 'i-sun' : 'i-moon'}"></use></svg>`;
+}
+
+function updateOnlineBadge() {
+  offlineChip.hidden = navigator.onLine;
+}
+
+function getRegion(id) {
+  return bundle.regions.find((r) => r.id === id);
+}
+
+function getStage(id) {
+  return bundle.stages.find((s) => s.id === id);
+}
+
+function getTradition(id) {
+  return bundle.traditions.find((t) => t.id === id);
+}
+
+function pickDailyTradition() {
+  const list = bundle.traditions;
+  const d = new Date();
+  const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  return list[seed % list.length];
+}
+
+function icon(name) {
+  return `<svg aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+}
+
+function computeBadges() {
+  const notesCount = Object.values(state.notes).filter((v) => String(v).trim()).length;
+  const regionsExplored = new Set(
+    state.learnedIds.map((id) => getTradition(id)?.regionId).filter(Boolean),
+  ).size;
+
+  return [
+    {
+      title: 'First Knot',
+      desc: 'Mark your first tradition learned.',
+      earned: state.learnedIds.length >= 1,
+    },
+    {
+      title: 'World Traveler',
+      desc: 'Learn customs from 4+ regions.',
+      earned: regionsExplored >= 4,
+    },
+    {
+      title: 'Thoughtful Guest',
+      desc: 'Complete 3 etiquette scenarios.',
+      earned: state.scenariosDone.length >= 3,
+    },
+    {
+      title: 'Field Researcher',
+      desc: 'Write personal study notes on 2+ customs.',
+      earned: notesCount >= 2,
+    },
+    {
+      title: 'Sharp Scholar',
+      desc: 'Score 80%+ on a practice quiz.',
+      earned: bestQuizPct() >= 80,
+    },
+    {
+      title: 'Cultural Keeper',
+      desc: 'Learn 12 or more global customs.',
+      earned: state.learnedIds.length >= 12,
+    },
+  ];
+}
+
+function setActiveNav(key) {
+  document.querySelectorAll('[data-nav]').forEach((el) => {
+    el.classList.toggle('active', el.dataset.nav === key);
+  });
+}
+
+function renderError(message) {
+  appEl.innerHTML = `
+    <div class="empty-state">
+      <h2>Couldn't open KnotLore</h2>
+      <p>${esc(message)}</p>
+      <button class="btn btn-primary" type="button" id="retry-load">Try again</button>
+    </div>
+  `;
+  document.getElementById('retry-load')?.addEventListener('click', () => bootstrap());
+}
+
+function renderHome() {
+  setActiveNav('home');
+  const daily = pickDailyTradition();
+  const dailyRegion = getRegion(daily.regionId);
+  const dailyStage = getStage(daily.stageId);
+  const notesCount = Object.values(state.notes).filter((v) => String(v).trim()).length;
+
+  appEl.innerHTML = `
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <p class="eyebrow">Global Wedding Customs Field Guide</p>
+          <h1>Explore how the world ties the knot.</h1>
+          <p class="hero-lead">
+            Learn the stories, symbolism, pronunciations, and respectful guest etiquette behind
+            ${bundle.counts.traditions} wedding traditions across ${bundle.counts.regions} regions—and
+            compare any two side by side.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/library">${icon('book')} Browse library</a>
+            <a class="btn btn-secondary" href="#/compare">${icon('compare')} Compare two customs</a>
+            <a class="btn btn-secondary" href="#/practice">${icon('spark')} Try a scenario</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>${state.learnedIds.length}/${bundle.counts.traditions}</strong>
+            <span>Customs learned</span>
+          </div>
+          <div class="hero-stat">
+            <strong>${state.streak}</strong>
+            <span>Day streak</span>
+          </div>
+          <div class="hero-stat">
+            <strong>${notesCount}</strong>
+            <span>Study notes</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="daily-card" style="--accent: ${esc(dailyRegion.accent)}">
+        <div>
+          <p class="eyebrow">Today's Tradition</p>
+          <h3>${esc(daily.title)}</h3>
+          <p class="daily-meta">
+            ${esc(daily.origin)} · ${esc(dailyStage.shortName)}
+          </p>
+          <p class="phonetic">Say it: "${esc(daily.pronunciation)}" (${esc(daily.literalMeaning)})</p>
+          <p class="daily-summary">${esc(daily.summary)}</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-sm" href="#/traditions/${encodeURIComponent(daily.id)}">Read lesson</a>
+          <button class="btn btn-secondary btn-sm" type="button" data-compare-daily="${esc(daily.id)}">Compare</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-header">
+      <div>
+        <h2>Explore by Ceremony Stage</h2>
+        <p>Follow the journey from joyful pre-wedding blessings to day-after feasts.</p>
+      </div>
+      <a class="link-more" href="#/library">See all traditions →</a>
+    </div>
+    <div class="chip-row">
+      ${bundle.stages
+        .map(
+          (s) =>
+            `<button class="chip" type="button" data-jump-stage="${esc(s.id)}">${esc(s.name)} <span class="tag">${s.count}</span></button>`,
+        )
+        .join('')}
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Explore by Region</h2>
+        <p>Six cultural regions—each with distinct colors, music, textiles, and blessings.</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      ${bundle.regions
+        .map(
+          (r) => `
+        <a class="card card-interactive region-card" href="#/library" data-jump-region="${esc(r.id)}" style="--accent: ${esc(r.accent)}">
+          <h3>${esc(r.name)}</h3>
+          <p>${esc(r.tagline)}</p>
+          <div class="card-foot">
+            <span>${r.count} traditions</span>
+            <span>Explore →</span>
+          </div>
+        </a>
+      `,
+        )
+        .join('')}
+    </div>
+  `;
+
+  appEl.querySelectorAll('[data-jump-stage]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ui.libraryStage = btn.dataset.jumpStage;
+      ui.libraryRegion = '';
+      ui.libraryQ = '';
+      location.hash = '#/library';
+    });
+  });
+
+  appEl.querySelectorAll('[data-jump-region]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      ui.libraryRegion = link.dataset.jumpRegion;
+      ui.libraryStage = '';
+      ui.libraryQ = '';
+      location.hash = '#/library';
+    });
+  });
+
+  appEl.querySelector('[data-compare-daily]')?.addEventListener('click', (e) => {
+    const id = e.currentTarget.dataset.compareDaily;
+    ui.compareLeft = id;
+    ui.compareRight = bundle.traditions.find((t) => t.id !== id)?.id || id;
+    location.hash = '#/compare';
+  });
+}
+
+function getFilteredTraditions() {
+  const q = ui.libraryQ.trim().toLowerCase();
+  return bundle.traditions.filter((t) => {
+    if (ui.libraryRegion && t.regionId !== ui.libraryRegion) return false;
+    if (ui.libraryStage && t.stageId !== ui.libraryStage) return false;
+    if (!q) return true;
+    const text = [
+      t.title,
+      t.origin,
+      t.summary,
+      t.meaning,
+      t.literalMeaning,
+      ...t.symbols.map((s) => `${s.item} ${s.meaning}`),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return text.includes(q);
+  });
+}
+
+function renderLibraryResults() {
+  const list = getFilteredTraditions();
+  const host = document.getElementById('library-results');
+  const countEl = document.getElementById('library-count');
+  if (!host || !countEl) return;
+
+  countEl.textContent = `${list.length} ${list.length === 1 ? 'tradition' : 'traditions'}`;
+  if (list.length === 0) {
+    host.innerHTML = `
+      <div class="empty-state">
+        <h3>No matching traditions</h3>
+        <p>Try clearing a filter or searching for another symbol like "fire", "tea", or "ribbon".</p>
+        <button class="btn btn-secondary btn-sm" type="button" id="clear-filters">Reset filters</button>
+      </div>
+    `;
+    document.getElementById('clear-filters')?.addEventListener('click', () => {
+      ui.libraryQ = '';
+      ui.libraryRegion = '';
+      ui.libraryStage = '';
+      renderLibrary();
+    });
+    return;
+  }
+
+  if (ui.libraryView === 'index') {
+    host.innerHTML = `
+      <div class="index-list">
+        ${list
+          .map((t) => {
+            const region = getRegion(t.regionId);
+            const stage = getStage(t.stageId);
+            const learned = state.learnedIds.includes(t.id);
+            const saved = state.bookmarkedIds.includes(t.id);
+            return `
+              <a class="index-row" href="#/traditions/${encodeURIComponent(t.id)}" style="--accent: ${esc(region.accent)}">
+                <div>
+                  <strong>${esc(t.title)}</strong>
+                  <div class="origin">${esc(t.origin)}</div>
+                </div>
+                <div class="idx-region">${esc(region.shortName)}</div>
+                <div class="idx-stage">${esc(stage.shortName)}</div>
+                <div class="tradition-card-meta">
+                  ${learned ? '<span class="tag learned">Learned</span>' : ''}
+                  ${saved ? '<span class="tag saved">Saved</span>' : ''}
+                </div>
+              </a>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+    return;
+  }
+
+  host.innerHTML = `
+    <div class="grid-3">
+      ${list
+        .map((t) => {
+          const region = getRegion(t.regionId);
+          const stage = getStage(t.stageId);
+          const learned = state.learnedIds.includes(t.id);
+          const saved = state.bookmarkedIds.includes(t.id);
+          return `
+            <a class="card card-interactive tradition-card" href="#/traditions/${encodeURIComponent(t.id)}" style="--accent: ${esc(region.accent)}">
+              <div class="tradition-card-meta">
+                <span class="tag accent">${esc(region.shortName)}</span>
+                <span class="tag">${esc(stage.shortName)}</span>
+              </div>
+              <h3>${esc(t.title)}</h3>
+              <p class="origin">${esc(t.origin)}</p>
+              <p class="desc">${esc(t.summary)}</p>
+              <div class="tradition-card-meta">
+                ${learned ? '<span class="tag learned">Learned</span>' : ''}
+                ${saved ? '<span class="tag saved">Saved</span>' : ''}
+                ${state.notes[t.id]?.trim() ? '<span class="tag">Note</span>' : ''}
+              </div>
+            </a>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+function renderLibrary() {
+  setActiveNav('library');
+  appEl.innerHTML = `
+    <div class="section-header" style="margin-top:0.2rem">
+      <div>
+        <p class="eyebrow">Tradition Library</p>
+        <h1>Browse global wedding customs</h1>
+        <p id="library-count"></p>
+      </div>
+    </div>
+
+    <div class="filter-panel">
+      <div class="search-row">
+        <div class="search-wrap">
+          ${icon('search')}
+          <input
+            id="library-search"
+            class="search-input"
+            type="search"
+            placeholder="Search customs, symbols, origins (e.g. henna, fire, bread)…"
+            value="${esc(ui.libraryQ)}"
+          />
+        </div>
+        <select id="library-region" class="filter-select" aria-label="Filter by region">
+          <option value="">All regions</option>
+          ${bundle.regions
+            .map(
+              (r) =>
+                `<option value="${esc(r.id)}" ${ui.libraryRegion === r.id ? 'selected' : ''}>${esc(r.name)}</option>`,
+            )
+            .join('')}
+        </select>
+        <div class="view-toggle" role="group" aria-label="Layout view">
+          <button type="button" data-view="grid" class="${ui.libraryView === 'grid' ? 'active' : ''}">Grid</button>
+          <button type="button" data-view="index" class="${ui.libraryView === 'index' ? 'active' : ''}">Index</button>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <button class="chip ${ui.libraryStage === '' ? 'active' : ''}" type="button" data-stage="">All stages</button>
+        ${bundle.stages
+          .map(
+            (s) =>
+              `<button class="chip ${ui.libraryStage === s.id ? 'active' : ''}" type="button" data-stage="${esc(s.id)}">${esc(s.shortName)}</button>`,
+          )
+          .join('')}
+      </div>
+    </div>
+
+    <div id="library-results"></div>
+  `;
+
+  document.getElementById('library-search').addEventListener('input', (e) => {
+    ui.libraryQ = e.target.value;
+    renderLibraryResults();
+  });
+
+  document.getElementById('library-region').addEventListener('change', (e) => {
+    ui.libraryRegion = e.target.value;
+    renderLibraryResults();
+  });
+
+  appEl.querySelectorAll('[data-stage]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ui.libraryStage = btn.dataset.stage;
+      appEl.querySelectorAll('[data-stage]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.stage === ui.libraryStage),
+      );
+      renderLibraryResults();
+    });
+  });
+
+  appEl.querySelectorAll('[data-view]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ui.libraryView = btn.dataset.view;
+      appEl.querySelectorAll('[data-view]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.view === ui.libraryView),
+      );
+      renderLibraryResults();
+    });
+  });
+
+  renderLibraryResults();
+}
+
+function renderDetail(id) {
+  setActiveNav('library');
+  const t = getTradition(id);
+  if (!t) {
+    appEl.innerHTML = `
+      <div class="empty-state">
+        <h2>Tradition not found</h2>
+        <p>That wedding custom doesn't exist in this edition of KnotLore.</p>
+        <a class="btn btn-primary" href="#/library">Return to library</a>
+      </div>
+    `;
+    return;
+  }
+
+  const region = getRegion(t.regionId);
+  const stage = getStage(t.stageId);
+  const learned = state.learnedIds.includes(t.id);
+  const saved = state.bookmarkedIds.includes(t.id);
+  const related = (t.relatedIds || []).map(getTradition).filter(Boolean);
+  const currentNote = state.notes[t.id] || '';
+
+  appEl.innerHTML = `
+    <a class="back-link" href="#/library">${icon('arrow-left')} Back to library</a>
+
+    <section class="detail-hero" style="--accent: ${esc(region.accent)}">
+      <div class="tradition-card-meta">
+        <span class="tag accent">${esc(region.name)}</span>
+        <span class="tag">${esc(stage.name)}</span>
+        ${learned ? '<span class="tag learned">Learned</span>' : ''}
+      </div>
+      <h1>${esc(t.title)}</h1>
+      <p class="origin">${esc(t.origin)}</p>
+
+      <div class="detail-facts">
+        <span><strong>Pronunciation</strong>${esc(t.pronunciation)}</span>
+        <span><strong>Literal Meaning</strong>${esc(t.literalMeaning)}</span>
+        <span><strong>Typical Duration</strong>${esc(t.duration)}</span>
+      </div>
+
+      <p style="font-size:1.02rem; margin:0 0 1.25rem;">${esc(t.summary)}</p>
+
+      <div class="detail-actions">
+        <button class="btn ${learned ? 'btn-sage' : 'btn-primary'}" type="button" id="toggle-learned">
+          ${icon('check')} ${learned ? 'Marked as learned' : 'Mark as learned'}
+        </button>
+        <button class="btn btn-secondary" type="button" id="toggle-saved">
+          ${icon('bookmark')} ${saved ? 'Saved in notebook' : 'Bookmark'}
+        </button>
+        <button class="btn btn-secondary" type="button" id="compare-this">
+          ${icon('compare')} Compare with another
+        </button>
+      </div>
+    </section>
+
+    <div class="detail-grid">
+      <div>
+        <section class="panel">
+          <h2>Why It Matters</h2>
+          <p style="margin-top:0">${esc(t.meaning)}</p>
+          <h3 style="font-size:1rem; margin:1.1rem 0 0.35rem;">Role of Family & Community</h3>
+          <p style="margin:0; color:var(--ink-muted);">${esc(t.familyRole)}</p>
+        </section>
+
+        <section class="panel">
+          <h2>How the Ritual Unfolds</h2>
+          <ol class="step-list">
+            ${t.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}
+          </ol>
+        </section>
+
+        <section class="panel">
+          <h2>Cultural Nuance</h2>
+          <div class="nuance-box">${esc(t.nuance)}</div>
+        </section>
+      </div>
+
+      <div>
+        <section class="panel">
+          <h2>Key Symbols</h2>
+          <div class="symbol-list">
+            ${t.symbols
+              .map(
+                (sym) => `
+              <div class="symbol-item">
+                <strong>${esc(sym.item)}</strong>
+                <span>${esc(sym.meaning)}</span>
+              </div>
+            `,
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Guest Etiquette</h2>
+          <p class="etiquette-head do">Thoughtful to do</p>
+          <ul class="etiquette-list">
+            ${t.etiquette.do.map((item) => `<li>${esc(item)}</li>`).join('')}
+          </ul>
+          <p class="etiquette-head avoid">Good to avoid</p>
+          <ul class="etiquette-list">
+            ${t.etiquette.avoid.map((item) => `<li>${esc(item)}</li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>Personal Study Note</h2>
+          <textarea
+            id="study-note"
+            class="note-textarea"
+            placeholder="Jot down a reflection, a friend's family variation, or gift ideas…"
+          >${esc(currentNote)}</textarea>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="save-note">Save note</button>
+            ${currentNote ? '<button class="btn btn-secondary btn-sm" type="button" id="clear-note">Clear</button>' : ''}
+          </div>
+        </section>
+      </div>
+    </div>
+
+    ${
+      related.length
+        ? `
+      <div class="section-header">
+        <h2>Related Traditions</h2>
+      </div>
+      <div class="grid-3">
+        ${related
+          .map((rel) => {
+            const relReg = getRegion(rel.regionId);
+            return `
+              <a class="card card-interactive tradition-card" href="#/traditions/${encodeURIComponent(rel.id)}" style="--accent: ${esc(relReg.accent)}">
+                <span class="tag accent" style="width:fit-content">${esc(relReg.shortName)}</span>
+                <h3>${esc(rel.title)}</h3>
+                <p class="origin">${esc(rel.origin)}</p>
+              </a>
+            `;
+          })
+          .join('')}
+      </div>
+    `
+        : ''
+    }
+  `;
+
+  document.getElementById('toggle-learned').addEventListener('click', () => {
+    if (state.learnedIds.includes(t.id)) {
+      state.learnedIds = state.learnedIds.filter((x) => x !== t.id);
+      saveState();
+      showToast('Removed from learned list.');
+    } else {
+      state.learnedIds = [...state.learnedIds, t.id];
+      saveState({ touchStreak: true });
+      showToast('Marked as learned!');
+    }
+    renderDetail(t.id);
+  });
+
+  document.getElementById('toggle-saved').addEventListener('click', () => {
+    if (state.bookmarkedIds.includes(t.id)) {
+      state.bookmarkedIds = state.bookmarkedIds.filter((x) => x !== t.id);
+      showToast('Removed bookmark.');
+    } else {
+      state.bookmarkedIds = [...state.bookmarkedIds, t.id];
+      showToast('Saved to your Notebook.');
+    }
+    saveState();
+    renderDetail(t.id);
+  });
+
+  document.getElementById('compare-this').addEventListener('click', () => {
+    ui.compareLeft = t.id;
+    ui.compareRight = (t.relatedIds && t.relatedIds[0]) || bundle.traditions.find((x) => x.id !== t.id).id;
+    location.hash = '#/compare';
+  });
+
+  document.getElementById('save-note').addEventListener('click', () => {
+    const val = document.getElementById('study-note').value.trim();
+    if (val) {
+      state.notes[t.id] = val;
+      saveState({ touchStreak: true });
+      showToast('Study note saved locally.');
+    } else {
+      delete state.notes[t.id];
+      saveState();
+      showToast('Note cleared.');
+    }
+    renderDetail(t.id);
+  });
+
+  document.getElementById('clear-note')?.addEventListener('click', () => {
+    delete state.notes[t.id];
+    saveState();
+    showToast('Note cleared.');
+    renderDetail(t.id);
+  });
+}
+
+function findSharedThemes(left, right) {
+  const shared = [];
+  if (left.regionId === right.regionId) shared.push('Same cultural region');
+  if (left.stageId === right.stageId) shared.push('Same ceremony stage');
+  const words = ['unity', 'harmony', 'prosperity', 'sweetness', 'family', 'respect', 'blessing', 'warmth', 'protection', 'joyful', 'peace'];
+  const lText = left.symbols.map((s) => s.meaning.toLowerCase()).join(' ');
+  const rText = right.symbols.map((s) => s.meaning.toLowerCase()).join(' ');
+  for (const w of words) {
+    if (lText.includes(w) && rText.includes(w)) shared.push(`Shared symbol theme: ${w}`);
+  }
+  return shared;
+}
+
+function renderCompareColumn(t) {
+  const region = getRegion(t.regionId);
+  const stage = getStage(t.stageId);
+  return `
+    <article class="compare-col" style="--accent: ${esc(region.accent)}">
+      <div>
+        <div class="tradition-card-meta">
+          <span class="tag accent">${esc(region.shortName)}</span>
+          <span class="tag">${esc(stage.shortName)}</span>
+        </div>
+        <h2 style="margin:0.4rem 0 0.15rem"><a href="#/traditions/${encodeURIComponent(t.id)}">${esc(t.title)}</a></h2>
+        <p class="origin" style="margin:0">${esc(t.origin)}</p>
+      </div>
+      <div class="compare-block">
+        <strong class="label">Pronunciation & Meaning</strong>
+        <span>"${esc(t.pronunciation)}" — ${esc(t.literalMeaning)}</span>
+      </div>
+      <div class="compare-block">
+        <strong class="label">Core Purpose</strong>
+        <span>${esc(t.meaning)}</span>
+      </div>
+      <div class="compare-block">
+        <strong class="label">Family & Community Role</strong>
+        <span>${esc(t.familyRole)}</span>
+      </div>
+      <div class="compare-block">
+        <strong class="label">Signature Symbols</strong>
+        <ul class="etiquette-list">
+          ${t.symbols.map((s) => `<li><strong>${esc(s.item)}:</strong> ${esc(s.meaning)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="compare-block">
+        <strong class="label">Guest Tip</strong>
+        <span>${esc(t.etiquette.do[0])}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderCompare() {
+  setActiveNav('compare');
+  const left = getTradition(ui.compareLeft) || bundle.traditions[0];
+  const right = getTradition(ui.compareRight) || bundle.traditions[1];
+  const shared = findSharedThemes(left, right);
+
+  const optionsHtml = (selectedId) =>
+    bundle.traditions
+      .map(
+        (t) =>
+          `<option value="${esc(t.id)}" ${t.id === selectedId ? 'selected' : ''}>${esc(t.title)} (${esc(getRegion(t.regionId).shortName)})</option>`,
+      )
+      .join('');
+
+  appEl.innerHTML = `
+    <div class="section-header" style="margin-top:0.2rem">
+      <div>
+        <p class="eyebrow">Side-by-Side Lens</p>
+        <h1>Compare two wedding traditions</h1>
+        <p>Spot shared human values—unity, sweetness, family blessing, and hospitality—across borders.</p>
+      </div>
+    </div>
+
+    <div class="compare-pickers">
+      <div class="picker-group">
+        <label for="cmp-left">First tradition</label>
+        <select id="cmp-left">${optionsHtml(left.id)}</select>
+      </div>
+      <button class="btn btn-secondary btn-sm" type="button" id="cmp-swap" aria-label="Swap traditions">Swap</button>
+      <div class="picker-group">
+        <label for="cmp-right">Second tradition</label>
+        <select id="cmp-right">${optionsHtml(right.id)}</select>
+      </div>
+    </div>
+
+    <div class="compare-banner">
+      <strong>${shared.length ? 'Connections spotted:' : 'Unique pairing:'}</strong>
+      ${
+        shared.length
+          ? shared.map((s) => `<span class="tag" style="margin-left:0.35rem">${esc(s)}</span>`).join('')
+          : ' These customs express commitment through beautifully distinct symbols and pacing.'
+      }
+    </div>
+
+    <div class="compare-table">
+      ${renderCompareColumn(left)}
+      ${renderCompareColumn(right)}
+    </div>
+  `;
+
+  document.getElementById('cmp-left').addEventListener('change', (e) => {
+    ui.compareLeft = e.target.value;
+    renderCompare();
+  });
+  document.getElementById('cmp-right').addEventListener('change', (e) => {
+    ui.compareRight = e.target.value;
+    renderCompare();
+  });
+  document.getElementById('cmp-swap').addEventListener('click', () => {
+    const tmp = ui.compareLeft;
+    ui.compareLeft = ui.compareRight;
+    ui.compareRight = tmp;
+    renderCompare();
+  });
+}
+
+function startQuiz() {
+  const pool = ui.quizRegion
+    ? bundle.quizzes.filter((q) => q.regionId === ui.quizRegion)
+    : [...bundle.quizzes];
+  // Shuffle
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(6, pool.length));
+  ui.quizSession = {
+    questions: shuffled,
+    index: 0,
+    score: 0,
+    selected: null,
+    finished: false,
+    region: ui.quizRegion || 'All regions',
+  };
+}
+
+function renderQuizTab(host) {
+  if (!ui.quizSession) {
+    host.innerHTML = `
+      <section class="quiz-card">
+        <h2 style="margin-top:0">Test your cultural knowledge</h2>
+        <p style="color:var(--ink-muted)">
+          Answer up to 6 quick multiple-choice questions with short explanations after every choice.
+        </p>
+        <div class="picker-group" style="max-width:320px; margin:1.25rem 0;">
+          <label for="quiz-region">Focus region</label>
+          <select id="quiz-region">
+            <option value="">All regions (mixed)</option>
+            ${bundle.regions
+              .map(
+                (r) =>
+                  `<option value="${esc(r.id)}" ${ui.quizRegion === r.id ? 'selected' : ''}>${esc(r.name)}</option>`,
+              )
+              .join('')}
+          </select>
+        </div>
+        <button class="btn btn-primary" type="button" id="start-quiz-btn">Start quiz</button>
+      </section>
+    `;
+    document.getElementById('quiz-region').addEventListener('change', (e) => {
+      ui.quizRegion = e.target.value;
+    });
+    document.getElementById('start-quiz-btn').addEventListener('click', () => {
+      startQuiz();
+      renderQuizTab(host);
+    });
+    return;
+  }
+
+  const sess = ui.quizSession;
+  if (sess.finished) {
+    const pct = Math.round((sess.score / sess.questions.length) * 100);
+    host.innerHTML = `
+      <section class="quiz-card">
+        <p class="eyebrow">Quiz Complete</p>
+        <h2 style="font-size:2rem; margin:0.2rem 0 0.5rem;">${sess.score} / ${sess.questions.length} (${pct}%)</h2>
+        <p style="color:var(--ink-muted); margin-bottom:1.3rem;">
+          ${pct >= 80 ? 'Wonderful cultural fluency!' : 'Great warm-up—explore the library or try a scenario next.'}
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" id="retry-quiz">Play another round</button>
+          <button class="btn btn-secondary" type="button" id="switch-scenario">Try guest scenarios</button>
+        </div>
+      </section>
+    `;
+    document.getElementById('retry-quiz').addEventListener('click', () => {
+      ui.quizSession = null;
+      renderQuizTab(host);
+    });
+    document.getElementById('switch-scenario').addEventListener('click', () => {
+      ui.practiceTab = 'scenarios';
+      renderPractice();
+    });
+    return;
+  }
+
+  const q = sess.questions[sess.index];
+  const progressPct = Math.round((sess.index / sess.questions.length) * 100);
+  const answered = sess.selected !== null;
+
+  host.innerHTML = `
+    <section class="quiz-card">
+      <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--ink-muted); margin-bottom:0.65rem;">
+        <span>Question ${sess.index + 1} of ${sess.questions.length}</span>
+        <span>${esc(getRegion(q.regionId).shortName)}</span>
+      </div>
+      <h2 style="margin:0; font-size:1.3rem;">${esc(q.question)}</h2>
+
+      <div class="option-list">
+        ${q.options
+          .map((opt, idx) => {
+            let cls = 'option-btn';
+            if (answered) {
+              if (idx === q.answerIndex) cls += ' correct';
+              else if (idx === sess.selected) cls += ' wrong';
+            }
+            return `<button type="button" class="${cls}" data-opt="${idx}" ${answered ? 'disabled' : ''}>${esc(opt)}</button>`;
+          })
+          .join('')}
+      </div>
+
+      ${
+        answered
+          ? `
+        <div class="feedback-box ${sess.selected === q.answerIndex ? 'ok' : 'warn'}">
+          <strong>${sess.selected === q.answerIndex ? 'Spot on!' : 'Good to know:'}</strong>
+          ${esc(q.explanation)}
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" id="next-question">
+            ${sess.index + 1 < sess.questions.length ? 'Next question' : 'See results'}
+          </button>
+          <a class="btn btn-secondary btn-sm" href="#/traditions/${encodeURIComponent(q.traditionId)}">Review custom</a>
+        </div>
+      `
+          : ''
+      }
+    </section>
+  `;
+
+  host.querySelectorAll('[data-opt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.opt);
+      sess.selected = idx;
+      if (idx === q.answerIndex) sess.score += 1;
+      renderQuizTab(host);
+    });
+  });
+
+  document.getElementById('next-question')?.addEventListener('click', () => {
+    if (sess.index + 1 < sess.questions.length) {
+      sess.index += 1;
+      sess.selected = null;
+    } else {
+      sess.finished = true;
+      state.quizHistory.unshift({
+        score: sess.score,
+        total: sess.questions.length,
+        region: sess.region,
+        date: todayKey(),
+      });
+      state.quizHistory = state.quizHistory.slice(0, 20);
+      saveState({ touchStreak: true });
+    }
+    renderQuizTab(host);
+  });
+}
+
+function renderScenariosTab(host) {
+  const sc = bundle.scenarios[ui.scenarioIndex % bundle.scenarios.length];
+  const done = state.scenariosDone.includes(sc.id);
+  const chosen = ui.scenarioChoice !== null ? sc.options[ui.scenarioChoice] : null;
+
+  host.innerHTML = `
+    <section class="quiz-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+        <span class="tag accent">${esc(getRegion(sc.regionId).shortName)}</span>
+        <span style="font-size:0.84rem; color:var(--ink-muted);">
+          Scenario ${ui.scenarioIndex + 1} of ${bundle.scenarios.length}
+          ${done ? ' · Completed' : ''}
+        </span>
+      </div>
+      <h2 style="margin:0.2rem 0 0.5rem;">${esc(sc.title)}</h2>
+      <p style="font-size:1rem; margin:0 0 0.9rem;">${esc(sc.prompt)}</p>
+
+      <div class="option-list">
+        ${sc.options
+          .map((opt, idx) => {
+            let cls = 'option-btn';
+            if (chosen) {
+              if (opt.verdict === 'best') cls += ' correct';
+              else if (idx === ui.scenarioChoice) cls += ' wrong';
+            }
+            return `<button type="button" class="${cls}" data-sc-opt="${idx}" ${chosen ? 'disabled' : ''}>${esc(opt.label)}</button>`;
+          })
+          .join('')}
+      </div>
+
+      ${
+        chosen
+          ? `
+        <div class="feedback-box ${chosen.verdict === 'best' ? 'ok' : 'warn'}">
+          <strong>${chosen.verdict === 'best' ? 'Thoughtful choice!' : 'Worth reconsidering:'}</strong>
+          ${esc(chosen.feedback)}
+        </div>
+      `
+          : ''
+      }
+
+      <div class="hero-actions">
+        <button class="btn btn-secondary btn-sm" type="button" id="prev-sc">Previous</button>
+        <button class="btn btn-primary btn-sm" type="button" id="next-sc">Next scenario</button>
+        <a class="btn btn-secondary btn-sm" href="#/traditions/${encodeURIComponent(sc.traditionId)}">Open lesson</a>
+      </div>
+    </section>
+  `;
+
+  host.querySelectorAll('[data-sc-opt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.scOpt);
+      ui.scenarioChoice = idx;
+      if (sc.options[idx].verdict === 'best' && !state.scenariosDone.includes(sc.id)) {
+        state.scenariosDone = [...state.scenariosDone, sc.id];
+        saveState({ touchStreak: true });
+      }
+      renderScenariosTab(host);
+    });
+  });
+
+  document.getElementById('prev-sc').addEventListener('click', () => {
+    ui.scenarioIndex = (ui.scenarioIndex - 1 + bundle.scenarios.length) % bundle.scenarios.length;
+    ui.scenarioChoice = null;
+    renderScenariosTab(host);
+  });
+
+  document.getElementById('next-sc').addEventListener('click', () => {
+    ui.scenarioIndex = (ui.scenarioIndex + 1) % bundle.scenarios.length;
+    ui.scenarioChoice = null;
+    renderScenariosTab(host);
+  });
+}
+
+function renderPractice() {
+  setActiveNav('practice');
+  appEl.innerHTML = `
+    <div class="section-header" style="margin-top:0.2rem">
+      <div>
+        <p class="eyebrow">Practice & Etiquette</p>
+        <h1>Ready to attend any wedding?</h1>
+        <p>Switch between quick knowledge quizzes and real-world guest etiquette scenarios.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" class="${ui.practiceTab === 'quiz' ? 'active' : ''}" data-tab="quiz">Knowledge Quiz</button>
+      <button type="button" role="tab" class="${ui.practiceTab === 'scenarios' ? 'active' : ''}" data-tab="scenarios">Etiquette Scenarios</button>
+    </div>
+
+    <div id="practice-host"></div>
+  `;
+
+  const host = document.getElementById('practice-host');
+  appEl.querySelectorAll('[data-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ui.practiceTab = btn.dataset.tab;
+      renderPractice();
+    });
+  });
+
+  if (ui.practiceTab === 'scenarios') renderScenariosTab(host);
+  else renderQuizTab(host);
+}
+
+function renderNotebook() {
+  setActiveNav('notebook');
+  const badges = computeBadges();
+  const savedItems = state.bookmarkedIds.map(getTradition).filter(Boolean);
+  const noteEntries = Object.entries(state.notes)
+    .filter(([, text]) => String(text).trim())
+    .map(([id, text]) => ({ tradition: getTradition(id), text }))
+    .filter((x) => x.tradition);
+
+  appEl.innerHTML = `
+    <div class="section-header" style="margin-top:0.2rem">
+      <div>
+        <p class="eyebrow">Personal Notebook</p>
+        <h1>Your learning journey</h1>
+        <p>Progress stays on your device first. Status: <strong>${esc(syncStatus)}</strong></p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-secondary btn-sm" type="button" id="export-json">Export JSON</button>
+        <button class="btn btn-danger btn-sm" type="button" id="reset-progress">Reset progress</button>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <strong>${state.learnedIds.length}/${bundle.counts.traditions}</strong>
+        <span>Customs learned</span>
+      </div>
+      <div class="stat-card">
+        <strong>${state.streak}</strong>
+        <span>Day streak</span>
+      </div>
+      <div class="stat-card">
+        <strong>${bestQuizPct()}%</strong>
+        <span>Best quiz score</span>
+      </div>
+      <div class="stat-card">
+        <strong>${state.scenariosDone.length}/${bundle.counts.scenarios}</strong>
+        <span>Scenarios cleared</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Milestones & Badges</h2>
+      <div class="badge-grid">
+        ${badges
+          .map(
+            (b) => `
+          <div class="badge-card ${b.earned ? 'earned' : ''}">
+            <strong>${b.earned ? '★ ' : ''}${esc(b.title)}</strong>
+            <span>${esc(b.desc)}</span>
+          </div>
+        `,
+          )
+          .join('')}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Bookmarked Customs (${savedItems.length})</h2>
+        ${
+          savedItems.length
+            ? `<div class="index-list">
+                ${savedItems
+                  .map(
+                    (t) =>
+                      `<a class="index-row" style="grid-template-columns:1fr auto; --accent:${esc(getRegion(t.regionId).accent)}" href="#/traditions/${encodeURIComponent(t.id)}">
+                        <div><strong>${esc(t.title)}</strong><div class="origin">${esc(t.origin)}</div></div>
+                        <span class="tag accent">${esc(getRegion(t.regionId).shortName)}</span>
+                      </a>`,
+                  )
+                  .join('')}
+              </div>`
+            : '<p style="color:var(--ink-muted); margin:0;">No bookmarks yet. Open any tradition lesson to save it here.</p>'
+        }
+      </section>
+
+      <section class="panel">
+        <h2>Personal Study Notes (${noteEntries.length})</h2>
+        ${
+          noteEntries.length
+            ? `<div class="symbol-list">
+                ${noteEntries
+                  .map(
+                    (entry) => `
+                  <a class="symbol-item" href="#/traditions/${encodeURIComponent(entry.tradition.id)}">
+                    <strong>${esc(entry.tradition.title)}</strong>
+                    <span>${esc(entry.text)}</span>
+                  </a>
+                `,
+                  )
+                  .join('')}
+              </div>`
+            : '<p style="color:var(--ink-muted); margin:0;">Add notes on any tradition page to keep family variations or reflections handy.</p>'
+        }
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Recent Quiz Attempts</h2>
+        ${
+          state.quizHistory.length
+            ? `<ul class="etiquette-list" style="list-style:none; padding-left:0;">
+                ${state.quizHistory
+                  .slice(0, 6)
+                  .map(
+                    (h) =>
+                      `<li><strong>${h.score}/${h.total}</strong> (${Math.round((h.score / h.total) * 100)}%) — ${esc(h.region)} · <span style="color:var(--ink-muted)">${esc(h.date)}</span></li>`,
+                  )
+                  .join('')}
+              </ul>`
+            : '<p style="color:var(--ink-muted); margin:0;">Complete a quiz in Practice to track your scores here.</p>'
+        }
+      </section>
+
+      <section class="panel">
+        <h2>Appearance</h2>
+        <p style="margin-top:0; color:var(--ink-muted); font-size:0.9rem;">Choose a light parchment canvas, candlelight dark mode, or follow your system setting.</p>
+        <div class="chip-row">
+          ${['system', 'light', 'dark']
+            .map(
+              (mode) =>
+                `<button type="button" class="chip ${state.theme === mode ? 'active' : ''}" data-theme-mode="${mode}">${mode[0].toUpperCase() + mode.slice(1)}</button>`,
+            )
+            .join('')}
+        </div>
+      </section>
+    </div>
+  `;
+
+  appEl.querySelectorAll('[data-theme-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.theme = btn.dataset.themeMode;
+      applyTheme();
+      saveState();
+      renderNotebook();
+    });
+  });
+
+  document.getElementById('export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `knotlore-notebook-${todayKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Notebook exported as JSON.');
+  });
+
+  document.getElementById('reset-progress').addEventListener('click', () => {
+    if (!window.confirm('Reset all learned customs, bookmarks, notes, and quiz history?')) return;
+    const keptTheme = state.theme;
+    state = { ...defaultState(), theme: keptTheme };
+    saveState();
+    showToast('Progress cleared.');
+    renderNotebook();
+  });
+}
+
+function route() {
+  if (!bundle) return;
+  const hash = location.hash || '#/';
+  if (hash === '#/' || hash === '#') {
+    renderHome();
+  } else if (hash === '#/library') {
+    renderLibrary();
+  } else if (hash.startsWith('#/traditions/')) {
+    const id = decodeURIComponent(hash.slice('#/traditions/'.length));
+    renderDetail(id);
+  } else if (hash === '#/compare') {
+    renderCompare();
+  } else if (hash === '#/practice') {
+    renderPractice();
+  } else if (hash === '#/notebook') {
+    renderNotebook();
+  } else {
+    renderHome();
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+async function fetchBundle() {
+  try {
+    const res = await fetch('/api/bundle', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    try {
+      localStorage.setItem(STORAGE_BUNDLE, JSON.stringify(data));
+    } catch {
+      // ignore storage errors
+    }
+    return data;
+  } catch (err) {
+    const cached = localStorage.getItem(STORAGE_BUNDLE);
+    if (cached) {
+      syncStatus = 'Offline cache';
+      return JSON.parse(cached);
+    }
+    throw err;
+  }
+}
+
+async function bootstrap() {
+  applyTheme();
+  updateOnlineBadge();
+  try {
+    bundle = await fetchBundle();
+    route();
+    scheduleSync();
+  } catch (err) {
+    renderError(`Unable to load wedding customs data (${err.message}).`);
+  }
+}
+
+themeToggleBtn.addEventListener('click', () => {
+  const current = resolveTheme(state.theme);
+  state.theme = current === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+});
+
+window.addEventListener('hashchange', route);
+window.addEventListener('online', () => {
+  updateOnlineBadge();
+  scheduleSync();
+});
+window.addEventListener('offline', updateOnlineBadge);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
+bootstrap();

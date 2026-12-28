@@ -1,0 +1,50 @@
+[
+  {
+    "id": "south-asia",
+    "name": "South Asia",
+    "shortName": "South Asia",
+    "tagline": "Vibrant multi-day blessings woven with turmeric, garlands, fire, and music.",
+    "accent": "#b84a39",
+    "pattern": "lotus"
+  },
+  {
+    "id": "east-asia",
+    "name": "East Asia",
+    "shortName": "East Asia",
+    "tagline": "Ceremonies honoring elders, harmony, shared cups, and auspicious colors.",
+    "accent": "#9c3d4d",
+    "pattern": "wave"
+  },
+  {
+    "id": "mediterranean-middle-east",
+    "name": "Mediterranean & Middle East",
+    "shortName": "Med. & M. East",
+    "tagline": "Hospitality, poetry, rhythmic processions, and sweet tokens of abundance.",
+    "accent": "#b98b2d",
+    "pattern": "arch"
+  },
+  {
+    "id": "sub-saharan-africa",
+    "name": "Sub-Saharan Africa",
+    "shortName": "Africa",
+    "tagline": "Union of families expressed through woven cloth, elders' counsel, and dance.",
+    "accent": "#3f6a52",
+    "pattern": "diamond"
+  },
+  {
+    "id": "europe-nordic",
+    "name": "Europe & Nordic",
+    "shortName": "Europe & Nordic",
+    "tagline": "Seasonal crowns, heirloom tokens, threshold songs, and communal toasts.",
+    "accent": "#46637f",
+    "pattern": "vine"
+  },
+  {
+    "id": "americas-caribbean",
+    "name": "Americas & Caribbean",
+    "shortName": "Americas",
+    "tagline": "Blended lineages celebrating unity through cords, coins, drums, and feasts.",
+    "accent": "#7b506f",
+    "pattern": "sun"
+  }
+]

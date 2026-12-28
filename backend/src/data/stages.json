@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pre-wedding",
+    "name": "Before the Vows",
+    "shortName": "Pre-Wedding",
+    "description": "Blessings, cleansing rituals, gifts, and family introductions leading up to the wedding day."
+  },
+  {
+    "id": "ceremony",
+    "name": "Sacred Ceremony",
+    "shortName": "Ceremony",
+    "description": "Vows, symbolic bindings, shared drinks, and rites that formally unite the couple."
+  },
+  {
+    "id": "attire-symbols",
+    "name": "Dress & Symbols",
+    "shortName": "Attire & Symbols",
+    "description": "Garments, crowns, jewelry, and heirloom objects carrying wishes for luck and identity."
+  },
+  {
+    "id": "feast-music",
+    "name": "Feast & Music",
+    "shortName": "Feast & Music",
+    "description": "Processions, rhythmic dances, symbolic foods, and joyful gatherings with guests."
+  },
+  {
+    "id": "post-wedding",
+    "name": "After the Wedding",
+    "shortName": "Post-Wedding",
+    "description": "Welcoming rituals, playful games, and shared meals marking the start of married life."
+  }
+]

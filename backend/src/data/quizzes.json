@@ -1,0 +1,254 @@
+[
+  {
+    "id": "q-saptapadi-witness",
+    "regionId": "south-asia",
+    "traditionId": "saptapadi",
+    "question": "In the Saptapadi (Seven Steps) ritual, what serves as the sacred witness to the couple's vows?",
+    "options": [
+      "A ceremonial brass bell",
+      "A sacred fire (Agni)",
+      "A floating lantern on water",
+      "A woven silk canopy"
+    ],
+    "answerIndex": 1,
+    "explanation": "The sacred fire (Agni) represents purity and light, witnessing each of the seven promises as the couple walks together."
+  },
+  {
+    "id": "q-haldi-guest",
+    "regionId": "south-asia",
+    "traditionId": "haldi-ceremony",
+    "question": "Which outfit choice is smartest when invited to a lively Haldi (turmeric blessing) ceremony?",
+    "options": [
+      "Delicate dry-clean-only formal silk",
+      "Head-to-toe velvet eveningwear",
+      "Breathable yellow or light clothes you don't mind staining",
+      "All-black mourning attire"
+    ],
+    "answerIndex": 2,
+    "explanation": "Turmeric stains easily and enthusiastically! Breathable yellow or light clothing matches the festive tone without stress."
+  },
+  {
+    "id": "q-sansankudo-sips",
+    "regionId": "east-asia",
+    "traditionId": "san-san-kudo",
+    "question": "Why is the Shinto sake ritual called San-San-Kudo?",
+    "options": [
+      "Three couples stand together under nine lanterns",
+      "The couple takes nine ceremonial sips from three stacked cups",
+      "Three family elders pour tea nine minutes apart",
+      "Guests clap three times in nine directions"
+    ],
+    "answerIndex": 1,
+    "explanation": "San-San-Kudo translates to 'three, three, nine'—each partner takes three sips from three stacked cups, completing nine auspicious sips."
+  },
+  {
+    "id": "q-tea-hands",
+    "regionId": "east-asia",
+    "traditionId": "chinese-tea-ceremony",
+    "question": "During a Chinese wedding tea ceremony, how should tea cups and red envelopes be offered or received?",
+    "options": [
+      "With the left hand only",
+      "With both hands",
+      "Placed silently behind the chair",
+      "Tossed gently onto a red cloth"
+    ],
+    "answerIndex": 1,
+    "explanation": "Offering and receiving cups or gifts with both hands expresses warmth, gratitude, and deep respect toward elders."
+  },
+  {
+    "id": "q-pyebaek-fruits",
+    "regionId": "east-asia",
+    "traditionId": "pyebaek",
+    "question": "What do parents playfully toss toward a cloth held by the couple during Korean Pyebaek?",
+    "options": [
+      "Candied almonds and coins",
+      "Jujubes (dates) and chestnuts",
+      "Rose petals and cardamom pods",
+      "Marigolds and cloves"
+    ],
+    "answerIndex": 1,
+    "explanation": "Jujubes and chestnuts symbolize sweetness, vitality, endurance, and abundance for the couple's future household."
+  },
+  {
+    "id": "q-red-attire",
+    "regionId": "east-asia",
+    "traditionId": "red-silk-attire",
+    "question": "In traditional East Asian weddings, what does wearing richly embroidered red silk symbolize?",
+    "options": [
+      "Solitude and quiet retreat",
+      "Warmth, prosperity, celebration, and good fortune",
+      "Mourning for the past season",
+      "A vow of silence during the feast"
+    ],
+    "answerIndex": 1,
+    "explanation": "Red radiates vitality, luck, and joyful abundance—often paired with phoenix and dragon embroidery symbolizing balanced partnership."
+  },
+  {
+    "id": "q-stefana-ribbon",
+    "regionId": "mediterranean-middle-east",
+    "traditionId": "greek-crowns",
+    "question": "What connects the two stefana (Greek wedding crowns) placed on the couple's heads?",
+    "options": [
+      "A gold chain locked with a padlock",
+      "A single continuous white ribbon",
+      "A braided strand of lavender",
+      "Two separate red tassels"
+    ],
+    "answerIndex": 1,
+    "explanation": "The single white ribbon links both crowns to express unbroken unity while honoring each partner's individuality."
+  },
+  {
+    "id": "q-sofreh-sugar",
+    "regionId": "mediterranean-middle-east",
+    "traditionId": "sofreh-aghd",
+    "question": "Why do relatives rub two sugar cones over a silk veil during the Persian Sofreh Aghd?",
+    "options": [
+      "To test whether the veil is waterproof",
+      "To symbolically rain sweetness onto the couple's life",
+      "To signal guests to begin serving dessert",
+      "To honor the local baker's guild"
+    ],
+    "answerIndex": 1,
+    "explanation": "Shaving sugar cones above the couple wishes them sweet words, warmth, and gentle days throughout marriage."
+  },
+  {
+    "id": "q-zaffe-meaning",
+    "regionId": "mediterranean-middle-east",
+    "traditionId": "zaffe-procession",
+    "question": "What is the hallmark energy of a Zaffe wedding entrance?",
+    "options": [
+      "Complete silence until the meal ends",
+      "A joyful procession of drums, horns, clapping, and line dance",
+      "A solo violin playing from behind a curtain",
+      "A formal parade of horse-drawn carriages indoors"
+    ],
+    "answerIndex": 1,
+    "explanation": "The zaffe fills the venue with rhythmic drumming, singing, and dabke dancing so every guest becomes part of the celebration."
+  },
+  {
+    "id": "q-kente-meaning",
+    "regionId": "sub-saharan-africa",
+    "traditionId": "kente-cloth",
+    "question": "Beyond visual beauty, what do the colors and woven patterns of Ghanaian kente cloth communicate?",
+    "options": [
+      "The exact date of the harvest festival",
+      "Proverbs, family pride, and symbolic values like peace or renewal",
+      "The seating chart for the banquet",
+      "Weather predictions for the rainy season"
+    ],
+    "answerIndex": 1,
+    "explanation": "Each weave and color in kente carries distinct meanings—such as gold for royalty and generosity, green for growth, and blue for peace."
+  },
+  {
+    "id": "q-knocking-role",
+    "regionId": "sub-saharan-africa",
+    "traditionId": "knocking-on-door",
+    "question": "Who leads the witty, respectful banter during the Ghanaian Knocking Ceremony (Kokooko)?",
+    "options": [
+      "The caterer and photographer",
+      "Family spokespersons (okyeame) representing both sides",
+      "The youngest cousins only",
+      "A neighborhood town crier"
+    ],
+    "answerIndex": 1,
+    "explanation": "Articulate spokespersons trade polite humor and formal intent on behalf of each family, building warmth and respect."
+  },
+  {
+    "id": "q-yoruba-prostration",
+    "regionId": "sub-saharan-africa",
+    "traditionId": "yoruba-prostration",
+    "question": "In Yoruba wedding traditions, what does the groom's full prostration (dobale) before the bride's parents express?",
+    "options": [
+      "Deep humility, gratitude, and respect for her family",
+      "A playful forfeit after losing a dance contest",
+      "A wish for cool rainy weather",
+      "A formal apology for arriving early"
+    ],
+    "answerIndex": 0,
+    "explanation": "Prostrating honors the parents' care and visibly commits the groom to cherishing the bride's entire family."
+  },
+  {
+    "id": "q-handfasting-phrase",
+    "regionId": "europe-nordic",
+    "traditionId": "handfasting",
+    "question": "Which popular English expression about marriage originates from Celtic handfasting?",
+    "options": [
+      "Walking on eggshells",
+      "Tying the knot",
+      "Breaking the ice",
+      "Crossing the bridge"
+    ],
+    "answerIndex": 1,
+    "explanation": "Ribbons are draped and knotted smoothly around the couple's clasped hands—literally 'tying the knot' as a keepsake."
+  },
+  {
+    "id": "q-polterabend-rule",
+    "regionId": "europe-nordic",
+    "traditionId": "polterabend",
+    "question": "What should guests be careful NEVER to smash at a German Polterabend?",
+    "options": [
+      "Old porcelain plates",
+      "Ceramic mugs",
+      "Glass bottles or mirrors",
+      "Terracotta flowerpots"
+    ],
+    "answerIndex": 2,
+    "explanation": "Porcelain shards symbolize good fortune, whereas breaking glass is traditionally seen as bad luck (and a safety hazard)."
+  },
+  {
+    "id": "q-bread-salt",
+    "regionId": "europe-nordic",
+    "traditionId": "bread-and-salt",
+    "question": "What do bread and salt together symbolize when Slavic parents greet the newlyweds?",
+    "options": [
+      "Wealth for travel and a fast boat",
+      "Nourishment (never knowing hunger) and resilience/friendship",
+      "Patience during winter storms only",
+      "Silent reflection before dinner"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bread offers wishes of abundance and warmth, while salt honors lasting friendship and flavor through life's sharper moments."
+  },
+  {
+    "id": "q-lasso-shape",
+    "regionId": "americas-caribbean",
+    "traditionId": "mexican-lasso",
+    "question": "What shape is formed when sponsors drape El Lazo over the couple's shoulders?",
+    "options": [
+      "A crescent moon",
+      "A figure-eight (infinity loop)",
+      "A triangle pointing upward",
+      "A spiral around the waist"
+    ],
+    "answerIndex": 1,
+    "explanation": "The figure-eight shape symbolizes eternity, equality, and shared destiny linking the two partners."
+  },
+  {
+    "id": "q-broom-meaning",
+    "regionId": "americas-caribbean",
+    "traditionId": "jumping-the-broom",
+    "question": "What deeper meaning gives Jumping the Broom its enduring significance?",
+    "options": [
+      "Predicting who wakes up earliest on Sundays",
+      "Honoring ancestors' resilience while sweeping away the past to enter a shared home",
+      "Marking the end of summer harvests",
+      "Thanking the venue staff"
+    ],
+    "answerIndex": 1,
+    "explanation": "Born from resilience when legal marriage was denied to enslaved African Americans, the ritual honors heritage and joy."
+  },
+  {
+    "id": "q-hora-shape",
+    "regionId": "americas-caribbean",
+    "traditionId": "hora-chair-dance",
+    "question": "During the Hora, why do guests form concentric rotating circles around the couple?",
+    "options": [
+      "To shield the musicians from wind",
+      "To show unbroken community joy with everyone sharing the moment equally",
+      "To decide who eats dessert first",
+      "To count down to midnight"
+    ],
+    "answerIndex": 1,
+    "explanation": "The unbroken circle celebrates equality and wraps the couple in collective love before hoisting them on chairs."
+  }
+]

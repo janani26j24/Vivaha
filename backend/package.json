@@ -1,0 +1,17 @@
+{
+  "name": "knotlore-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency Node.js REST API, JSON progress store, and static host for KnotLore.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/app.test.js",
+    "validate-data": "node scripts/validate-data.mjs"
+  }
+}

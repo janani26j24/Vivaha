@@ -1,0 +1,803 @@
+[
+  {
+    "id": "saptapadi",
+    "title": "Saptapadi (Seven Steps)",
+    "origin": "India & Nepal (Hindu traditions)",
+    "regionId": "south-asia",
+    "stageId": "ceremony",
+    "pronunciation": "sup-tuh-puh-dee",
+    "literalMeaning": "Seven steps",
+    "duration": "15–25 minutes",
+    "summary": "The couple takes seven steps together around a sacred fire, reciting promises for nourishment, strength, prosperity, harmony, family, health, and lifelong friendship.",
+    "meaning": "Fire (Agni) serves as the divine witness to the marriage. With each step the couple moves from individuals into equal partners supporting one another through every stage of life.",
+    "familyRole": "Parents formally bless the union, siblings playfully tie the couple's garments together, and relatives shower the pair with rice or flower petals at the seventh step.",
+    "steps": [
+      "The officiant kindles the sacred fire (havan) while reciting opening invocations.",
+      "The couple's shawl and saree or scarf ends are knotted together (gathbandhan).",
+      "Holding hands or walking closely, they take seven measured steps (or circles in North Indian variations).",
+      "Each step corresponds to a spoken vow covering shared sustenance, growth, joy, and friendship."
+    ],
+    "symbols": [
+      { "item": "Sacred Fire (Agni)", "meaning": "Purity, light, and an enduring witness to spoken vows." },
+      { "item": "Knotted Garment", "meaning": "Joining two lives, minds, and families into a shared path." },
+      { "item": "Rice & Petals", "meaning": "Wishes for abundance, fertility, and gentle beginnings." }
+    ],
+    "etiquette": {
+      "do": [
+        "Silence phones and stay seated calmly during the Sanskrit or regional chants.",
+        "Wear modest, festive attire; remove shoes if entering a sacred pavilion or mandap."
+      ],
+      "avoid": [
+        "Avoid stepping onto the mandap platform unless invited by the family.",
+        "Avoid wearing stark all-black or all-white outfits unless the invitation specifically requests them."
+      ]
+    },
+    "nuance": "North Indian ceremonies often perform seven full circuits (pheras), while many South Indian traditions place seven small mounds of rice that the couple steps on one by one.",
+    "relatedIds": ["haldi-ceremony", "san-san-kudo", "handfasting"]
+  },
+  {
+    "id": "haldi-ceremony",
+    "title": "Haldi (Turmeric Blessing)",
+    "origin": "India, Pakistan & Bangladesh",
+    "regionId": "south-asia",
+    "stageId": "pre-wedding",
+    "pronunciation": "hul-dee",
+    "literalMeaning": "Turmeric",
+    "duration": "1–2 hours",
+    "summary": "Friends and elders playfully brush golden turmeric paste mixed with rose water or sandalwood onto the couple's cheeks, arms, and feet before the wedding.",
+    "meaning": "Turmeric is celebrated for its brightening, cleansing, and protective qualities. The ritual marks a joyful transition into married life while warding off bad luck.",
+    "familyRole": "Elders begin with dignified blessings on the forehead and feet; younger relatives and friends quickly turn it into a laughter-filled celebration with music and marigold petals.",
+    "steps": [
+      "A fragrant paste of turmeric, chickpea flour, oil, and rose water is prepared in brass bowls.",
+      "The couple wears simple yellow or white outfits meant to absorb golden stains.",
+      "Relatives approach in turn, using mango leaves or fingertips to apply the paste.",
+      "Music, dhol rhythms, and flower showers often close the morning gathering."
+    ],
+    "symbols": [
+      { "item": "Golden Turmeric", "meaning": "Radiance, purification, warmth, and auspicious beginnings." },
+      { "item": "Marigold Garlands", "meaning": "Prosperity, optimism, and bright energy around the home." }
+    ],
+    "etiquette": {
+      "do": [
+        "Choose breathable yellow or light-colored clothing you don't mind staining.",
+        "Wait for the family's cue before playfully applying extra paste."
+      ],
+      "avoid": [
+        "Avoid wearing delicate silk or dry-clean-only formalwear to a lively haldi.",
+        "Do not rub paste near anyone's eyes or onto guests who step back."
+      ]
+    },
+    "nuance": "Known as pithi in Gujarati and Parsi homes, gaye holud in Bengali celebrations, and mayun in Pakistani Punjabi traditions, the ingredients and songs shift lovingly by region.",
+    "relatedIds": ["saptapadi", "henna-night", "mehendi-night"]
+  },
+  {
+    "id": "mehendi-night",
+    "title": "Mehendi Celebration",
+    "origin": "South Asia",
+    "regionId": "south-asia",
+    "stageId": "pre-wedding",
+    "pronunciation": "meh-hen-dee",
+    "literalMeaning": "Henna paste",
+    "duration": "2–4 hours",
+    "summary": "An aromatic afternoon or evening gathering where intricate botanical henna designs are painted onto hands and feet alongside singing, dancing, and sweets.",
+    "meaning": "The darkening stain symbolizes deepening affection and good fortune. Many families playfully hide the partner's initials inside the bride's artwork for a wedding-night search game.",
+    "familyRole": "Aunts, cousins, and friends host folk songs (sangeet-style) and help feed or fan the bride while her designs dry carefully.",
+    "steps": [
+      "Henna artists sketch paisleys, peacocks, mandalas, or modern motifs using fine cones.",
+      "Once the paste dries, a lemon-sugar dab helps seal the color for a richer stain.",
+      "Guests receive smaller designs while enjoying tea, street food snacks, and dance."
+    ],
+    "symbols": [
+      { "item": "Deep Red-Brown Stain", "meaning": "Strength of bond, joy, and warm welcome in the new home." },
+      { "item": "Peacock & Lotus Motifs", "meaning": "Beauty, grace, devotion, and renewal." }
+    ],
+    "etiquette": {
+      "do": [
+        "Join in the henna line if invited—it's a wonderful way to chat with family.",
+        "Keep hands still after getting henna so it doesn't smudge onto others' outfits."
+      ],
+      "avoid": [
+        "Don't wash your henna off immediately with soap; gently scrape off dried flakes hours later."
+      ]
+    },
+    "nuance": "In several communities grooms also receive a small lucky motif or initials on their palms.",
+    "relatedIds": ["henna-night", "haldi-ceremony", "baraat-procession"]
+  },
+  {
+    "id": "baraat-procession",
+    "title": "Baraat Procession",
+    "origin": "North India & Pakistan",
+    "regionId": "south-asia",
+    "stageId": "feast-music",
+    "pronunciation": "buh-raht",
+    "literalMeaning": "Wedding procession",
+    "duration": "30–90 minutes",
+    "summary": "A jubilant street procession accompanied by drummers, brass bands, and dancing relatives leading the groom to the venue, where the bride's family welcomes everyone.",
+    "meaning": "The baraat visually announces the union to the whole community and melts shyness between the two families through shared rhythm, laughter, and formal hospitality.",
+    "familyRole": "The groom's relatives dance ahead of him; the bride's family greets the procession at the entrance with garlands, sweets, and celebratory welcome songs (milni).",
+    "steps": [
+      "The groom dresses in festive attire and departs from home or a nearby meeting point.",
+      "Dhol drummers and musicians set an energetic tempo as relatives dance in the street.",
+      "At the venue gate, elders from both families embrace and exchange garlands (milni).",
+      "Everyone enters together to begin the main ceremony."
+    ],
+    "symbols": [
+      { "item": "Dhol Drum", "meaning": "Joyful announcement and beating heart of community celebration." },
+      { "item": "Milni Garlands", "meaning": "Mutual respect and warmth between the two extended families." }
+    ],
+    "etiquette": {
+      "do": [
+        "Wear comfortable footwear or bring flats—there's almost always dancing outdoors.",
+        "Smile, clap along, and follow the family's pace even if you don't know the steps."
+      ],
+      "avoid": [
+        "Avoid blocking traffic coordinators or standing directly behind a horse or vehicle."
+      ]
+    },
+    "nuance": "Modern couples increasingly choose eco-friendly vintage cars, bicycles, or joint processions where both partners enter dancing together.",
+    "relatedIds": ["zaffe-procession", "mehendi-night", "saptapadi"]
+  },
+  {
+    "id": "san-san-kudo",
+    "title": "San-San-Kudo (Three-Three-Nine)",
+    "origin": "Japan (Shinto traditions)",
+    "regionId": "east-asia",
+    "stageId": "ceremony",
+    "pronunciation": "sahn-sahn-koo-doh",
+    "literalMeaning": "Three, three, nine times",
+    "duration": "15 minutes",
+    "summary": "In a serene shrine hall, the couple shares nine ceremonial sips of sake from three stacked lacquered cups, silently sealing their commitment.",
+    "meaning": "Odd numbers are considered auspicious in Japan, and three represents heaven, earth, and humanity. Sharing sake from the same vessel unites the couple and honors both families.",
+    "familyRole": "Shrine attendants (miko) pour the sake gracefully while immediate relatives sit on opposite sides in solemn unity, later raising cups together as a new extended family.",
+    "steps": [
+      "A Shinto priest performs a purification blessing and reads an invocation.",
+      "From the smallest cup, the bride takes three gentle sips, followed by the groom taking three.",
+      "The order reverses for the middle cup (groom first, then bride).",
+      "The bride begins again on the largest cup, completing nine auspicious sips."
+    ],
+    "symbols": [
+      { "item": "Three Stacked Cups", "meaning": "Past, present, and future—and gratitude, honesty, and joy." },
+      { "item": "Sake (Omiki)", "meaning": "Sacred bond linking the couple, ancestors, and nature." }
+    ],
+    "etiquette": {
+      "do": [
+        "Observe quiet stillness throughout the shrine rite and bow respectfully when prompted.",
+        "Wear conservative formal attire in muted or festive tones."
+      ],
+      "avoid": [
+        "Avoid wearing all-white (reserved for the bride's kimono) or flashy flash photography inside the shrine."
+      ]
+    },
+    "nuance": "Many couples pair a quiet Shinto san-san-kudo with a lively modern banquet where speeches, music, and cake cutting take place.",
+    "relatedIds": ["chinese-tea-ceremony", "saptapadi", "greek-crowns"]
+  },
+  {
+    "id": "chinese-tea-ceremony",
+    "title": "Tea Ceremony (Jing Cha)",
+    "origin": "China, Taiwan & diaspora communities",
+    "regionId": "east-asia",
+    "stageId": "pre-wedding",
+    "pronunciation": "jeeng chah",
+    "literalMeaning": "Offering tea with respect",
+    "duration": "30–60 minutes",
+    "summary": "The couple serves sweetened tea from a red porcelain set to parents, grandparents, and older relatives as an expression of gratitude and formal family welcome.",
+    "meaning": "Rather than focusing only on romance, the tea ceremony celebrates filial respect and visually weaves the couple into two generations of loving support.",
+    "familyRole": "Elders sit in order of seniority, sip the tea, offer heartfelt advice, and present lucky red envelopes (hongbao) or gold heirloom jewelry.",
+    "steps": [
+      "Tea is brewed with red dates (jujubes) and lotus seeds for sweetness and harmony.",
+      "Kneeling or bowing slightly, the couple offers each elder a cup with both hands.",
+      "The couple addresses each elder by their new family title for the first time.",
+      "Elders sip, give blessings, and hand over red envelopes or keepsake bracelets."
+    ],
+    "symbols": [
+      { "item": "Red Dates & Lotus Seeds", "meaning": "Sweet life together and wishes for a flourishing household." },
+      { "item": "Double Happiness (囍)", "meaning": "Shared joy for both partner and family." },
+      { "item": "Red Envelopes (Hongbao)", "meaning": "Good fortune, warmth, and practical support." }
+    ],
+    "etiquette": {
+      "do": [
+        "If offered tea or handing a gift, always use both hands as a gesture of respect.",
+        "Wear cheerful reds, golds, pastels, or jewel tones."
+      ],
+      "avoid": [
+        "Avoid gifting clocks, sharp objects, or wrapping gifts in plain white or black paper."
+      ]
+    },
+    "nuance": "Some families hold the tea ceremony the morning of the wedding at each home; others gather everyone comfortably in a single hotel suite before the banquet.",
+    "relatedIds": ["san-san-kudo", "pyebaek", "red-silk-attire"]
+  },
+  {
+    "id": "pyebaek",
+    "title": "Pyebaek (Family Greeting)",
+    "origin": "Korea",
+    "regionId": "east-asia",
+    "stageId": "post-wedding",
+    "pronunciation": "peh-bek",
+    "literalMeaning": "Formal bow of respect",
+    "duration": "20–40 minutes",
+    "summary": "Dressed in vivid traditional hanbok, the newlyweds perform deep ceremonial bows to parents and elders before sharing playful chestnut-and-date blessings.",
+    "meaning": "Pyebaek honors ancestral roots and transitions smoothly from reverence to lighthearted humor—parents toss jujubes and chestnuts into the couple's silk cloth to predict joy and abundance.",
+    "familyRole": "Elders sit behind a low table arranged with dried fruit towers and tea; cousins and siblings cheer during the tossing game and piggyback ride.",
+    "steps": [
+      "The couple changes into traditional silk wedding attire and bows deeply toward the elders.",
+      "They pour and offer traditional cups of rice wine or jujube tea.",
+      "Parents share blessings and gently toss chestnuts and jujubes toward a cloth held by the couple.",
+      "Playful photo moments, often including a short piggyback walk, close the rite."
+    ],
+    "symbols": [
+      { "item": "Jujubes (Dates)", "meaning": "Fertility, vitality, and sweetness in marriage." },
+      { "item": "Chestnuts", "meaning": "Stability, endurance, and generations of prosperity." }
+    ],
+    "etiquette": {
+      "do": [
+        "Cheer warmly during the chestnut catch and keep the space calm during the deep bows."
+      ],
+      "avoid": [
+        "Avoid interrupting elders while they speak their personal advice to the couple."
+      ]
+    },
+    "nuance": "Traditionally held for the groom's family after the ceremony, contemporary Korean weddings widely include both sets of parents equally.",
+    "relatedIds": ["chinese-tea-ceremony", "red-silk-attire", "la-tornaboda"]
+  },
+  {
+    "id": "red-silk-attire",
+    "title": "Auspicious Red Bridal Attire",
+    "origin": "China, Vietnam & parts of South Asia",
+    "regionId": "east-asia",
+    "stageId": "attire-symbols",
+    "pronunciation": "chow-suh / xiu-he",
+    "literalMeaning": "Embroidered harmony jacket",
+    "duration": "Worn throughout celebration",
+    "summary": "Across many Asian cultures, brides and grooms wear richly embroidered scarlet or crimson silk garments decorated with phoenixes, dragons, or floral motifs.",
+    "meaning": "Red radiates warmth, vitality, prosperity, and protection from misfortune—turning clothing itself into a wearable blessing woven by artisans and elders.",
+    "familyRole": "Grandmothers and parents often help fasten heirloom hairpins, jade bangles, or gold necklaces while sharing family stories.",
+    "steps": [
+      "Tailors embroider balanced motifs such as peonies, waves, dragons, and phoenixes.",
+      "On the wedding morning, the couple dresses with help from parents or honored attendants.",
+      "Gold jewelry or silk sashes are added as tokens of generational love."
+    ],
+    "symbols": [
+      { "item": "Crimson Silk", "meaning": "Happiness, celebration, courage, and flourishing luck." },
+      { "item": "Dragon & Phoenix", "meaning": "Balanced partnership, mutual strength, and harmony." },
+      { "item": "Peony Blossoms", "meaning": "Honor, romance, and enduring abundance." }
+    ],
+    "etiquette": {
+      "do": [
+        "Ask the couple about their dress code—sometimes guests are encouraged to wear jewel tones or pastels so red shines."
+      ],
+      "avoid": [
+        "Avoid wearing head-to-toe bridal red unless guests are explicitly invited to do so."
+      ]
+    },
+    "nuance": "Many couples honor both heritage and modern tastes by wearing a red silk qipao/ao dai/lehenga for part of the day and a second outfit for the reception.",
+    "relatedIds": ["chinese-tea-ceremony", "kente-cloth", "norwegian-crown"]
+  },
+  {
+    "id": "henna-night",
+    "title": "Henna Night (Laylat al-Henna)",
+    "origin": "Morocco, Turkey, North Africa & Middle East",
+    "regionId": "mediterranean-middle-east",
+    "stageId": "pre-wedding",
+    "pronunciation": "lay-lat al hen-nah",
+    "literalMeaning": "Night of henna",
+    "duration": "2–4 hours",
+    "summary": "A candlelit evening of singing, folk dancing, and symbolic henna application welcoming the bride into a new chapter surrounded by women, family, and neighbors.",
+    "meaning": "Henna is regarded as carrying baraka (blessing), joy, and protection. The music shifts seamlessly from nostalgic ballads honoring parents to exuberant ululation and dance.",
+    "familyRole": "Mothers, sisters, and elders carry trays of candles, sweets, and fresh henna while singing traditional songs passed down through generations.",
+    "steps": [
+      "Guests gather in embroidered kaftans or festive attire beneath warm lanterns.",
+      "Family members carry a tray holding henna paste, rose water, candles, and sugar cones.",
+      "A master artist paints delicate geometric or floral patterns on the bride's palms and guests' hands.",
+      "Drums, clapping, and circle dances carry the celebration late into the evening."
+    ],
+    "symbols": [
+      { "item": "Candles", "meaning": "Illuminating a bright, safe path forward for the new home." },
+      { "item": "Sugar Cones & Milk", "meaning": "Sweetness, generosity, and pure intentions." }
+    ],
+    "etiquette": {
+      "do": [
+        "Clap along warmly to the rhythm and accept mint tea or pastries when offered."
+      ],
+      "avoid": [
+        "Check before photographing guests, as some henna gatherings are intimate family spaces."
+      ]
+    },
+    "nuance": "In Turkish kina gecesi traditions, a red velvet veil is draped over the bride while guests circle with glowing candles and sing emotional farewell songs.",
+    "relatedIds": ["mehendi-night", "haldi-ceremony", "zaffe-procession"]
+  },
+  {
+    "id": "zaffe-procession",
+    "title": "Zaffe Musical Entrance",
+    "origin": "Levant, Egypt & broader Arab world",
+    "regionId": "mediterranean-middle-east",
+    "stageId": "feast-music",
+    "pronunciation": "zah-feh",
+    "literalMeaning": "Grand wedding procession",
+    "duration": "20–45 minutes",
+    "summary": "Drummers, horn players, clapping guests, and traditional dancers escort the couple into the reception hall in an unforgettable surge of rhythm and celebration.",
+    "meaning": "The zaffe publicly honors the couple's joy, turns every guest into an active participant, and sets an electric mood of hospitality before the shared feast.",
+    "familyRole": "Parents flank the couple while siblings and friends weave in and out holding sparkling ribbons, clapping, and performing the line dance dabke.",
+    "steps": [
+      "Musicians assemble outside the hall doors playing tablas, duffs, and horns.",
+      "The doors swing open as singers chant welcome verses for the couple.",
+      "The couple dances down the aisle surrounded by clapping guests and celebratory ululation (zaghrouta).",
+      "The procession builds into a high-energy circle dance on the main floor."
+    ],
+    "symbols": [
+      { "item": "Tabla & Duff Drums", "meaning": "Heartbeat of shared joy uniting two families." },
+      { "item": "Linked Shoulders (Dabke)", "meaning": "Solidarity, strength, and lifelong community support." }
+    ],
+    "etiquette": {
+      "do": [
+        "Leave a clear pathway for the musicians and couple, then eagerly jump into the dabke when waved over."
+      ],
+      "avoid": [
+        "Avoid standing stiffly in the middle of the procession lane just to film on your phone."
+      ]
+    },
+    "nuance": "From Lebanese dabke lines to Egyptian candle dancers (shamaadan), every city brings its own signature beat and costume.",
+    "relatedIds": ["baraat-procession", "henna-night", "hora-chair-dance"]
+  },
+  {
+    "id": "greek-crowns",
+    "title": "Stefana (Wedding Crowns)",
+    "origin": "Greece & Eastern Orthodox traditions",
+    "regionId": "mediterranean-middle-east",
+    "stageId": "ceremony",
+    "pronunciation": "steh-fah-nah",
+    "literalMeaning": "Crowns or wreaths",
+    "duration": "15 minutes",
+    "summary": "Two slender crowns joined by a single white ribbon are placed on the couple's heads and gracefully exchanged three times during the ceremony.",
+    "meaning": "The crowns honor the couple as the stewards of their new household while the single ribbon reminds them that two distinct people move forward connected as one.",
+    "familyRole": "The koumbaros or koumbara (chief sponsor/witness) swaps the crowns three times and leads the couple around the ceremonial table.",
+    "steps": [
+      "The priest blesses the pair of wreaths made of orange blossoms, olive leaves, or precious metal.",
+      "Each partner receives a crown joined by one continuous silk ribbon.",
+      "The sponsor crosses their arms and exchanges the crowns three times above the couple's heads.",
+      "Later, the crowns are kept in a glass case at home as an heirloom reminder."
+    ],
+    "symbols": [
+      { "item": "Connecting White Ribbon", "meaning": "Unbroken unity and shared responsibility." },
+      { "item": "Orange Blossoms / Olive Leaves", "meaning": "Sweetness, peace, endurance, and resilience." }
+    ],
+    "etiquette": {
+      "do": [
+        "Stand respectfully when the congregation rises for the Gospel reading and crowning.",
+        "Dress neatly for a house of worship; shoulders are traditionally covered."
+      ],
+      "avoid": [
+        "Avoid crossing legs casually or speaking loudly during the solemn chants."
+      ]
+    },
+    "nuance": "After the ceremony, Greek guests commonly receive koufeta—an odd number of sugar-coated almonds wrapped in tulle symbolizing life's bitter and sweet moments blended together.",
+    "relatedIds": ["san-san-kudo", "mexican-lasso", "norwegian-crown"]
+  },
+  {
+    "id": "sofreh-aghd",
+    "title": "Sofreh Aghd (Ceremonial Spread)",
+    "origin": "Iran (Persian traditions)",
+    "regionId": "mediterranean-middle-east",
+    "stageId": "attire-symbols",
+    "pronunciation": "soh-freh ahgd",
+    "literalMeaning": "Wedding contract spread",
+    "duration": "30–45 minutes",
+    "summary": "A lush, sunlit floor spread arranged with a mirror, candlesticks, herbs, honey, rose water, and flatbread creates a living poem of wishes directly in front of the couple.",
+    "meaning": "Every object on the sofreh represents a concrete blessing—light, clarity, sweetness, protection, and nourishment—turning abstract vows into something you can see, smell, and taste.",
+    "familyRole": "Happily married female relatives rub two sugar cones over a silk veil held above the couple, showering them with symbolic sweetness throughout the vows.",
+    "steps": [
+      "The couple sits side by side facing a radiant mirror flanked by two lit candlesticks.",
+      "When asked for consent, friends playfully delay the bride's 'yes' three times ('she's gone to pick flowers!').",
+      "Once the bride says yes, relatives rain shaved sugar onto the suspended veil.",
+      "The couple dips pinky fingers into honey and feeds each other to sweeten their life ahead."
+    ],
+    "symbols": [
+      { "item": "Mirror & Candelabras", "meaning": "Clarity, light, and brightness in the couple's future." },
+      { "item": "Shaved Sugar Cones", "meaning": "Wishes for sweet words and gentle days." },
+      { "item": "Honey", "meaning": "Harmony and tenderness from the very first moment." }
+    ],
+    "etiquette": {
+      "do": [
+        "Walk calmly around the delicate floor spread and admire the symbolism up close after the vows."
+      ],
+      "avoid": [
+        "Avoid stepping onto the decorative cloth or placing cups/bags on the sofreh."
+      ]
+    },
+    "nuance": "Many families weave poetry by Hafez or Rumi into the ceremony and tailor the sofreh with heirloom embroidery passed down through generations.",
+    "relatedIds": ["greek-crowns", "mexican-lasso", "chinese-tea-ceremony"]
+  },
+  {
+    "id": "kente-cloth",
+    "title": "Kente Cloth Wrapping",
+    "origin": "Ghana (Ashanti & Ewe traditions)",
+    "regionId": "sub-saharan-africa",
+    "stageId": "attire-symbols",
+    "pronunciation": "ken-teh",
+    "literalMeaning": "Basket-woven cloth",
+    "duration": "Worn during traditional ceremony",
+    "summary": "Couples wear dazzling handwoven strips of kente cloth in coordinated colors and patterns whose geometric weaves encode proverbs, history, and family pride.",
+    "meaning": "Rather than simply dressing up, the couple literally wraps themselves in ancestral wisdom, royalty, and unity—often wearing matching patterns to show one household.",
+    "familyRole": "Elders help drape the wide cloth cleanly over the shoulder while families present matching fabrics and beads as meaningful blessings.",
+    "steps": [
+      "Master weavers create narrow silk-and-cotton strips on horizontal looms and stitch them into wide robes.",
+      "Families select colors with specific meanings (gold for wealth, green for renewal, blue for peace).",
+      "During the traditional introduction ceremony, both partners enter displaying harmonized prints."
+    ],
+    "symbols": [
+      { "item": "Gold Threads", "meaning": "Royalty, generosity, and spiritual warmth." },
+      { "item": "Green Patterns", "meaning": "Growth, harvest, and vitality." },
+      { "item": "Blue Motifs", "meaning": "Peacefulness, harmony, and steady love." }
+    ],
+    "etiquette": {
+      "do": [
+        "Compliment the cloth's craftsmanship and ask about its pattern name—hosts love sharing its proverb."
+      ],
+      "avoid": [
+        "Avoid casually wearing royal kente patterns as a costume without understanding or being invited to wear them."
+      ]
+    },
+    "nuance": "A growing number of diaspora couples commission custom kente stoles or accents alongside tailored modern attire.",
+    "relatedIds": ["red-silk-attire", "norwegian-crown", "knocking-on-door"]
+  },
+  {
+    "id": "knocking-on-door",
+    "title": "Knocking Ceremony (Kokooko)",
+    "origin": "Ghana",
+    "regionId": "sub-saharan-africa",
+    "stageId": "pre-wedding",
+    "pronunciation": "koh-koh-koh",
+    "literalMeaning": "Sound of knocking on a door",
+    "duration": "30–90 minutes",
+    "summary": "A lively, warmhearted family gathering where representatives of the groom literally 'knock' at the bride's home, share riddles and humor, and formally state their intent to unite the families.",
+    "meaning": "Marriage joins two communities, not just two people. The witty spokespersons (okyeame) break the ice and make sure every elder feels respected and included.",
+    "familyRole": "Spokespersons trade polite banter on behalf of both families, and elders evaluate hospitality, sincerity, and blessings before inviting everyone to share refreshments.",
+    "steps": [
+      "The groom's delegation arrives bearing neatly wrapped traditional gifts.",
+      "A spokesperson politely greets the household and announces the purpose of the visit ('we saw a blooming flower in your garden').",
+      "The bride's family responds with playful humor, welcomes the guests, and introduces the couple.",
+      "Elders offer prayers and libations or blessings, followed by laughter and food."
+    ],
+    "symbols": [
+      { "item": "Formal Knocking", "meaning": "Transparency, humility, and respect for family stewardship." },
+      { "item": "Wrapped Gift Trays", "meaning": "Readiness to cherish and support a shared life." }
+    ],
+    "etiquette": {
+      "do": [
+        "Dress crisply and greet elders respectfully—often with a handshake, nod, or greeting in order of seniority."
+      ],
+      "avoid": [
+        "Avoid rushing the playful back-and-forth negotiation; the humor is the heart of the ritual."
+      ]
+    },
+    "nuance": "Many Ghanaian couples host the traditional knocking and engagement as a vibrant day separate from or right before a church or civil ceremony.",
+    "relatedIds": ["kente-cloth", "yoruba-prostration", "chinese-tea-ceremony"]
+  },
+  {
+    "id": "yoruba-prostration",
+    "title": "Dobale & Idobale (Respectful Greeting)",
+    "origin": "Nigeria (Yoruba traditions)",
+    "regionId": "sub-saharan-africa",
+    "stageId": "ceremony",
+    "pronunciation": "doh-bah-leh",
+    "literalMeaning": "To lie flat in respect",
+    "duration": "10–15 minutes",
+    "summary": "With joyous drumming and cheering, the groom and his friends lie flat (prostrate) before the bride's parents to honor their care, while the bride kneels gracefully before the groom's elders.",
+    "meaning": "The ritual visibly expresses humility, gratitude, and the promise to treasure the partner's family as one's own—turning respect into an unforgettable moment of celebration.",
+    "familyRole": "The Alaga Ijoko and Alaga Iduro (charismatic ceremony hosts) guide the banter, songs, and blessings so every generation participates enthusiastically.",
+    "steps": [
+      "The ceremony host introduces the groom and his entourage to the bride's seated family.",
+      "The groom and his friends prostrate completely while the bride's parents smile and pronounce blessings.",
+      "When invited to rise, the groom joyfully dances toward his partner.",
+      "The bride later kneels respectfully before the groom's parents to receive their prayers and embrace."
+    ],
+    "symbols": [
+      { "item": "Full Prostration", "meaning": "Deep humility, gratitude, and trustworthiness." },
+      { "item": "Matching Aso-Ebi", "meaning": "Unified family identity worn by supportive friends and kin." }
+    ],
+    "etiquette": {
+      "do": [
+        "Join the clapping and cheering, and wear the family's chosen color palette (aso-ebi) if invited."
+      ],
+      "avoid": [
+        "Never remain seated with crossed arms while elders are offering formal blessings."
+      ]
+    },
+    "nuance": "Nigerian weddings frequently celebrate love with joyful 'spraying' of small bills on the dance floor—always done warmly, respectfully, and gathered up by attendants.",
+    "relatedIds": ["knocking-on-door", "kente-cloth", "jumping-the-broom"]
+  },
+  {
+    "id": "ethiopian-melse",
+    "title": "Melse (Day-After Homecoming)",
+    "origin": "Ethiopia & Eritrea",
+    "regionId": "sub-saharan-africa",
+    "stageId": "post-wedding",
+    "pronunciation": "mel-seh",
+    "literalMeaning": "The return",
+    "duration": "Full afternoon & evening",
+    "summary": "Following the wedding day, families reunite in handwoven white cotton habesha kemis trimmed with glittering gold borders for elders' blessings, coffee, and shoulder-shaking eskista dance.",
+    "meaning": "Melse extends celebration beyond a single rushed evening, allowing both sides to relax together, honor ancestors, and enjoy slow coffee hospitality.",
+    "familyRole": "Grandmothers roast green coffee beans over charcoal while elders drape fine scarves (netela) and sing welcoming melodies.",
+    "steps": [
+      "Guests gather in woven ivory cotton outfits accented with colorful embroidered borders.",
+      "The traditional coffee ceremony fills the room with fragrant smoke and roasted aroma.",
+      "Elders chant blessings and place gifts or symbolic shawls around the newlyweds' shoulders.",
+      "Music rises into joyful eskista dances performed by young and old alike."
+    ],
+    "symbols": [
+      { "item": "White Handwoven Cotton", "meaning": "Purity, warmth, and cultural continuity." },
+      { "item": "Coffee Ceremony", "meaning": "Time, hospitality, patience, and deep conversation." }
+    ],
+    "etiquette": {
+      "do": [
+        "Accept all three rounds of coffee if time allows—each pour carries its own blessing.",
+        "Move your shoulders freely if invited to join the eskista circle!"
+      ],
+      "avoid": [
+        "Avoid rushing out right after greeting; unhurried warmth is what makes melse special."
+      ]
+    },
+    "nuance": "During the wedding itself, couples are also often wrapped together under a single gleaming kaba cloak symbolizing shared shelter.",
+    "relatedIds": ["la-tornaboda", "pyebaek", "kente-cloth"]
+  },
+  {
+    "id": "handfasting",
+    "title": "Handfasting Ribbon Binding",
+    "origin": "Scotland, Ireland & Celtic traditions",
+    "regionId": "europe-nordic",
+    "stageId": "ceremony",
+    "pronunciation": "hand-fas-ting",
+    "literalMeaning": "Binding of hands",
+    "duration": "5–15 minutes",
+    "summary": "The couple joins hands as ribbons or braided cords—often in family tartans or meaningful colors—are gently looped around their wrists in an infinity knot.",
+    "meaning": "Handfasting is literally where the phrase 'tying the knot' comes from. When the couple carefully slides their hands free, the knot itself remains tied in the cord as a keepsake.",
+    "familyRole": "Parents, children, or close friends often step forward one by one to lay a colored ribbon across the couple's hands while reading a short wish.",
+    "steps": [
+      "The couple faces each other and joins hands (often right-to-right and left-to-left).",
+      "The officiant or loved ones drape colorful ribbons or heirloom tartan cloth over their clasped hands.",
+      "Each ribbon color is named aloud—such as green for health, blue for loyalty, or gold for warmth.",
+      "The ends are knotted smoothly underneath, and the bound hands are lifted in celebration."
+    ],
+    "symbols": [
+      { "item": "Infinity Knot", "meaning": "Two lives interwoven yet keeping their own strength." },
+      { "item": "Heirloom Tartan", "meaning": "Bringing ancestry and chosen community together." }
+    ],
+    "etiquette": {
+      "do": [
+        "Listen warmly if asked to place a ribbon, and keep your spoken wish brief and heartfelt."
+      ],
+      "avoid": [
+        "Avoid pulling cords tight—they should rest comfortably and gently over the wrists."
+      ]
+    },
+    "nuance": "Historically a betrothal promise lasting 'a year and a day', modern handfasting is used both within legal marriages and secular vow renewals worldwide.",
+    "relatedIds": ["mexican-lasso", "saptapadi", "greek-crowns"]
+  },
+  {
+    "id": "norwegian-crown",
+    "title": "Brudekrone (Silver Bridal Crown)",
+    "origin": "Norway & Nordic traditions",
+    "regionId": "europe-nordic",
+    "stageId": "attire-symbols",
+    "pronunciation": "broo-deh-kroh-neh",
+    "literalMeaning": "Bridal crown",
+    "duration": "Worn during ceremony & procession",
+    "summary": "Ornate silver or gilded crowns hung with tiny shimmering spoons and bangles are worn by brides, often paired with regional folk dress (bunad) and fiddle processions.",
+    "meaning": "Historically kept by the local parish and lent to brides across generations, the crown's gentle chime symbolizes celebration, clarity, and keeping misfortune at bay.",
+    "familyRole": "Mothers and aunts help secure heirloom brooches (solje) and pass down family crowns or folk embroidery sewn across decades.",
+    "steps": [
+      "The couple wears intricately embroidered wool bunad garments unique to their home valley.",
+      "A gleaming silver crown with dangling leaf-shaped pendants rests lightly on braided hair.",
+      "A Hardanger fiddler leads the couple along country paths to the ceremony and feast."
+    ],
+    "symbols": [
+      { "item": "Dangling Silver Spangles", "meaning": "Soft musical chime symbolizing joy and protection." },
+      { "item": "Regional Bunad", "meaning": "Belonging to landscape, craft, and ancestry." }
+    ],
+    "etiquette": {
+      "do": [
+        "Respect the craftsmanship of family bunads—they are treasured lifelong heirlooms."
+      ],
+      "avoid": [
+        "Avoid touching or adjusting someone's silver crown or brooches without asking."
+      ]
+    },
+    "nuance": "Modern Nordic weddings also feature the joyful kransekake—a towering almond-ring cake stacked into a cone with tiny flags and hidden wine bottles inside.",
+    "relatedIds": ["greek-crowns", "red-silk-attire", "kente-cloth"]
+  },
+  {
+    "id": "bread-and-salt",
+    "title": "Bread & Salt Welcome",
+    "origin": "Poland, Ukraine & broader Slavic regions",
+    "regionId": "europe-nordic",
+    "stageId": "post-wedding",
+    "pronunciation": "khleb ee sohl",
+    "literalMeaning": "Bread and salt",
+    "duration": "10–15 minutes",
+    "summary": "As the newlyweds arrive at the reception, parents greet them with a round braided loaf (korovai) and a pinch of salt—followed by a lighthearted bite to share hospitality and luck.",
+    "meaning": "Bread wishes that the couple may never know hunger; salt adds flavor, resilience, and friendship through life's sharper moments.",
+    "familyRole": "Both sets of parents stand together at the threshold offering blessings, while guests sing celebratory songs and raise welcoming glasses.",
+    "steps": [
+      "Parents hold an embroidered linen towel topped with decorated sweet bread and a small dish of salt.",
+      "The couple bows gently, kisses the loaf, breaks off a piece, dips it in salt, and shares a bite.",
+      "In many homes, they then sip from small glasses and toss them over their shoulders for luck."
+    ],
+    "symbols": [
+      { "item": "Decorated Bread (Korovai)", "meaning": "Abundance, warmth, and nourishment shared with guests." },
+      { "item": "Pinch of Salt", "meaning": "Wisdom, preservation, and enduring love." }
+    ],
+    "etiquette": {
+      "do": [
+        "Gather near the entrance doorway with applause when invited to cheer the welcome."
+      ],
+      "avoid": [
+        "Stay attentive if celebratory glasses are tossed so everyone steps safely clear."
+      ]
+    },
+    "nuance": "Some families playfully see who tears off the larger piece of bread as a lighthearted joke about who will manage the household.",
+    "relatedIds": ["polterabend", "pyebaek", "ethiopian-melse"]
+  },
+  {
+    "id": "polterabend",
+    "title": "Polterabend (Dish-Breaking Eve)",
+    "origin": "Germany",
+    "regionId": "europe-nordic",
+    "stageId": "pre-wedding",
+    "pronunciation": "pohl-ter-ah-bend",
+    "literalMeaning": "Rumble evening",
+    "duration": "2–4 hours",
+    "summary": "Before the wedding day, neighbors and friends gather informally outside the couple's home to toss old porcelain dishes—which the couple sweeps up side by side.",
+    "meaning": "The cheerful clatter symbolizes clearing away gloom, while sweeping the shards together humorously practices teamwork for life's everyday messes.",
+    "familyRole": "Neighbors—even those without a formal ceremony invitation—often drop by with plates, snacks, and hearty congratulations.",
+    "steps": [
+      "Friends arrive with old ceramic plates, mugs, and flowerpots wrapped safely.",
+      "After cheerful toasts, guests smash porcelain against a designated patio or tarp.",
+      "The couple takes broom and dustpan together, cheered on by neighbors."
+    ],
+    "symbols": [
+      { "item": "Ceramic Shards", "meaning": "Good fortune ('Scherben bringen Glück')." },
+      { "item": "Two Brooms", "meaning": "Sharing household chores and rebuilding side by side." }
+    ],
+    "etiquette": {
+      "do": [
+        "Bring only stoneware, porcelain, or ceramic—never glass or mirrors—and wear closed-toe shoes."
+      ],
+      "avoid": [
+        "Never break glass (seen as bad luck) or toss dishes near pets or bare feet."
+      ]
+    },
+    "nuance": "Polterabend is relaxed and neighborly, contrasting nicely with the dressier civil or church wedding that follows.",
+    "relatedIds": ["bread-and-salt", "la-tornaboda", "baraat-procession"]
+  },
+  {
+    "id": "mexican-lasso",
+    "title": "El Lazo (Wedding Lasso)",
+    "origin": "Mexico, Spain & Latin American communities",
+    "regionId": "americas-caribbean",
+    "stageId": "ceremony",
+    "pronunciation": "el lah-soh",
+    "literalMeaning": "The lasso or loop",
+    "duration": "10 minutes",
+    "summary": "After vows are exchanged, honored sponsors gently drape an oversized rosary or floral cord shaped like a figure-eight around the couple's shoulders.",
+    "meaning": "The infinity shape links both partners as equals protected by faith, family, and unwavering partnership throughout the years ahead.",
+    "familyRole": "Padrinos and madrinas (chosen godparents/mentors) gift and place the lasso, honoring their steady guidance in the couple's lives.",
+    "steps": [
+      "Once the rings and vows are complete, the couple kneels or stands closely together.",
+      "The sponsors place one loop gently over the first partner's shoulders and twist the cord into a figure-eight.",
+      "The second loop rests on the other partner's shoulders while a blessing is spoken.",
+      "At the end of the prayer, the sponsors lift the lasso to present as a cherished keepsake."
+    ],
+    "symbols": [
+      { "item": "Figure-Eight Cord", "meaning": "Eternity, balance, and shared destiny." },
+      { "item": "Orange Blossoms / Beads", "meaning": "Devotion, sweetness, and prayers woven together." }
+    ],
+    "etiquette": {
+      "do": [
+        "Respect the quiet reverence of the moment; it often happens right before the final blessing."
+      ],
+      "avoid": [
+        "Avoid snapping loud flash photos right behind the sponsors during the prayer."
+      ]
+    },
+    "nuance": "Many couples pair El Lazo with Las Arras—13 gold coins poured gently between each other's cupped hands as a promise to steward resources thoughtfully.",
+    "relatedIds": ["handfasting", "greek-crowns", "jumping-the-broom"]
+  },
+  {
+    "id": "jumping-the-broom",
+    "title": "Jumping the Broom",
+    "origin": "African American & diaspora communities",
+    "regionId": "americas-caribbean",
+    "stageId": "ceremony",
+    "pronunciation": "jumping the broom",
+    "literalMeaning": "Crossing into a new home",
+    "duration": "5 minutes",
+    "summary": "Hand-in-hand at the close of their ceremony, the couple leaps together over a decorated wooden broom laid across the aisle as guests burst into applause.",
+    "meaning": "Rooted in resilience during eras when enslaved African Americans were denied legal marriage, jumping the broom honors ancestors while playfully sweeping away the past to enter a shared home.",
+    "familyRole": "Relatives often hand-decorate the broom handle with family ribbons, lace, cowrie shells, and kente accents, then display it proudly on the couple's wall.",
+    "steps": [
+      "Following the pronouncement, an officiant or elder shares the history behind the broom.",
+      "Loved ones place the decorated broom horizontally in front of the couple.",
+      "On the count of three, guests shout joyfully as the couple leaps cleanly over together.",
+      "Hand in hand, they dance back up the aisle to celebratory music."
+    ],
+    "symbols": [
+      { "item": "Woven Straw Broom", "meaning": "Sweeping away negativity and honoring ancestral endurance." },
+      { "item": "Decorated Handle Ribbons", "meaning": "Creative love woven by family and community." }
+    ],
+    "etiquette": {
+      "do": [
+        "Count down loudly and celebrate warmly—it is a jubilant high point of the ceremony."
+      ],
+      "avoid": [
+        "Avoid treating the tradition as a mere novelty; appreciate its deep historical meaning."
+      ]
+    },
+    "nuance": "Different families attach personal charms, dried lavender, or initials of past generations along the broom handle.",
+    "relatedIds": ["mexican-lasso", "yoruba-prostration", "kente-cloth"]
+  },
+  {
+    "id": "hora-chair-dance",
+    "title": "The Hora & Chair Lifting",
+    "origin": "Jewish communities across the Americas, Europe & Israel",
+    "regionId": "americas-caribbean",
+    "stageId": "feast-music",
+    "pronunciation": "hoh-rah",
+    "literalMeaning": "Circle dance",
+    "duration": "15–25 minutes",
+    "summary": "Concentric circles of guests spin joyfully arm-in-arm around the couple before strong friends hoist both partners high into the air on sturdy chairs linked by a napkin.",
+    "meaning": "The unbroken circle declares that there are no hierarchies in joy—everyone surrounds and lifts the couple literally and emotionally into married life.",
+    "familyRole": "Parents are often hoisted in chairs as well, honoring their lifelong love while grandchildren weave through the rings clapping.",
+    "steps": [
+      "Musicians strike up 'Hava Nagila' or lively klezmer melodies.",
+      "Guests link hands or shoulders, stepping grapevines in concentric rotating circles.",
+      "Attendants bring two sturdy, armless chairs onto the dance floor.",
+      "The couple is raised smoothly while waving a white handkerchief stretched between them."
+    ],
+    "symbols": [
+      { "item": "Unbroken Circle", "meaning": "Community equity, warmth, and collective blessing." },
+      { "item": "Lifted Chairs", "meaning": "Elevating and celebrating the couple above the ordinary day." }
+    ],
+    "etiquette": {
+      "do": [
+        "Join the outer circle at a comfortable pace—no dance experience required!",
+        "Wear sturdy shoes if volunteering to lift a chair, and always bend your knees."
+      ],
+      "avoid": [
+        "Never drop focus or juggle a drink while holding someone's chair leg."
+      ]
+    },
+    "nuance": "At traditional Jewish weddings, the ceremony often concludes with breaking a glass wrapped in cloth—reminding guests that joy lives alongside compassion for a fragile world.",
+    "relatedIds": ["zaffe-procession", "baraat-procession", "bread-and-salt"]
+  },
+  {
+    "id": "la-tornaboda",
+    "title": "La Tornaboda (Day-After Feast)",
+    "origin": "Mexico, Guatemala & Latin America",
+    "regionId": "americas-caribbean",
+    "stageId": "post-wedding",
+    "pronunciation": "lah tor-nah-boh-dah",
+    "literalMeaning": "Return to the wedding",
+    "duration": "2–5 hours",
+    "summary": "The morning or afternoon after the big wedding, close friends and family reconvene in casual clothes for steaming bowls of savory soup, music, and relaxed storytelling.",
+    "meaning": "After months of planning and a whirlwind wedding night, la tornaboda gives everyone room to actually sit down, laugh over highlights, and solidify lasting friendships across both families.",
+    "familyRole": "Aunts, grandparents, and close friends bring extra dishes, share photos from the night before, and welcome out-of-town travelers warmly.",
+    "steps": [
+      "Hosts prepare hearty comforting food such as pozole, chilaquiles, tamales, or broth.",
+      "Guests drift in comfortably dressed, swapping funny memories from the dance floor.",
+      "Acoustic guitars or soft playlists keep the afternoon unhurried and cozy."
+    ],
+    "symbols": [
+      { "item": "Shared Comfort Soup", "meaning": "Recovery, warmth, and turning two parties into one family." },
+      { "item": "Second Gathering", "meaning": "Hospitality that lingers beyond formal vows." }
+    ],
+    "etiquette": {
+      "do": [
+        "Arrive relaxed, greet everyone warmly, and offer to share your favorite candid photos from the night before."
+      ],
+      "avoid": [
+        "Don't stress about formal wear—smart-casual comfort is part of the charm."
+      ]
+    },
+    "nuance": "Many multi-cultural couples around the world adopt a casual farewell brunch inspired by traditions like la tornaboda and Ethiopian melse.",
+    "relatedIds": ["ethiopian-melse", "pyebaek", "polterabend"]
+  }
+]

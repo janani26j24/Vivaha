@@ -1,0 +1,10 @@
+{
+  "name": "knotlore-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first Progressive Web App client for KnotLore.",
+  "type": "module",
+  "scripts": {
+    "check": "node --check pwa/app.js && node --check pwa/sw.js"
+  }
+}

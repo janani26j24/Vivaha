@@ -1,0 +1,194 @@
+[
+  {
+    "id": "sc-haldi-outfit",
+    "traditionId": "haldi-ceremony",
+    "regionId": "south-asia",
+    "title": "Packing for a Morning Haldi",
+    "prompt": "Your friend invites you to a bright outdoor Haldi blessing before the main wedding. You're deciding what to wear.",
+    "options": [
+      {
+        "label": "Wear a crisp designer ivory silk suit to look extra polished.",
+        "verdict": "tricky",
+        "feedback": "Turmeric stains vividly and permanently—you'll likely feel tense dodging playful splashes instead of enjoying the morning."
+      },
+      {
+        "label": "Wear comfortable yellow cotton clothes you don't mind getting golden stains on.",
+        "verdict": "best",
+        "feedback": "Perfect! You'll match the cheerful golden theme and relax completely while celebrating with family and friends."
+      },
+      {
+        "label": "Skip the morning and show up only once the paste is washed off.",
+        "verdict": "tricky",
+        "feedback": "You'd miss one of the warmest, most joyful moments of the wedding weekend—just dress casually and soak in the music!"
+      }
+    ]
+  },
+  {
+    "id": "sc-tea-gift",
+    "traditionId": "chinese-tea-ceremony",
+    "regionId": "east-asia",
+    "title": "Greeting Elders at a Tea Ceremony",
+    "prompt": "You're invited to watch your cousin's intimate tea ceremony and bring a small congratulatory card.",
+    "options": [
+      {
+        "label": "Tuck it into a bright red envelope and hand it over using both hands.",
+        "verdict": "best",
+        "feedback": "Thoughtful and spot-on! Red expresses joy and good fortune, and offering with both hands shows warm respect."
+      },
+      {
+        "label": "Wrap a small vintage desk clock in crisp white paper.",
+        "verdict": "tricky",
+        "feedback": "Clocks and plain white wrapping carry unlucky associations in traditional Chinese gifting—stick with red/gold colors and cheerful keepsakes."
+      },
+      {
+        "label": "Wave the envelope across the table with one hand while chatting.",
+        "verdict": "tricky",
+        "feedback": "Using one hand casually can feel rushed. Pausing to offer with both hands means a lot to older relatives."
+      }
+    ]
+  },
+  {
+    "id": "sc-shrine-silence",
+    "traditionId": "san-san-kudo",
+    "regionId": "east-asia",
+    "title": "Witnessing a Shinto Shrine Rite",
+    "prompt": "Inside the wooden shrine hall, the couple begins silently sharing nine sips of sake during San-San-Kudo.",
+    "options": [
+      {
+        "label": "Cheer and whistle loudly after the first sip.",
+        "verdict": "tricky",
+        "feedback": "Save cheers for the reception! A Shinto shrine rite is serene and contemplative—quiet stillness honors the sanctuary."
+      },
+      {
+        "label": "Stay quietly seated, silence your phone, and mirror the family's bows.",
+        "verdict": "best",
+        "feedback": "Graceful and respectful. Following the family's quiet cues keeps the sacred atmosphere peaceful."
+      },
+      {
+        "label": "Step into the aisle with flash photography to capture the pouring cups.",
+        "verdict": "tricky",
+        "feedback": "Flash photography and stepping into the priest's path are generally discouraged in Shinto shrines."
+      }
+    ]
+  },
+  {
+    "id": "sc-sofreh-walk",
+    "traditionId": "sofreh-aghd",
+    "regionId": "mediterranean-middle-east",
+    "title": "Admiring the Sofreh Aghd",
+    "prompt": "After the vows, guests mingle near the glittering floor spread filled with mirror, herbs, candles, and honey.",
+    "options": [
+      {
+        "label": "Set your champagne glass on the corner of the silk spread to free your hands for a photo.",
+        "verdict": "tricky",
+        "feedback": "The sofreh holds treasured family heirlooms and sacred symbols—keep drinks and bags well away from the cloth."
+      },
+      {
+        "label": "Walk cleanly around the edge and ask a relative to share the meaning behind your favorite item.",
+        "verdict": "best",
+        "feedback": "Wonderful etiquette! You'll protect the delicate spread and delight the family by showing genuine curiosity."
+      },
+      {
+        "label": "Sample a spoonful of the honey before the couple is finished greeting guests.",
+        "verdict": "tricky",
+        "feedback": "Leave the ceremonial items untouched unless the hosts explicitly invite guests to taste them."
+      }
+    ]
+  },
+  {
+    "id": "sc-polterabend-bring",
+    "traditionId": "polterabend",
+    "regionId": "europe-nordic",
+    "title": "What to Pack for Polterabend",
+    "prompt": "Your German neighbor casually invites you over for Polterabend the evening before their wedding.",
+    "options": [
+      {
+        "label": "Bring an old ceramic mug wrapped in cloth and wear closed-toe sneakers.",
+        "verdict": "best",
+        "feedback": "Nailed it! Old porcelain or ceramic brings good luck, and sturdy shoes keep everyone safe on the patio."
+      },
+      {
+        "label": "Bring a bag of empty glass wine bottles to make a bigger crash.",
+        "verdict": "tricky",
+        "feedback": "Glass is both unsafe and traditionally bad luck at a Polterabend—always stick to porcelain, stoneware, or ceramics."
+      },
+      {
+        "label": "Arrive in delicate open-toe heels expecting a formal seated dinner.",
+        "verdict": "tricky",
+        "feedback": "Polterabend is relaxed, loud, and covered in stoneware shards—sneakers and casual layers are much smarter!"
+      }
+    ]
+  },
+  {
+    "id": "sc-knocking-pace",
+    "traditionId": "knocking-on-door",
+    "regionId": "sub-saharan-africa",
+    "title": "Enjoying a Knocking Ceremony",
+    "prompt": "The spokespersons at a Ghanaian knocking ceremony have been trading playful riddles for 25 minutes before getting to the formal acceptance.",
+    "options": [
+      {
+        "label": "Whisper loudly to check your watch and suggest skipping to dinner.",
+        "verdict": "tricky",
+        "feedback": "Rushing breaks the spirit of the rite—the humor and patient respect are how two families truly become friends."
+      },
+      {
+        "label": "Relax, laugh along with the wit, and greet elders warmly when introduced.",
+        "verdict": "best",
+        "feedback": "Exactly right! Participating warmly honors both families and makes the witty storytelling fly by."
+      },
+      {
+        "label": "Interrupt the spokesperson to tell your own joke about the couple.",
+        "verdict": "tricky",
+        "feedback": "Let the designated okyeame (spokespersons) guide the exchange; save personal stories for the reception toast."
+      }
+    ]
+  },
+  {
+    "id": "sc-zaffe-lane",
+    "traditionId": "zaffe-procession",
+    "regionId": "mediterranean-middle-east",
+    "title": "The Doors Swing Open for the Zaffe",
+    "prompt": "Drummers thunder outside the hall doors as guests scramble to welcome the couple entering in a lively Zaffe.",
+    "options": [
+      {
+        "label": "Stand squarely in the middle of the walkway filming vertically on your phone.",
+        "verdict": "tricky",
+        "feedback": "You'd block the musicians and dancers—step slightly aside so the procession has room to shine."
+      },
+      {
+        "label": "Give the performers a clear aisle, clap to the beat, and join the dabke circle when waved in.",
+        "verdict": "best",
+        "feedback": "Perfect! The energy of a zaffe comes from welcoming guests clapping, cheering, and jumping into the line dance."
+      },
+      {
+        "label": "Stay seated at the far corner checking sports scores until food arrives.",
+        "verdict": "tricky",
+        "feedback": "Even if you're shy about dancing, standing to clap along shows real warmth toward the couple."
+      }
+    ]
+  },
+  {
+    "id": "sc-hora-lift",
+    "traditionId": "hora-chair-dance",
+    "regionId": "americas-caribbean",
+    "title": "Jumping Into the Hora",
+    "prompt": "The band launches into the Hora and guests invite you to jump into the spinning circles before the chairs come out.",
+    "options": [
+      {
+        "label": "Link arms in the outer ring at a comfortable pace—and if lifting a chair, use both hands with bent knees.",
+        "verdict": "best",
+        "feedback": "Spot-on! Everyone is welcome regardless of dance skill, and steady teamwork keeps the chair lift safe and joyful."
+      },
+      {
+        "label": "Hold a full drink in one hand while grabbing a chair leg with the other.",
+        "verdict": "tricky",
+        "feedback": "Safety first! Always set drinks down and lift with focus and two free hands."
+      },
+      {
+        "label": "Refuse politely because you don't know the exact footwork.",
+        "verdict": "tricky",
+        "feedback": "No choreography expertise needed—the Hora is famously forgiving and all about joyful energy!"
+      }
+    ]
+  }
+]
