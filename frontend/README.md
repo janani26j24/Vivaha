@@ -19,12 +19,13 @@ frontend/
 
 ## Views & Routes
 
-- `#/` — **Discover** (daily featured tradition, stage chips, region cards)
-- `#/library` — **Library** (search, region/stage filters, grid & index toggle)
+- `#/` — **Home** (hero, featured daily tradition, pillars, region gallery, progress ribbon)
+- `#/about` — **About** (mission, contents overview, cultural respect note)
+- `#/categories` (alias `#/library`) — **Categories** (search, region/stage filters, grid & index toggle)
 - `#/traditions/:id` — **Lesson Detail** (pronunciation, steps, symbols, guest etiquette, personal study note)
 - `#/compare` — **Compare** (side-by-side comparison with shared theme detection)
-- `#/practice` — **Practice** (Knowledge Quiz & Guest Etiquette Scenarios)
-- `#/notebook` — **Notebook** (stats, streak, badges, bookmarks, notes, quiz history, theme, export/reset)
+- `#/quiz` (alias `#/practice`) — **Quiz** (Knowledge Quiz & Guest Etiquette Scenarios)
+- `#/profile` (alias `#/notebook`) — **Profile** (stats, streak, badges, bookmarks, notes, quiz history, theme, export/reset)
 
 ## Running & Checking
 

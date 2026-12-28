@@ -101,6 +101,23 @@
       <symbol id="i-flame" viewBox="0 0 24 24">
         <path d="M12.3 3c.7 3.2 4.7 5.2 4.7 10a5 5 0 0 1-10 0c0-2.6 1.5-4.8 3-6.2.1 1.7.8 2.7 1.8 3.2-.6-2.4-.5-4.9.5-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
       </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M4 10.8L12 4l8 6.8V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.5h-4.6v5.5H5.5A1.5 1.5 0 0 1 4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M12 10.8v5.2M12 7.6h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M5 19.5c.8-3.4 3.5-5.3 7-5.3s6.2 1.9 7 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
     </svg>
 
     <header class="topbar">
@@ -114,11 +131,11 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#/" data-nav="home">Discover</a>
-          <a href="#/library" data-nav="library">Library</a>
-          <a href="#/compare" data-nav="compare">Compare</a>
-          <a href="#/practice" data-nav="practice">Practice</a>
-          <a href="#/notebook" data-nav="notebook">Notebook</a>
+          <a href="#/" data-nav="home">Home</a>
+          <a href="#/about" data-nav="about">About</a>
+          <a href="#/categories" data-nav="categories">Categories</a>
+          <a href="#/quiz" data-nav="quiz">Quiz</a>
+          <a href="#/profile" data-nav="profile">Profile</a>
         </nav>
 
         <div class="topbar-actions">
@@ -151,11 +168,11 @@
     </footer>
 
     <nav class="bottom-nav" aria-label="Mobile navigation">
-      <a href="#/" data-nav="home"><svg><use href="#i-compass"></use></svg><span>Discover</span></a>
-      <a href="#/library" data-nav="library"><svg><use href="#i-book"></use></svg><span>Library</span></a>
-      <a href="#/compare" data-nav="compare"><svg><use href="#i-compare"></use></svg><span>Compare</span></a>
-      <a href="#/practice" data-nav="practice"><svg><use href="#i-spark"></use></svg><span>Practice</span></a>
-      <a href="#/notebook" data-nav="notebook"><svg><use href="#i-note"></use></svg><span>Notebook</span></a>
+      <a href="#/" data-nav="home"><svg><use href="#i-home"></use></svg><span>Home</span></a>
+      <a href="#/about" data-nav="about"><svg><use href="#i-info"></use></svg><span>About</span></a>
+      <a href="#/categories" data-nav="categories"><svg><use href="#i-grid"></use></svg><span>Categories</span></a>
+      <a href="#/quiz" data-nav="quiz"><svg><use href="#i-spark"></use></svg><span>Quiz</span></a>
+      <a href="#/profile" data-nav="profile"><svg><use href="#i-user"></use></svg><span>Profile</span></a>
     </nav>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

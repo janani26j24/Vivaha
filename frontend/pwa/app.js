@@ -466,8 +466,68 @@ function renderLibraryResults() {
   `;
 }
 
+function renderAbout() {
+  setActiveNav('about');
+  appEl.innerHTML = `
+    <div class="section-header" style="margin-top:0.2rem">
+      <div>
+        <p class="eyebrow">About KnotLore</p>
+        <h1>Celebrating how cultures unite two lives.</h1>
+        <p>A respectful, offline-first field guide to wedding customs, symbolism, and guest etiquette.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Why KnotLore Exists</h2>
+        <p style="margin-top:0">
+          Every wedding carries layers of memory—shared meals, auspicious colors, elders' blessings,
+          music, and vows shaped across generations. KnotLore makes those traditions easy to understand
+          whether you're attending a friend's ceremony, planning a blended wedding, or studying world cultures.
+        </p>
+        <p style="margin-bottom:0; color:var(--ink-muted)">
+          All ${bundle.counts.traditions} traditions, ${bundle.counts.quizzes} quiz questions, and
+          ${bundle.counts.scenarios} guest scenarios work offline and require no account or sign-in.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>What's Inside</h2>
+        <div class="symbol-list">
+          <div class="symbol-item">
+            <strong>${bundle.counts.regions} Global Regions · ${bundle.counts.stages} Ceremony Stages</strong>
+            <span>Browse from pre-wedding blessings to day-after homecoming feasts.</span>
+          </div>
+          <div class="symbol-item">
+            <strong>Side-by-Side Comparison</strong>
+            <span>Pair any two customs to spot shared themes like unity, sweetness, and hospitality.</span>
+          </div>
+          <div class="symbol-item">
+            <strong>Private Study Notes & Progress</strong>
+            <span>Bookmark favorites, track your streak, and export your notebook anytime.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>A Note on Cultural Respect</h2>
+      <div class="nuance-box">
+        Wedding customs vary widely within every country, faith, region, and individual family.
+        Treat each lesson as a warm starting point for curiosity and appreciation—and when attending
+        a celebration, always follow the host family's guidance.
+      </div>
+      <div class="hero-actions" style="margin-top:1.15rem">
+        <a class="btn btn-primary btn-sm" href="#/categories">${icon('book')} Browse categories</a>
+        <a class="btn btn-secondary btn-sm" href="#/compare">${icon('compare')} Compare customs</a>
+        <a class="btn btn-secondary btn-sm" href="#/quiz">${icon('spark')} Take the quiz</a>
+      </div>
+    </section>
+  `;
+}
+
 function renderLibrary() {
-  setActiveNav('library');
+  setActiveNav('categories');
   appEl.innerHTML = `
     <div class="section-header" style="margin-top:0.2rem">
       <div>
@@ -552,7 +612,7 @@ function renderLibrary() {
 }
 
 function renderDetail(id) {
-  setActiveNav('library');
+  setActiveNav('categories');
   const t = getTradition(id);
   if (!t) {
     appEl.innerHTML = `
@@ -802,7 +862,7 @@ function renderCompareColumn(t) {
 }
 
 function renderCompare() {
-  setActiveNav('compare');
+  setActiveNav('categories');
   const left = getTradition(ui.compareLeft) || bundle.traditions[0];
   const right = getTradition(ui.compareRight) || bundle.traditions[1];
   const shared = findSharedThemes(left, right);
@@ -1091,7 +1151,7 @@ function renderScenariosTab(host) {
 }
 
 function renderPractice() {
-  setActiveNav('practice');
+  setActiveNav('quiz');
   appEl.innerHTML = `
     <div class="section-header" style="margin-top:0.2rem">
       <div>
@@ -1122,7 +1182,7 @@ function renderPractice() {
 }
 
 function renderNotebook() {
-  setActiveNav('notebook');
+  setActiveNav('profile');
   const badges = computeBadges();
   const savedItems = state.bookmarkedIds.map(getTradition).filter(Boolean);
   const noteEntries = Object.entries(state.notes)
@@ -1287,16 +1347,19 @@ function route() {
   const hash = location.hash || '#/';
   if (hash === '#/' || hash === '#') {
     renderHome();
-  } else if (hash === '#/library') {
+  } else if (hash === '#/about') {
+    renderAbout();
+  } else if (hash === '#/categories' || hash === '#/library') {
     renderLibrary();
   } else if (hash.startsWith('#/traditions/')) {
     const id = decodeURIComponent(hash.slice('#/traditions/'.length));
     renderDetail(id);
   } else if (hash === '#/compare') {
     renderCompare();
-  } else if (hash === '#/practice') {
+  } else if (hash === '#/quiz' || hash === '#/practice') {
+    if (hash === '#/quiz') ui.practiceTab = 'quiz';
     renderPractice();
-  } else if (hash === '#/notebook') {
+  } else if (hash === '#/profile' || hash === '#/notebook') {
     renderNotebook();
   } else {
     renderHome();
