@@ -18,9 +18,18 @@
       "Each step corresponds to a spoken vow covering shared sustenance, growth, joy, and friendship."
     ],
     "symbols": [
-      { "item": "Sacred Fire (Agni)", "meaning": "Purity, light, and an enduring witness to spoken vows." },
-      { "item": "Knotted Garment", "meaning": "Joining two lives, minds, and families into a shared path." },
-      { "item": "Rice & Petals", "meaning": "Wishes for abundance, fertility, and gentle beginnings." }
+      {
+        "item": "Sacred Fire (Agni)",
+        "meaning": "Purity, light, and an enduring witness to spoken vows."
+      },
+      {
+        "item": "Knotted Garment",
+        "meaning": "Joining two lives, minds, and families into a shared path."
+      },
+      {
+        "item": "Rice & Petals",
+        "meaning": "Wishes for abundance, fertility, and gentle beginnings."
+      }
     ],
     "etiquette": {
       "do": [
@@ -33,7 +42,12 @@
       ]
     },
     "nuance": "North Indian ceremonies often perform seven full circuits (pheras), while many South Indian traditions place seven small mounds of rice that the couple steps on one by one.",
-    "relatedIds": ["haldi-ceremony", "san-san-kudo", "handfasting"]
+    "relatedIds": [
+      "haldi-ceremony",
+      "san-san-kudo",
+      "handfasting"
+    ],
+    "categoryId": "sacred-vows"
   },
   {
     "id": "haldi-ceremony",
@@ -54,8 +68,14 @@
       "Music, dhol rhythms, and flower showers often close the morning gathering."
     ],
     "symbols": [
-      { "item": "Golden Turmeric", "meaning": "Radiance, purification, warmth, and auspicious beginnings." },
-      { "item": "Marigold Garlands", "meaning": "Prosperity, optimism, and bright energy around the home." }
+      {
+        "item": "Golden Turmeric",
+        "meaning": "Radiance, purification, warmth, and auspicious beginnings."
+      },
+      {
+        "item": "Marigold Garlands",
+        "meaning": "Prosperity, optimism, and bright energy around the home."
+      }
     ],
     "etiquette": {
       "do": [
@@ -68,7 +88,12 @@
       ]
     },
     "nuance": "Known as pithi in Gujarati and Parsi homes, gaye holud in Bengali celebrations, and mayun in Pakistani Punjabi traditions, the ingredients and songs shift lovingly by region.",
-    "relatedIds": ["saptapadi", "henna-night", "mehendi-night"]
+    "relatedIds": [
+      "saptapadi",
+      "henna-night",
+      "mehendi-night"
+    ],
+    "categoryId": "blessings-cleansing"
   },
   {
     "id": "mehendi-night",
@@ -88,8 +113,14 @@
       "Guests receive smaller designs while enjoying tea, street food snacks, and dance."
     ],
     "symbols": [
-      { "item": "Deep Red-Brown Stain", "meaning": "Strength of bond, joy, and warm welcome in the new home." },
-      { "item": "Peacock & Lotus Motifs", "meaning": "Beauty, grace, devotion, and renewal." }
+      {
+        "item": "Deep Red-Brown Stain",
+        "meaning": "Strength of bond, joy, and warm welcome in the new home."
+      },
+      {
+        "item": "Peacock & Lotus Motifs",
+        "meaning": "Beauty, grace, devotion, and renewal."
+      }
     ],
     "etiquette": {
       "do": [
@@ -101,7 +132,12 @@
       ]
     },
     "nuance": "In several communities grooms also receive a small lucky motif or initials on their palms.",
-    "relatedIds": ["henna-night", "haldi-ceremony", "baraat-procession"]
+    "relatedIds": [
+      "henna-night",
+      "haldi-ceremony",
+      "baraat-procession"
+    ],
+    "categoryId": "blessings-cleansing"
   },
   {
     "id": "baraat-procession",
@@ -122,8 +158,14 @@
       "Everyone enters together to begin the main ceremony."
     ],
     "symbols": [
-      { "item": "Dhol Drum", "meaning": "Joyful announcement and beating heart of community celebration." },
-      { "item": "Milni Garlands", "meaning": "Mutual respect and warmth between the two extended families." }
+      {
+        "item": "Dhol Drum",
+        "meaning": "Joyful announcement and beating heart of community celebration."
+      },
+      {
+        "item": "Milni Garlands",
+        "meaning": "Mutual respect and warmth between the two extended families."
+      }
     ],
     "etiquette": {
       "do": [
@@ -135,7 +177,12 @@
       ]
     },
     "nuance": "Modern couples increasingly choose eco-friendly vintage cars, bicycles, or joint processions where both partners enter dancing together.",
-    "relatedIds": ["zaffe-procession", "mehendi-night", "saptapadi"]
+    "relatedIds": [
+      "zaffe-procession",
+      "mehendi-night",
+      "saptapadi"
+    ],
+    "categoryId": "music-processions"
   },
   {
     "id": "san-san-kudo",
@@ -156,8 +203,14 @@
       "The bride begins again on the largest cup, completing nine auspicious sips."
     ],
     "symbols": [
-      { "item": "Three Stacked Cups", "meaning": "Past, present, and future—and gratitude, honesty, and joy." },
-      { "item": "Sake (Omiki)", "meaning": "Sacred bond linking the couple, ancestors, and nature." }
+      {
+        "item": "Three Stacked Cups",
+        "meaning": "Past, present, and future—and gratitude, honesty, and joy."
+      },
+      {
+        "item": "Sake (Omiki)",
+        "meaning": "Sacred bond linking the couple, ancestors, and nature."
+      }
     ],
     "etiquette": {
       "do": [
@@ -169,7 +222,12 @@
       ]
     },
     "nuance": "Many couples pair a quiet Shinto san-san-kudo with a lively modern banquet where speeches, music, and cake cutting take place.",
-    "relatedIds": ["chinese-tea-ceremony", "saptapadi", "greek-crowns"]
+    "relatedIds": [
+      "chinese-tea-ceremony",
+      "saptapadi",
+      "greek-crowns"
+    ],
+    "categoryId": "sacred-vows"
   },
   {
     "id": "chinese-tea-ceremony",
@@ -190,9 +248,18 @@
       "Elders sip, give blessings, and hand over red envelopes or keepsake bracelets."
     ],
     "symbols": [
-      { "item": "Red Dates & Lotus Seeds", "meaning": "Sweet life together and wishes for a flourishing household." },
-      { "item": "Double Happiness (囍)", "meaning": "Shared joy for both partner and family." },
-      { "item": "Red Envelopes (Hongbao)", "meaning": "Good fortune, warmth, and practical support." }
+      {
+        "item": "Red Dates & Lotus Seeds",
+        "meaning": "Sweet life together and wishes for a flourishing household."
+      },
+      {
+        "item": "Double Happiness (囍)",
+        "meaning": "Shared joy for both partner and family."
+      },
+      {
+        "item": "Red Envelopes (Hongbao)",
+        "meaning": "Good fortune, warmth, and practical support."
+      }
     ],
     "etiquette": {
       "do": [
@@ -204,7 +271,12 @@
       ]
     },
     "nuance": "Some families hold the tea ceremony the morning of the wedding at each home; others gather everyone comfortably in a single hotel suite before the banquet.",
-    "relatedIds": ["san-san-kudo", "pyebaek", "red-silk-attire"]
+    "relatedIds": [
+      "san-san-kudo",
+      "pyebaek",
+      "red-silk-attire"
+    ],
+    "categoryId": "family-elders"
   },
   {
     "id": "pyebaek",
@@ -225,8 +297,14 @@
       "Playful photo moments, often including a short piggyback walk, close the rite."
     ],
     "symbols": [
-      { "item": "Jujubes (Dates)", "meaning": "Fertility, vitality, and sweetness in marriage." },
-      { "item": "Chestnuts", "meaning": "Stability, endurance, and generations of prosperity." }
+      {
+        "item": "Jujubes (Dates)",
+        "meaning": "Fertility, vitality, and sweetness in marriage."
+      },
+      {
+        "item": "Chestnuts",
+        "meaning": "Stability, endurance, and generations of prosperity."
+      }
     ],
     "etiquette": {
       "do": [
@@ -237,7 +315,12 @@
       ]
     },
     "nuance": "Traditionally held for the groom's family after the ceremony, contemporary Korean weddings widely include both sets of parents equally.",
-    "relatedIds": ["chinese-tea-ceremony", "red-silk-attire", "la-tornaboda"]
+    "relatedIds": [
+      "chinese-tea-ceremony",
+      "red-silk-attire",
+      "la-tornaboda"
+    ],
+    "categoryId": "family-elders"
   },
   {
     "id": "red-silk-attire",
@@ -257,9 +340,18 @@
       "Gold jewelry or silk sashes are added as tokens of generational love."
     ],
     "symbols": [
-      { "item": "Crimson Silk", "meaning": "Happiness, celebration, courage, and flourishing luck." },
-      { "item": "Dragon & Phoenix", "meaning": "Balanced partnership, mutual strength, and harmony." },
-      { "item": "Peony Blossoms", "meaning": "Honor, romance, and enduring abundance." }
+      {
+        "item": "Crimson Silk",
+        "meaning": "Happiness, celebration, courage, and flourishing luck."
+      },
+      {
+        "item": "Dragon & Phoenix",
+        "meaning": "Balanced partnership, mutual strength, and harmony."
+      },
+      {
+        "item": "Peony Blossoms",
+        "meaning": "Honor, romance, and enduring abundance."
+      }
     ],
     "etiquette": {
       "do": [
@@ -270,7 +362,12 @@
       ]
     },
     "nuance": "Many couples honor both heritage and modern tastes by wearing a red silk qipao/ao dai/lehenga for part of the day and a second outfit for the reception.",
-    "relatedIds": ["chinese-tea-ceremony", "kente-cloth", "norwegian-crown"]
+    "relatedIds": [
+      "chinese-tea-ceremony",
+      "kente-cloth",
+      "norwegian-crown"
+    ],
+    "categoryId": "attire-heirlooms"
   },
   {
     "id": "henna-night",
@@ -291,8 +388,14 @@
       "Drums, clapping, and circle dances carry the celebration late into the evening."
     ],
     "symbols": [
-      { "item": "Candles", "meaning": "Illuminating a bright, safe path forward for the new home." },
-      { "item": "Sugar Cones & Milk", "meaning": "Sweetness, generosity, and pure intentions." }
+      {
+        "item": "Candles",
+        "meaning": "Illuminating a bright, safe path forward for the new home."
+      },
+      {
+        "item": "Sugar Cones & Milk",
+        "meaning": "Sweetness, generosity, and pure intentions."
+      }
     ],
     "etiquette": {
       "do": [
@@ -303,7 +406,12 @@
       ]
     },
     "nuance": "In Turkish kina gecesi traditions, a red velvet veil is draped over the bride while guests circle with glowing candles and sing emotional farewell songs.",
-    "relatedIds": ["mehendi-night", "haldi-ceremony", "zaffe-procession"]
+    "relatedIds": [
+      "mehendi-night",
+      "haldi-ceremony",
+      "zaffe-procession"
+    ],
+    "categoryId": "blessings-cleansing"
   },
   {
     "id": "zaffe-procession",
@@ -324,8 +432,14 @@
       "The procession builds into a high-energy circle dance on the main floor."
     ],
     "symbols": [
-      { "item": "Tabla & Duff Drums", "meaning": "Heartbeat of shared joy uniting two families." },
-      { "item": "Linked Shoulders (Dabke)", "meaning": "Solidarity, strength, and lifelong community support." }
+      {
+        "item": "Tabla & Duff Drums",
+        "meaning": "Heartbeat of shared joy uniting two families."
+      },
+      {
+        "item": "Linked Shoulders (Dabke)",
+        "meaning": "Solidarity, strength, and lifelong community support."
+      }
     ],
     "etiquette": {
       "do": [
@@ -336,7 +450,12 @@
       ]
     },
     "nuance": "From Lebanese dabke lines to Egyptian candle dancers (shamaadan), every city brings its own signature beat and costume.",
-    "relatedIds": ["baraat-procession", "henna-night", "hora-chair-dance"]
+    "relatedIds": [
+      "baraat-procession",
+      "henna-night",
+      "hora-chair-dance"
+    ],
+    "categoryId": "music-processions"
   },
   {
     "id": "greek-crowns",
@@ -357,8 +476,14 @@
       "Later, the crowns are kept in a glass case at home as an heirloom reminder."
     ],
     "symbols": [
-      { "item": "Connecting White Ribbon", "meaning": "Unbroken unity and shared responsibility." },
-      { "item": "Orange Blossoms / Olive Leaves", "meaning": "Sweetness, peace, endurance, and resilience." }
+      {
+        "item": "Connecting White Ribbon",
+        "meaning": "Unbroken unity and shared responsibility."
+      },
+      {
+        "item": "Orange Blossoms / Olive Leaves",
+        "meaning": "Sweetness, peace, endurance, and resilience."
+      }
     ],
     "etiquette": {
       "do": [
@@ -370,7 +495,12 @@
       ]
     },
     "nuance": "After the ceremony, Greek guests commonly receive koufeta—an odd number of sugar-coated almonds wrapped in tulle symbolizing life's bitter and sweet moments blended together.",
-    "relatedIds": ["san-san-kudo", "mexican-lasso", "norwegian-crown"]
+    "relatedIds": [
+      "san-san-kudo",
+      "mexican-lasso",
+      "norwegian-crown"
+    ],
+    "categoryId": "sacred-vows"
   },
   {
     "id": "sofreh-aghd",
@@ -391,9 +521,18 @@
       "The couple dips pinky fingers into honey and feeds each other to sweeten their life ahead."
     ],
     "symbols": [
-      { "item": "Mirror & Candelabras", "meaning": "Clarity, light, and brightness in the couple's future." },
-      { "item": "Shaved Sugar Cones", "meaning": "Wishes for sweet words and gentle days." },
-      { "item": "Honey", "meaning": "Harmony and tenderness from the very first moment." }
+      {
+        "item": "Mirror & Candelabras",
+        "meaning": "Clarity, light, and brightness in the couple's future."
+      },
+      {
+        "item": "Shaved Sugar Cones",
+        "meaning": "Wishes for sweet words and gentle days."
+      },
+      {
+        "item": "Honey",
+        "meaning": "Harmony and tenderness from the very first moment."
+      }
     ],
     "etiquette": {
       "do": [
@@ -404,7 +543,12 @@
       ]
     },
     "nuance": "Many families weave poetry by Hafez or Rumi into the ceremony and tailor the sofreh with heirloom embroidery passed down through generations.",
-    "relatedIds": ["greek-crowns", "mexican-lasso", "chinese-tea-ceremony"]
+    "relatedIds": [
+      "greek-crowns",
+      "mexican-lasso",
+      "chinese-tea-ceremony"
+    ],
+    "categoryId": "attire-heirlooms"
   },
   {
     "id": "kente-cloth",
@@ -424,9 +568,18 @@
       "During the traditional introduction ceremony, both partners enter displaying harmonized prints."
     ],
     "symbols": [
-      { "item": "Gold Threads", "meaning": "Royalty, generosity, and spiritual warmth." },
-      { "item": "Green Patterns", "meaning": "Growth, harvest, and vitality." },
-      { "item": "Blue Motifs", "meaning": "Peacefulness, harmony, and steady love." }
+      {
+        "item": "Gold Threads",
+        "meaning": "Royalty, generosity, and spiritual warmth."
+      },
+      {
+        "item": "Green Patterns",
+        "meaning": "Growth, harvest, and vitality."
+      },
+      {
+        "item": "Blue Motifs",
+        "meaning": "Peacefulness, harmony, and steady love."
+      }
     ],
     "etiquette": {
       "do": [
@@ -437,7 +590,12 @@
       ]
     },
     "nuance": "A growing number of diaspora couples commission custom kente stoles or accents alongside tailored modern attire.",
-    "relatedIds": ["red-silk-attire", "norwegian-crown", "knocking-on-door"]
+    "relatedIds": [
+      "red-silk-attire",
+      "norwegian-crown",
+      "knocking-on-door"
+    ],
+    "categoryId": "attire-heirlooms"
   },
   {
     "id": "knocking-on-door",
@@ -458,8 +616,14 @@
       "Elders offer prayers and libations or blessings, followed by laughter and food."
     ],
     "symbols": [
-      { "item": "Formal Knocking", "meaning": "Transparency, humility, and respect for family stewardship." },
-      { "item": "Wrapped Gift Trays", "meaning": "Readiness to cherish and support a shared life." }
+      {
+        "item": "Formal Knocking",
+        "meaning": "Transparency, humility, and respect for family stewardship."
+      },
+      {
+        "item": "Wrapped Gift Trays",
+        "meaning": "Readiness to cherish and support a shared life."
+      }
     ],
     "etiquette": {
       "do": [
@@ -470,7 +634,12 @@
       ]
     },
     "nuance": "Many Ghanaian couples host the traditional knocking and engagement as a vibrant day separate from or right before a church or civil ceremony.",
-    "relatedIds": ["kente-cloth", "yoruba-prostration", "chinese-tea-ceremony"]
+    "relatedIds": [
+      "kente-cloth",
+      "yoruba-prostration",
+      "chinese-tea-ceremony"
+    ],
+    "categoryId": "family-elders"
   },
   {
     "id": "yoruba-prostration",
@@ -491,8 +660,14 @@
       "The bride later kneels respectfully before the groom's parents to receive their prayers and embrace."
     ],
     "symbols": [
-      { "item": "Full Prostration", "meaning": "Deep humility, gratitude, and trustworthiness." },
-      { "item": "Matching Aso-Ebi", "meaning": "Unified family identity worn by supportive friends and kin." }
+      {
+        "item": "Full Prostration",
+        "meaning": "Deep humility, gratitude, and trustworthiness."
+      },
+      {
+        "item": "Matching Aso-Ebi",
+        "meaning": "Unified family identity worn by supportive friends and kin."
+      }
     ],
     "etiquette": {
       "do": [
@@ -503,7 +678,12 @@
       ]
     },
     "nuance": "Nigerian weddings frequently celebrate love with joyful 'spraying' of small bills on the dance floor—always done warmly, respectfully, and gathered up by attendants.",
-    "relatedIds": ["knocking-on-door", "kente-cloth", "jumping-the-broom"]
+    "relatedIds": [
+      "knocking-on-door",
+      "kente-cloth",
+      "jumping-the-broom"
+    ],
+    "categoryId": "family-elders"
   },
   {
     "id": "ethiopian-melse",
@@ -524,8 +704,14 @@
       "Music rises into joyful eskista dances performed by young and old alike."
     ],
     "symbols": [
-      { "item": "White Handwoven Cotton", "meaning": "Purity, warmth, and cultural continuity." },
-      { "item": "Coffee Ceremony", "meaning": "Time, hospitality, patience, and deep conversation." }
+      {
+        "item": "White Handwoven Cotton",
+        "meaning": "Purity, warmth, and cultural continuity."
+      },
+      {
+        "item": "Coffee Ceremony",
+        "meaning": "Time, hospitality, patience, and deep conversation."
+      }
     ],
     "etiquette": {
       "do": [
@@ -537,7 +723,12 @@
       ]
     },
     "nuance": "During the wedding itself, couples are also often wrapped together under a single gleaming kaba cloak symbolizing shared shelter.",
-    "relatedIds": ["la-tornaboda", "pyebaek", "kente-cloth"]
+    "relatedIds": [
+      "la-tornaboda",
+      "pyebaek",
+      "kente-cloth"
+    ],
+    "categoryId": "feasts-homecomings"
   },
   {
     "id": "handfasting",
@@ -558,8 +749,14 @@
       "The ends are knotted smoothly underneath, and the bound hands are lifted in celebration."
     ],
     "symbols": [
-      { "item": "Infinity Knot", "meaning": "Two lives interwoven yet keeping their own strength." },
-      { "item": "Heirloom Tartan", "meaning": "Bringing ancestry and chosen community together." }
+      {
+        "item": "Infinity Knot",
+        "meaning": "Two lives interwoven yet keeping their own strength."
+      },
+      {
+        "item": "Heirloom Tartan",
+        "meaning": "Bringing ancestry and chosen community together."
+      }
     ],
     "etiquette": {
       "do": [
@@ -570,7 +767,12 @@
       ]
     },
     "nuance": "Historically a betrothal promise lasting 'a year and a day', modern handfasting is used both within legal marriages and secular vow renewals worldwide.",
-    "relatedIds": ["mexican-lasso", "saptapadi", "greek-crowns"]
+    "relatedIds": [
+      "mexican-lasso",
+      "saptapadi",
+      "greek-crowns"
+    ],
+    "categoryId": "sacred-vows"
   },
   {
     "id": "norwegian-crown",
@@ -590,8 +792,14 @@
       "A Hardanger fiddler leads the couple along country paths to the ceremony and feast."
     ],
     "symbols": [
-      { "item": "Dangling Silver Spangles", "meaning": "Soft musical chime symbolizing joy and protection." },
-      { "item": "Regional Bunad", "meaning": "Belonging to landscape, craft, and ancestry." }
+      {
+        "item": "Dangling Silver Spangles",
+        "meaning": "Soft musical chime symbolizing joy and protection."
+      },
+      {
+        "item": "Regional Bunad",
+        "meaning": "Belonging to landscape, craft, and ancestry."
+      }
     ],
     "etiquette": {
       "do": [
@@ -602,7 +810,12 @@
       ]
     },
     "nuance": "Modern Nordic weddings also feature the joyful kransekake—a towering almond-ring cake stacked into a cone with tiny flags and hidden wine bottles inside.",
-    "relatedIds": ["greek-crowns", "red-silk-attire", "kente-cloth"]
+    "relatedIds": [
+      "greek-crowns",
+      "red-silk-attire",
+      "kente-cloth"
+    ],
+    "categoryId": "attire-heirlooms"
   },
   {
     "id": "bread-and-salt",
@@ -622,8 +835,14 @@
       "In many homes, they then sip from small glasses and toss them over their shoulders for luck."
     ],
     "symbols": [
-      { "item": "Decorated Bread (Korovai)", "meaning": "Abundance, warmth, and nourishment shared with guests." },
-      { "item": "Pinch of Salt", "meaning": "Wisdom, preservation, and enduring love." }
+      {
+        "item": "Decorated Bread (Korovai)",
+        "meaning": "Abundance, warmth, and nourishment shared with guests."
+      },
+      {
+        "item": "Pinch of Salt",
+        "meaning": "Wisdom, preservation, and enduring love."
+      }
     ],
     "etiquette": {
       "do": [
@@ -634,7 +853,12 @@
       ]
     },
     "nuance": "Some families playfully see who tears off the larger piece of bread as a lighthearted joke about who will manage the household.",
-    "relatedIds": ["polterabend", "pyebaek", "ethiopian-melse"]
+    "relatedIds": [
+      "polterabend",
+      "pyebaek",
+      "ethiopian-melse"
+    ],
+    "categoryId": "feasts-homecomings"
   },
   {
     "id": "polterabend",
@@ -654,8 +878,14 @@
       "The couple takes broom and dustpan together, cheered on by neighbors."
     ],
     "symbols": [
-      { "item": "Ceramic Shards", "meaning": "Good fortune ('Scherben bringen Glück')." },
-      { "item": "Two Brooms", "meaning": "Sharing household chores and rebuilding side by side." }
+      {
+        "item": "Ceramic Shards",
+        "meaning": "Good fortune ('Scherben bringen Glück')."
+      },
+      {
+        "item": "Two Brooms",
+        "meaning": "Sharing household chores and rebuilding side by side."
+      }
     ],
     "etiquette": {
       "do": [
@@ -666,7 +896,12 @@
       ]
     },
     "nuance": "Polterabend is relaxed and neighborly, contrasting nicely with the dressier civil or church wedding that follows.",
-    "relatedIds": ["bread-and-salt", "la-tornaboda", "baraat-procession"]
+    "relatedIds": [
+      "bread-and-salt",
+      "la-tornaboda",
+      "baraat-procession"
+    ],
+    "categoryId": "blessings-cleansing"
   },
   {
     "id": "mexican-lasso",
@@ -687,8 +922,14 @@
       "At the end of the prayer, the sponsors lift the lasso to present as a cherished keepsake."
     ],
     "symbols": [
-      { "item": "Figure-Eight Cord", "meaning": "Eternity, balance, and shared destiny." },
-      { "item": "Orange Blossoms / Beads", "meaning": "Devotion, sweetness, and prayers woven together." }
+      {
+        "item": "Figure-Eight Cord",
+        "meaning": "Eternity, balance, and shared destiny."
+      },
+      {
+        "item": "Orange Blossoms / Beads",
+        "meaning": "Devotion, sweetness, and prayers woven together."
+      }
     ],
     "etiquette": {
       "do": [
@@ -699,7 +940,12 @@
       ]
     },
     "nuance": "Many couples pair El Lazo with Las Arras—13 gold coins poured gently between each other's cupped hands as a promise to steward resources thoughtfully.",
-    "relatedIds": ["handfasting", "greek-crowns", "jumping-the-broom"]
+    "relatedIds": [
+      "handfasting",
+      "greek-crowns",
+      "jumping-the-broom"
+    ],
+    "categoryId": "sacred-vows"
   },
   {
     "id": "jumping-the-broom",
@@ -720,8 +966,14 @@
       "Hand in hand, they dance back up the aisle to celebratory music."
     ],
     "symbols": [
-      { "item": "Woven Straw Broom", "meaning": "Sweeping away negativity and honoring ancestral endurance." },
-      { "item": "Decorated Handle Ribbons", "meaning": "Creative love woven by family and community." }
+      {
+        "item": "Woven Straw Broom",
+        "meaning": "Sweeping away negativity and honoring ancestral endurance."
+      },
+      {
+        "item": "Decorated Handle Ribbons",
+        "meaning": "Creative love woven by family and community."
+      }
     ],
     "etiquette": {
       "do": [
@@ -732,7 +984,12 @@
       ]
     },
     "nuance": "Different families attach personal charms, dried lavender, or initials of past generations along the broom handle.",
-    "relatedIds": ["mexican-lasso", "yoruba-prostration", "kente-cloth"]
+    "relatedIds": [
+      "mexican-lasso",
+      "yoruba-prostration",
+      "kente-cloth"
+    ],
+    "categoryId": "family-elders"
   },
   {
     "id": "hora-chair-dance",
@@ -753,8 +1010,14 @@
       "The couple is raised smoothly while waving a white handkerchief stretched between them."
     ],
     "symbols": [
-      { "item": "Unbroken Circle", "meaning": "Community equity, warmth, and collective blessing." },
-      { "item": "Lifted Chairs", "meaning": "Elevating and celebrating the couple above the ordinary day." }
+      {
+        "item": "Unbroken Circle",
+        "meaning": "Community equity, warmth, and collective blessing."
+      },
+      {
+        "item": "Lifted Chairs",
+        "meaning": "Elevating and celebrating the couple above the ordinary day."
+      }
     ],
     "etiquette": {
       "do": [
@@ -766,7 +1029,12 @@
       ]
     },
     "nuance": "At traditional Jewish weddings, the ceremony often concludes with breaking a glass wrapped in cloth—reminding guests that joy lives alongside compassion for a fragile world.",
-    "relatedIds": ["zaffe-procession", "baraat-procession", "bread-and-salt"]
+    "relatedIds": [
+      "zaffe-procession",
+      "baraat-procession",
+      "bread-and-salt"
+    ],
+    "categoryId": "music-processions"
   },
   {
     "id": "la-tornaboda",
@@ -786,8 +1054,14 @@
       "Acoustic guitars or soft playlists keep the afternoon unhurried and cozy."
     ],
     "symbols": [
-      { "item": "Shared Comfort Soup", "meaning": "Recovery, warmth, and turning two parties into one family." },
-      { "item": "Second Gathering", "meaning": "Hospitality that lingers beyond formal vows." }
+      {
+        "item": "Shared Comfort Soup",
+        "meaning": "Recovery, warmth, and turning two parties into one family."
+      },
+      {
+        "item": "Second Gathering",
+        "meaning": "Hospitality that lingers beyond formal vows."
+      }
     ],
     "etiquette": {
       "do": [
@@ -798,6 +1072,11 @@
       ]
     },
     "nuance": "Many multi-cultural couples around the world adopt a casual farewell brunch inspired by traditions like la tornaboda and Ethiopian melse.",
-    "relatedIds": ["ethiopian-melse", "pyebaek", "polterabend"]
+    "relatedIds": [
+      "ethiopian-melse",
+      "pyebaek",
+      "polterabend"
+    ],
+    "categoryId": "feasts-homecomings"
   }
 ]

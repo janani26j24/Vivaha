@@ -652,6 +652,96 @@ h3,
   font-family: var(--font-display);
 }
 
+/* Wedding Culture Categories Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.category-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent, var(--primary));
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--accent, var(--primary)) 55%, var(--border));
+}
+
+.category-card.active {
+  background: color-mix(in srgb, var(--accent, var(--primary)) 10%, var(--surface));
+  border-color: var(--accent, var(--primary));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, var(--primary)) 24%, transparent), var(--shadow-md);
+}
+
+.category-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.1rem;
+}
+
+.category-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent, var(--primary)) 14%, transparent);
+  color: var(--accent, var(--primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.category-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.category-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.category-examples {
+  margin-top: 0.15rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent, var(--primary));
+}
+
+@media (max-width: 920px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Filter Bar */
 .filter-panel {
   background: var(--surface);

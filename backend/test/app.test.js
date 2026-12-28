@@ -33,6 +33,7 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(health.app, 'KnotLore');
     assert.equal(health.counts.regions, 6);
     assert.equal(health.counts.stages, 5);
+    assert.equal(health.counts.categories, 6);
     assert.equal(health.counts.traditions, 24);
     assert.equal(health.counts.quizzes, 18);
     assert.equal(health.counts.scenarios, 8);
@@ -43,6 +44,7 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(bundle.traditions.length, 24);
     assert.equal(bundle.regions.reduce((sum, r) => sum + r.count, 0), 24);
     assert.equal(bundle.stages.reduce((sum, s) => sum + s.count, 0), 24);
+    assert.equal(bundle.categories.reduce((sum, c) => sum + c.count, 0), 24);
   } finally {
     await ctx.close();
   }
@@ -61,6 +63,17 @@ test('traditions endpoint filters by region, stage, and search query', async () 
     const stageBody = await stageRes.json();
     assert.ok(stageBody.count >= 5);
     assert.ok(stageBody.traditions.every((t) => t.stageId === 'ceremony'));
+
+    const catRes = await fetch(`${ctx.baseUrl}/api/categories`);
+    assert.equal(catRes.status, 200);
+    const catBody = await catRes.json();
+    assert.equal(catBody.categories.length, 6);
+
+    const byCatRes = await fetch(`${ctx.baseUrl}/api/traditions?category=sacred-vows`);
+    const byCatBody = await byCatRes.json();
+    assert.equal(byCatRes.status, 200);
+    assert.equal(byCatBody.count, 5);
+    assert.ok(byCatBody.traditions.every((t) => t.categoryId === 'sacred-vows'));
 
     const qRes = await fetch(`${ctx.baseUrl}/api/traditions?q=turmeric`);
     const qBody = await qRes.json();

@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'knotlore-shell-v9';
+const SHELL_CACHE = 'knotlore-shell-v10';
 const API_CACHE = 'knotlore-api-v1';
 
 const SHELL_ASSETS = [

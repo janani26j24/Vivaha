@@ -8,6 +8,7 @@ function readJson(dataDir, filename) {
 export function loadCatalog(dataDir) {
   const regions = readJson(dataDir, 'regions.json');
   const stages = readJson(dataDir, 'stages.json');
+  const categories = readJson(dataDir, 'categories.json');
   const traditions = readJson(dataDir, 'traditions.json');
   const quizzes = readJson(dataDir, 'quizzes.json');
   const scenarios = readJson(dataDir, 'scenarios.json');
@@ -28,6 +29,14 @@ export function loadCatalog(dataDir) {
     stageIds.add(s.id);
   }
 
+  const categoryIds = new Set();
+  for (const c of categories) {
+    if (!c.id || categoryIds.has(c.id)) {
+      throw new Error(`Invalid or duplicate category id: ${c.id}`);
+    }
+    categoryIds.add(c.id);
+  }
+
   const traditionMap = new Map();
   for (const t of traditions) {
     if (!t.id || traditionMap.has(t.id)) {
@@ -38,6 +47,9 @@ export function loadCatalog(dataDir) {
     }
     if (!stageIds.has(t.stageId)) {
       throw new Error(`Tradition "${t.id}" references unknown stage "${t.stageId}"`);
+    }
+    if (!categoryIds.has(t.categoryId)) {
+      throw new Error(`Tradition "${t.id}" references unknown category "${t.categoryId}"`);
     }
     if (!Array.isArray(t.steps) || t.steps.length === 0) {
       throw new Error(`Tradition "${t.id}" must include at least one step`);
@@ -102,13 +114,16 @@ export function loadCatalog(dataDir) {
 
   const regionCounts = Object.fromEntries(regions.map((r) => [r.id, 0]));
   const stageCounts = Object.fromEntries(stages.map((s) => [s.id, 0]));
+  const categoryCounts = Object.fromEntries(categories.map((c) => [c.id, 0]));
   for (const t of traditions) {
     regionCounts[t.regionId] += 1;
     stageCounts[t.stageId] += 1;
+    categoryCounts[t.categoryId] += 1;
   }
 
   const regionsWithCounts = regions.map((r) => ({ ...r, count: regionCounts[r.id] }));
   const stagesWithCounts = stages.map((s) => ({ ...s, count: stageCounts[s.id] }));
+  const categoriesWithCounts = categories.map((c) => ({ ...c, count: categoryCounts[c.id] }));
 
   return {
     name: 'KnotLore',
@@ -116,20 +131,23 @@ export function loadCatalog(dataDir) {
     counts: {
       regions: regions.length,
       stages: stages.length,
+      categories: categories.length,
       traditions: traditions.length,
       quizzes: quizzes.length,
       scenarios: scenarios.length,
     },
     regions: regionsWithCounts,
     stages: stagesWithCounts,
+    categories: categoriesWithCounts,
     traditions,
     quizzes,
     scenarios,
-    filterTraditions({ region = '', stage = '', q = '' } = {}) {
+    filterTraditions({ region = '', stage = '', category = '', q = '' } = {}) {
       const needle = String(q).trim().toLowerCase();
       return traditions.filter((t) => {
         if (region && t.regionId !== region) return false;
         if (stage && t.stageId !== stage) return false;
+        if (category && t.categoryId !== category) return false;
         if (!needle) return true;
         const haystack = [
           t.title,
@@ -153,6 +171,7 @@ export function loadCatalog(dataDir) {
         ...item,
         region: regionsWithCounts.find((r) => r.id === item.regionId),
         stage: stagesWithCounts.find((s) => s.id === item.stageId),
+        category: categoriesWithCounts.find((c) => c.id === item.categoryId),
         related: (item.relatedIds || []).map((relId) => {
           const rel = traditionMap.get(relId);
           return {
@@ -172,6 +191,7 @@ export function loadCatalog(dataDir) {
       const sharedTraits = [];
       if (left.regionId === right.regionId) sharedTraits.push('Same cultural region');
       if (left.stageId === right.stageId) sharedTraits.push('Same ceremony stage');
+      if (left.categoryId === right.categoryId) sharedTraits.push('Same wedding category');
       const leftWords = new Set(
         left.symbols.map((s) => s.meaning.toLowerCase()).join(' ').match(/\b[a-z]{5,}\b/g) || [],
       );
@@ -196,6 +216,7 @@ export function loadCatalog(dataDir) {
         counts: this.counts,
         regions: this.regions,
         stages: this.stages,
+        categories: this.categories,
         traditions: this.traditions,
         quizzes: this.quizzes,
         scenarios: this.scenarios,

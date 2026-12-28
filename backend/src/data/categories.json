@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sacred-vows",
+    "name": "Sacred Vows & Bindings",
+    "shortName": "Vows & Bindings",
+    "description": "Steps, ribbons, crowns, lassos, and shared cups that formally unite two lives.",
+    "accent": "#8f2540",
+    "icon": "knot",
+    "examples": "Saptapadi, Handfasting, El Lazo"
+  },
+  {
+    "id": "blessings-cleansing",
+    "name": "Blessings & Cleansing Rites",
+    "shortName": "Blessings",
+    "description": "Turmeric, henna art, sugar blessings, and joyful rituals that welcome good fortune.",
+    "accent": "#c29534",
+    "icon": "spark",
+    "examples": "Haldi, Mehendi, Polterabend"
+  },
+  {
+    "id": "attire-heirlooms",
+    "name": "Attire, Crowns & Heirlooms",
+    "shortName": "Attire & Heirlooms",
+    "description": "Embroidered silks, woven kente, silver crowns, and ceremonial spreads steeped in meaning.",
+    "accent": "#7b506f",
+    "icon": "sun",
+    "examples": "Red Silk, Kente Cloth, Brudekrone"
+  },
+  {
+    "id": "music-processions",
+    "name": "Music, Dance & Processions",
+    "shortName": "Music & Dance",
+    "description": "Drums, street entrances, and spinning circle dances powered by community joy.",
+    "accent": "#b84a39",
+    "icon": "flame",
+    "examples": "Baraat, Zaffe, The Hora"
+  },
+  {
+    "id": "family-elders",
+    "name": "Family & Elder Honors",
+    "shortName": "Family & Elders",
+    "description": "Tea service, formal greetings, ancestral remembrance, and respect across generations.",
+    "accent": "#3f6a52",
+    "icon": "home",
+    "examples": "Tea Ceremony, Pyebaek, Knocking"
+  },
+  {
+    "id": "feasts-homecomings",
+    "name": "Feasts & Day-After Welcomes",
+    "shortName": "Feasts & Welcomes",
+    "description": "Shared bread, salt, coffee, and comforting soups that turn two families into one.",
+    "accent": "#46637f",
+    "icon": "book",
+    "examples": "Bread & Salt, Melse, La Tornaboda"
+  }
+]

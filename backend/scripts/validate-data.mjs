@@ -7,5 +7,5 @@ const dataDir = join(__dirname, '..', 'src', 'data');
 
 const catalog = loadCatalog(dataDir);
 console.log(
-  `Valid catalog: ${catalog.counts.regions} regions, ${catalog.counts.stages} stages, ${catalog.counts.traditions} traditions, ${catalog.counts.quizzes} quizzes, ${catalog.counts.scenarios} scenarios.`,
+  `Valid catalog: ${catalog.counts.regions} regions, ${catalog.counts.stages} stages, ${catalog.counts.categories} categories, ${catalog.counts.traditions} traditions, ${catalog.counts.quizzes} quizzes, ${catalog.counts.scenarios} scenarios.`,
 );

@@ -22,6 +22,7 @@ const ui = {
   libraryQ: '',
   libraryRegion: '',
   libraryStage: '',
+  libraryCategory: '',
   libraryView: 'grid',
   compareLeft: 'saptapadi',
   compareRight: 'handfasting',
@@ -188,6 +189,10 @@ function getRegion(id) {
 
 function getStage(id) {
   return bundle.stages.find((s) => s.id === id);
+}
+
+function getCategory(id) {
+  return (bundle.categories || []).find((c) => c.id === id);
 }
 
 function getTradition(id) {
@@ -363,8 +368,9 @@ function renderHome() {
       e.preventDefault();
       ui.libraryRegion = link.dataset.jumpRegion;
       ui.libraryStage = '';
+      ui.libraryCategory = '';
       ui.libraryQ = '';
-      location.hash = '#/library';
+      location.hash = '#/categories';
     });
   });
 
@@ -381,6 +387,7 @@ function getFilteredTraditions() {
   return bundle.traditions.filter((t) => {
     if (ui.libraryRegion && t.regionId !== ui.libraryRegion) return false;
     if (ui.libraryStage && t.stageId !== ui.libraryStage) return false;
+    if (ui.libraryCategory && t.categoryId !== ui.libraryCategory) return false;
     if (!q) return true;
     const text = [
       t.title,
@@ -415,6 +422,7 @@ function renderLibraryResults() {
       ui.libraryQ = '';
       ui.libraryRegion = '';
       ui.libraryStage = '';
+      ui.libraryCategory = '';
       renderLibrary();
     });
     return;
@@ -456,13 +464,14 @@ function renderLibraryResults() {
         .map((t) => {
           const region = getRegion(t.regionId);
           const stage = getStage(t.stageId);
+          const category = getCategory(t.categoryId);
           const learned = state.learnedIds.includes(t.id);
           const saved = state.bookmarkedIds.includes(t.id);
           return `
             <a class="card card-interactive tradition-card" href="#/traditions/${encodeURIComponent(t.id)}" style="--accent: ${esc(region.accent)}">
               <div class="tradition-card-meta">
                 <span class="tag accent">${esc(region.shortName)}</span>
-                <span class="tag">${esc(stage.shortName)}</span>
+                ${category ? `<span class="tag">${esc(category.shortName)}</span>` : `<span class="tag">${esc(stage.shortName)}</span>`}
               </div>
               <h3>${esc(t.title)}</h3>
               <p class="origin">${esc(t.origin)}</p>
@@ -509,8 +518,8 @@ function renderAbout() {
         <h2>What's Inside</h2>
         <div class="symbol-list">
           <div class="symbol-item">
-            <strong>${bundle.counts.regions} Global Regions · ${bundle.counts.stages} Ceremony Stages</strong>
-            <span>Browse from pre-wedding blessings to day-after homecoming feasts.</span>
+            <strong>${(bundle.categories || []).length} Culture Categories · ${bundle.counts.regions} Global Regions</strong>
+            <span>Explore vows, blessings, attire, music, elder honors, and welcoming feasts.</span>
           </div>
           <div class="symbol-item">
             <strong>Side-by-Side Comparison</strong>
@@ -542,14 +551,50 @@ function renderAbout() {
 
 function renderLibrary() {
   setActiveNav('categories');
+  const categories = bundle.categories || [];
   appEl.innerHTML = `
     <div class="section-header" style="margin-top:0.2rem">
       <div>
-        <p class="eyebrow">Tradition Library</p>
-        <h1>Browse global wedding customs</h1>
+        <p class="eyebrow">Wedding Culture Categories</p>
+        <h1>Explore customs by cultural theme</h1>
         <p id="library-count"></p>
       </div>
+      ${
+        ui.libraryCategory
+          ? `<button class="btn btn-secondary btn-sm" type="button" id="clear-category">Show all categories</button>`
+          : ''
+      }
     </div>
+
+    ${
+      categories.length
+        ? `
+      <section class="category-grid" aria-label="Wedding culture categories">
+        ${categories
+          .map(
+            (c) => `
+          <button
+            type="button"
+            class="category-card ${ui.libraryCategory === c.id ? 'active' : ''}"
+            data-cat="${esc(c.id)}"
+            style="--accent: ${esc(c.accent)}"
+            aria-pressed="${ui.libraryCategory === c.id}"
+          >
+            <div class="category-card-top">
+              <span class="category-icon" aria-hidden="true">${icon(c.icon)}</span>
+              <span class="tag">${c.count} ${c.count === 1 ? 'custom' : 'customs'}</span>
+            </div>
+            <h3>${esc(c.name)}</h3>
+            <p>${esc(c.description)}</p>
+            <span class="category-examples">${esc(c.examples)}</span>
+          </button>
+        `,
+          )
+          .join('')}
+      </section>
+    `
+        : ''
+    }
 
     <div class="filter-panel">
       <div class="search-row">
@@ -591,6 +636,19 @@ function renderLibrary() {
 
     <div id="library-results"></div>
   `;
+
+  document.getElementById('clear-category')?.addEventListener('click', () => {
+    ui.libraryCategory = '';
+    renderLibrary();
+  });
+
+  appEl.querySelectorAll('[data-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.cat;
+      ui.libraryCategory = ui.libraryCategory === id ? '' : id;
+      renderLibrary();
+    });
+  });
 
   document.getElementById('library-search').addEventListener('input', (e) => {
     ui.libraryQ = e.target.value;
@@ -641,17 +699,19 @@ function renderDetail(id) {
 
   const region = getRegion(t.regionId);
   const stage = getStage(t.stageId);
+  const category = getCategory(t.categoryId);
   const learned = state.learnedIds.includes(t.id);
   const saved = state.bookmarkedIds.includes(t.id);
   const related = (t.relatedIds || []).map(getTradition).filter(Boolean);
   const currentNote = state.notes[t.id] || '';
 
   appEl.innerHTML = `
-    <a class="back-link" href="#/library">${icon('arrow-left')} Back to library</a>
+    <a class="back-link" href="#/categories">${icon('arrow-left')} Back to categories</a>
 
     <section class="detail-hero" style="--accent: ${esc(region.accent)}">
       <div class="tradition-card-meta">
         <span class="tag accent">${esc(region.name)}</span>
+        ${category ? `<span class="tag">${esc(category.shortName)}</span>` : ''}
         <span class="tag">${esc(stage.name)}</span>
         ${learned ? '<span class="tag learned">Learned</span>' : ''}
       </div>
@@ -827,6 +887,7 @@ function findSharedThemes(left, right) {
   const shared = [];
   if (left.regionId === right.regionId) shared.push('Same cultural region');
   if (left.stageId === right.stageId) shared.push('Same ceremony stage');
+  if (left.categoryId && left.categoryId === right.categoryId) shared.push('Same wedding category');
   const words = ['unity', 'harmony', 'prosperity', 'sweetness', 'family', 'respect', 'blessing', 'warmth', 'protection', 'joyful', 'peace'];
   const lText = left.symbols.map((s) => s.meaning.toLowerCase()).join(' ');
   const rText = right.symbols.map((s) => s.meaning.toLowerCase()).join(' ');

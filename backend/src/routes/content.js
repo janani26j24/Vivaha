@@ -23,11 +23,18 @@ export function handleContentRoute({ pathname, method, url, catalog, sendJson, r
     return true;
   }
 
+  if (pathname === '/api/categories') {
+    if (method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed' }), true;
+    sendJson(res, 200, { categories: catalog.categories });
+    return true;
+  }
+
   if (pathname === '/api/traditions') {
     if (method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed' }), true;
     const items = catalog.filterTraditions({
       region: url.searchParams.get('region') || '',
       stage: url.searchParams.get('stage') || '',
+      category: url.searchParams.get('category') || '',
       q: url.searchParams.get('q') || '',
     });
     sendJson(res, 200, { count: items.length, traditions: items });
