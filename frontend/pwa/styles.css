@@ -1521,6 +1521,22 @@ h3,
   min-height: 1em;
 }
 
+.auth-switch {
+  text-align: center;
+  margin: 1.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.auth-switch a {
+  color: var(--primary);
+  font-weight: 650;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
 .account-card {
   display: flex;
   align-items: center;

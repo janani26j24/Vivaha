@@ -27,6 +27,7 @@ frontend/
 - `#/quiz` (alias `#/practice`) — **Quiz** (Knowledge Quiz & Guest Etiquette Scenarios)
 - `#/profile` (alias `#/notebook`) — **Profile** (local account card, stats, streak, badges, bookmarks, notes, quiz history, theme, export/reset)
 - `#/register` — **Register** (local name, email, and password form with inline validation, strength meter, and PBKDF2-SHA-256 hashing)
+- `#/login` — **Login** (sign in against the local PBKDF2-hashed account with constant-time verification and session state)
 
 ## Running & Checking
 

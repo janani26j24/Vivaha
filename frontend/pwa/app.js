@@ -2,6 +2,7 @@ const STORAGE_STATE = 'knotlore.state.v1';
 const STORAGE_BUNDLE = 'knotlore.bundle.v1';
 const STORAGE_DEVICE = 'knotlore.device.v1';
 const STORAGE_ACCOUNT = 'knotlore.account.v1';
+const STORAGE_SESSION = 'knotlore.session.v1';
 const PBKDF2_ITERATIONS = 150000;
 
 const appEl = document.getElementById('app');
@@ -1197,9 +1198,81 @@ function loadAccount() {
 function clearAccount() {
   try {
     localStorage.removeItem(STORAGE_ACCOUNT);
+    localStorage.removeItem(STORAGE_SESSION);
   } catch {
     // ignore storage errors
   }
+}
+
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SESSION);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.email ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSession(email) {
+  try {
+    localStorage.setItem(
+      STORAGE_SESSION,
+      JSON.stringify({ email, signedInAt: new Date().toISOString() }),
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function clearSession() {
+  try {
+    localStorage.removeItem(STORAGE_SESSION);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function fromBase64(b64) {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function constantTimeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+async function verifyPasswordPBKDF2(password, account) {
+  if (!window.crypto || !window.crypto.subtle) {
+    throw new Error('Secure password verification requires localhost or HTTPS.');
+  }
+  const encoder = new TextEncoder();
+  const salt = fromBase64(account.salt);
+  const expected = fromBase64(account.passwordHash);
+  const keyMaterial = await window.crypto.subtle.importKey(
+    'raw',
+    encoder.encode(password),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveBits'],
+  );
+  const bits = await window.crypto.subtle.deriveBits(
+    {
+      name: 'PBKDF2',
+      salt,
+      iterations: Number(account.iterations) || PBKDF2_ITERATIONS,
+      hash: 'SHA-256',
+    },
+    keyMaterial,
+    256,
+  );
+  return constantTimeEqual(new Uint8Array(bits), expected);
 }
 
 function evaluatePassword(pw) {
@@ -1349,6 +1422,9 @@ function renderRegister() {
             <button type="submit" class="btn btn-primary" id="reg-submit" style="flex:1">Create account</button>
             <a class="btn btn-secondary" href="#/profile">Cancel</a>
           </div>
+          <p class="auth-switch">
+            Already have an account? <a href="#/login">Sign in</a>
+          </p>
         </form>
       </div>
     </section>
@@ -1441,6 +1517,7 @@ function renderRegister() {
         ...hashed,
       };
       localStorage.setItem(STORAGE_ACCOUNT, JSON.stringify(account));
+      saveSession(email);
       pwInput.value = '';
       showToast('Account created locally!');
       renderRegisterSuccess(account);
@@ -1475,9 +1552,180 @@ function renderRegisterSuccess(account) {
   document.getElementById('register-another').addEventListener('click', () => renderRegister());
 }
 
+function renderLogin() {
+  setActiveNav('profile');
+  const account = loadAccount();
+  const session = loadSession();
+  const isSignedIn = Boolean(account && session && session.email === account.email);
+
+  appEl.innerHTML = `
+    <a class="back-link" href="#/profile">${icon('arrow-left')} Back to Profile</a>
+
+    <section class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-header">
+          <p class="eyebrow">Welcome Back</p>
+          <h1>Sign in to KnotLore</h1>
+          <p class="auth-sub">
+            Sign in using the email and password registered on this device. Verification runs
+            entirely in your browser via PBKDF2-SHA-256.
+          </p>
+        </div>
+
+        ${
+          !account
+            ? `
+          <div class="nuance-box" style="margin-bottom:1.15rem">
+            No local account found on this device yet.
+            <a href="#/register" class="link-more">Create an account first →</a>
+          </div>
+        `
+            : isSignedIn
+              ? `
+          <div class="feedback-box ok" style="margin-bottom:1.15rem">
+            You're already signed in as <strong>${esc(account.name)}</strong> (${esc(account.email)}).
+          </div>
+        `
+              : ''
+        }
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              value="${esc(account?.email || '')}"
+              required
+            />
+            <span class="field-error" id="err-login-email" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+              />
+              <button type="button" class="pw-toggle" id="toggle-login-pw" aria-label="Show password">Show</button>
+            </div>
+            <span class="field-error" id="err-login-password" aria-live="polite"></span>
+          </div>
+
+          <div class="field-error" id="err-login-form" role="alert" style="margin-bottom:0.75rem"></div>
+
+          <div class="hero-actions" style="margin-top:0.4rem">
+            <button type="submit" class="btn btn-primary" id="login-submit" style="flex:1">Sign in</button>
+            <a class="btn btn-secondary" href="#/profile">Cancel</a>
+          </div>
+          <p class="auth-switch">
+            New to KnotLore? <a href="#/register">Create an account</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  `;
+
+  const form = document.getElementById('login-form');
+  const emailInput = document.getElementById('login-email');
+  const pwInput = document.getElementById('login-password');
+  const pwToggle = document.getElementById('toggle-login-pw');
+  const submitBtn = document.getElementById('login-submit');
+  const errEmail = document.getElementById('err-login-email');
+  const errPw = document.getElementById('err-login-password');
+  const errForm = document.getElementById('err-login-form');
+
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setFieldError(input, errEl, msg) {
+    errEl.textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  pwToggle.addEventListener('click', () => {
+    const showing = pwInput.type === 'text';
+    pwInput.type = showing ? 'password' : 'text';
+    pwToggle.textContent = showing ? 'Show' : 'Hide';
+    pwToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  });
+
+  emailInput.addEventListener('input', () => {
+    if (errEmail.textContent) setFieldError(emailInput, errEmail, '');
+    if (errForm.textContent) errForm.textContent = '';
+  });
+
+  pwInput.addEventListener('input', () => {
+    if (errPw.textContent) setFieldError(pwInput, errPw, '');
+    if (errForm.textContent) errForm.textContent = '';
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errForm.textContent = '';
+
+    const email = emailInput.value.trim().toLowerCase();
+    const password = pwInput.value;
+
+    let valid = true;
+    if (!emailRe.test(email)) {
+      setFieldError(emailInput, errEmail, 'Please enter a valid email address.');
+      valid = false;
+    } else {
+      setFieldError(emailInput, errEmail, '');
+    }
+
+    if (!password) {
+      setFieldError(pwInput, errPw, 'Please enter your password.');
+      valid = false;
+    } else {
+      setFieldError(pwInput, errPw, '');
+    }
+
+    if (!valid) return;
+
+    const stored = loadAccount();
+    if (!stored) {
+      errForm.textContent = 'No account is registered on this device yet. Create an account first.';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Checking…';
+    try {
+      const emailMatches = stored.email.toLowerCase() === email;
+      const passwordMatches = emailMatches ? await verifyPasswordPBKDF2(password, stored) : false;
+      if (!emailMatches || !passwordMatches) {
+        errForm.textContent = 'Incorrect email or password. Please try again.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign in';
+        return;
+      }
+      saveSession(stored.email);
+      pwInput.value = '';
+      showToast(`Welcome back, ${stored.name}!`);
+      location.hash = '#/profile';
+    } catch (err) {
+      errForm.textContent = err.message || 'Unable to verify your password.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign in';
+    }
+  });
+}
+
 function renderNotebook() {
   setActiveNav('profile');
   const account = loadAccount();
+  const session = loadSession();
+  const isSignedIn = Boolean(account && session && session.email === account.email);
   const badges = computeBadges();
   const savedItems = state.bookmarkedIds.map(getTradition).filter(Boolean);
   const noteEntries = Object.entries(state.notes)
@@ -1505,21 +1753,29 @@ function renderNotebook() {
         <div class="account-info">
           <div class="account-avatar">${esc(initialsOf(account.name))}</div>
           <div>
-            <strong>${esc(account.name)}</strong>
+            <strong>${esc(account.name)} <span class="tag ${isSignedIn ? 'learned' : ''}">${isSignedIn ? 'Signed in' : 'Signed out'}</span></strong>
             <span>${esc(account.email)} · Joined ${esc(account.createdAt)}</span>
           </div>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-secondary btn-sm" href="#/register">Register different account</a>
+          ${
+            isSignedIn
+              ? '<button class="btn btn-secondary btn-sm" type="button" id="sign-out-btn">Sign out</button>'
+              : '<a class="btn btn-primary btn-sm" href="#/login">Sign in</a>'
+          }
+          <a class="btn btn-secondary btn-sm" href="#/register">Register different</a>
           <button class="btn btn-danger btn-sm" type="button" id="remove-account">Remove account</button>
         </div>
       `
           : `
         <div>
-          <strong style="font-family:var(--font-display); font-size:1.12rem; display:block;">Create a local profile</strong>
-          <span style="color:var(--ink-muted); font-size:0.9rem;">Add your name, email, and password to personalize your KnotLore profile on this device.</span>
+          <strong style="font-family:var(--font-display); font-size:1.12rem; display:block;">Your local profile</strong>
+          <span style="color:var(--ink-muted); font-size:0.9rem;">Sign in to an existing profile or register with your name, email, and password.</span>
         </div>
-        <a class="btn btn-primary btn-sm" href="#/register">${icon('user')} Register account</a>
+        <div class="hero-actions">
+          <a class="btn btn-secondary btn-sm" href="#/login">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="#/register">${icon('user')} Register account</a>
+        </div>
       `
       }
     </section>
@@ -1653,6 +1909,12 @@ function renderNotebook() {
     showToast('Notebook exported as JSON.');
   });
 
+  document.getElementById('sign-out-btn')?.addEventListener('click', () => {
+    clearSession();
+    showToast('Signed out.');
+    renderNotebook();
+  });
+
   document.getElementById('remove-account')?.addEventListener('click', () => {
     if (!window.confirm('Remove the local account profile from this device?')) return;
     clearAccount();
@@ -1687,6 +1949,8 @@ function route() {
   } else if (hash === '#/quiz' || hash === '#/practice') {
     if (hash === '#/quiz') ui.practiceTab = 'quiz';
     renderPractice();
+  } else if (hash === '#/login') {
+    renderLogin();
   } else if (hash === '#/register') {
     renderRegister();
   } else if (hash === '#/profile' || hash === '#/notebook') {
