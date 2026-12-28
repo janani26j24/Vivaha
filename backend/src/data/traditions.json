@@ -1361,5 +1361,285 @@
       "ethiopian-melse",
       "kanyadaan"
     ]
+  },
+  {
+    "id": "christian-wedding-vows-rings",
+    "title": "Wedding Vows & Ring Exchange",
+    "origin": "Global Christian traditions",
+    "regionId": "europe-nordic",
+    "stageId": "ceremony",
+    "categoryId": "sacred-vows",
+    "pronunciation": "vows & ring ex-change",
+    "literalMeaning": "Sacred covenant promises & unbroken circles",
+    "duration": "10–15 minutes",
+    "summary": "Standing before their officiant and congregation, the couple speaks lifelong promises of love, faithfulness, and kindness before exchanging circular wedding rings.",
+    "meaning": "In Christian marriage, vows are a public covenant witnessed by God and community. The circular band—with no beginning and no end—expresses enduring, faithful love.",
+    "familyRole": "The maid of honor and best man safeguard the rings until the exchange, while immediate family sits in the front pews offering silent prayers and support.",
+    "steps": [
+      "After scripture readings and a short homily, the officiant invites the couple to join right hands.",
+      "Each partner repeats traditional or personal vows promising care through joy and hardship.",
+      "The officiant blesses the wedding rings.",
+      "Each partner slips a ring onto the other’s left ring finger with spoken words of devotion."
+    ],
+    "symbols": [
+      {
+        "item": "Circular Wedding Band",
+        "meaning": "Unbroken covenant, constancy, and eternity."
+      },
+      {
+        "item": "Joined Right Hands",
+        "meaning": "Trust, partnership, and mutual promise before witnesses."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Silence phones, remain seated calmly, and join softly in congregational responses or hymns if printed in the program.",
+        "Dress modestly and respectfully for a church or chapel sanctuary."
+      ],
+      "avoid": [
+        "Avoid whispering loudly or stepping into the center aisle with cameras during the vows."
+      ]
+    },
+    "nuance": "While many Protestant and Catholic ceremonies wear rings on the left hand, Eastern Orthodox and several European Christian communities traditionally place wedding bands on the right hand.",
+    "relatedIds": [
+      "unity-candle-ceremony",
+      "greek-crowns",
+      "handfasting"
+    ]
+  },
+  {
+    "id": "unity-candle-ceremony",
+    "title": "Unity Candle Lighting",
+    "origin": "North America, Europe & global Christian weddings",
+    "regionId": "americas-caribbean",
+    "stageId": "ceremony",
+    "categoryId": "sacred-vows",
+    "pronunciation": "yoo-ni-tee kan-dul",
+    "literalMeaning": "One shared flame from two",
+    "duration": "3–5 minutes",
+    "summary": "Using two slim taper candles—often lit earlier by their parents—the couple leans together to light one larger central pillar candle symbolizing a new shared household.",
+    "meaning": "Flame represents warmth, guidance, and life. Combining two individual flames into one highlights how two people and two families begin a shared chapter while remaining distinct.",
+    "familyRole": "Mothers or honored parents traditionally light the two outer tapers at the start of the ceremony, visibly weaving both families into the couple’s covenant.",
+    "steps": [
+      "Two slender taper candles are lit at the altar before or during the ceremony opening.",
+      "Following the vows and ring exchange, the couple steps gently to the candle stand.",
+      "Holding one taper each, they tip both wicks together to light the central unity candle.",
+      "Many couples pause to embrace while soft music plays."
+    ],
+    "symbols": [
+      {
+        "item": "Outer Taper Candles",
+        "meaning": "Each partner’s individuality and loving upbringing."
+      },
+      {
+        "item": "Central Pillar Candle",
+        "meaning": "A new shared home lit by warmth and faith."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Watch quietly and enjoy the peaceful pause—many ceremonies pair it with a solo hymn or instrumental piece."
+      ],
+      "avoid": [
+        "Avoid flash photography directly across the candle stand during the lighting."
+      ]
+    },
+    "nuance": "For breezy outdoor church gardens or beach weddings, couples often substitute pouring two colors of sand into one glass vessel or planting a sapling together.",
+    "relatedIds": [
+      "christian-wedding-vows-rings",
+      "mexican-lasso",
+      "saptapadi"
+    ]
+  },
+  {
+    "id": "veil-and-cord",
+    "title": "Veil & Cord (Belo at Yugal)",
+    "origin": "Philippines & Catholic traditions",
+    "regionId": "east-asia",
+    "stageId": "ceremony",
+    "categoryId": "attire-heirlooms",
+    "pronunciation": "beh-loh at yoo-gal",
+    "literalMeaning": "Veil and yoke (cord)",
+    "duration": "5–10 minutes",
+    "summary": "During a Filipino Christian ceremony, honored sponsors pin a sheer white veil over the bride’s head and groom’s shoulders, then drape an infinity-shaped silk cord gently over them.",
+    "meaning": "The veil invokes shelter, purity, and shared faith covering the home; the braided figure-eight cord (yugal) honors lifelong loyalty, harmony, and mutual strength.",
+    "familyRole": "Secondary sponsors—cherished married couples, aunts, uncles, or close friends—step forward to place the veil, cord, and symbolic coins (arras) alongside warm prayers.",
+    "steps": [
+      "After the vows and rings, the couple kneels or sits close together before the altar.",
+      "Veil sponsors gently fasten a lace veil over both partners’ shoulders.",
+      "Cord sponsors drape a looped white or golden figure-eight cord smoothly around the couple.",
+      "The cord and veil are lifted gracefully before the final blessing and pronouncement."
+    ],
+    "symbols": [
+      {
+        "item": "Shared White Veil",
+        "meaning": "Grace, protection, and being clothed in unity."
+      },
+      {
+        "item": "Figure-Eight Cord (Yugal)",
+        "meaning": "Infinite devotion and shared responsibility."
+      },
+      {
+        "item": "Thirteen Arrhae Coins",
+        "meaning": "Stewardship, generosity, and trusting partnership."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Follow the congregation’s cues to stand or sit quietly during the Mass or blessing.",
+        "Dress semi-formally or in traditional barong/filipiniana when invited."
+      ],
+      "avoid": [
+        "Avoid chatting during the sponsor prayers—these roles carry deep family honor."
+      ]
+    },
+    "nuance": "Related Spanish and Latin American Catholic weddings pair El Lazo (wedding lasso) and Las Arras coins in a remarkably similar expression of blessing and shared trust.",
+    "relatedIds": [
+      "mexican-lasso",
+      "handfasting",
+      "christian-wedding-vows-rings"
+    ]
+  },
+  {
+    "id": "something-old-new-borrowed-blue",
+    "title": "Something Old, New, Borrowed & Blue",
+    "origin": "England & broader Christian wedding traditions",
+    "regionId": "europe-nordic",
+    "stageId": "attire-symbols",
+    "categoryId": "attire-heirlooms",
+    "pronunciation": "sum-thing ohld, noo, bor-ohd & bloo",
+    "literalMeaning": "Four lucky keepsake tokens",
+    "duration": "Worn throughout wedding day",
+    "summary": "Based on a beloved 19th-century English rhyme, brides tuck four thoughtful tokens into their attire—heirloom continuity, future hope, loved ones’ blessing, and faithful love.",
+    "meaning": "The custom turns wedding attire into a living scrapbook of family history and friendship, honoring those who came before while stepping optimistically into married life.",
+    "familyRole": "Grandmothers, mothers, sisters, and best friends often gift the heirloom locket, borrowed veil, or blue ribbon during quiet morning preparations.",
+    "steps": [
+      "Something Old honors family roots—such as a grandmother’s brooch or lace handkerchief.",
+      "Something New celebrates a fresh chapter—like the wedding gown, shoes, or perfume.",
+      "Something Borrowed comes from a cherished friend or happily married relative as a token of goodwill.",
+      "Something Blue represents loyalty, calm, and faithfulness—often stitched neatly inside the hem or bouquet ribbon."
+    ],
+    "symbols": [
+      {
+        "item": "Heirloom Piece (Old)",
+        "meaning": "Continuity, memory, and ancestral warmth."
+      },
+      {
+        "item": "Borrowed Keepsake",
+        "meaning": "Shared joy and supportive community around the couple."
+      },
+      {
+        "item": "Touch of Blue",
+        "meaning": "Purity, constancy, and enduring devotion."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "If asked to lend a borrowed keepsake, attach a tiny tag or note sharing why you chose it—and cherish its safe return."
+      ],
+      "avoid": [
+        "Avoid wearing a full white bridal-style gown as a guest unless the couple specifically requests an all-white theme."
+      ]
+    },
+    "nuance": "The original Lancashire rhyme closes with “and a silver sixpence in her shoe,” wishing steady prosperity for the new home.",
+    "relatedIds": [
+      "norwegian-crown",
+      "red-silk-attire",
+      "kente-cloth"
+    ]
+  },
+  {
+    "id": "church-processional-bells",
+    "title": "Processional, Hymns & Wedding Bells",
+    "origin": "Europe, Americas & global Christian churches",
+    "regionId": "europe-nordic",
+    "stageId": "feast-music",
+    "categoryId": "music-processions",
+    "pronunciation": "proh-sesh-uh-nul & wed-ing belz",
+    "literalMeaning": "Ceremonial aisle walk & joyful chimes",
+    "duration": "15–25 minutes across ceremony",
+    "summary": "Music frames every emotional beat of a Christian wedding—from stately organ or string processionals to congregational hymns and joyful church bells ringing out over the newlyweds.",
+    "meaning": "Shared song unites guests as active participants rather than silent spectators, while pealing bells publicly announce the couple’s joy across the whole neighborhood.",
+    "familyRole": "Loved ones often serve as ushers, choir members, soloists, or scripture readers; parents and grandparents lead the opening seating procession.",
+    "steps": [
+      "A gentle prelude settles guests inside the sanctuary while family members are escorted to front pews.",
+      "As the bridal party and bride enter, the congregation stands warmly to welcome them.",
+      "During the service, guests join in uplifting hymns or choir pieces.",
+      "As the newlyweds exit hand in hand, bright recessional music and ringing bells echo outside."
+    ],
+    "symbols": [
+      {
+        "item": "Pealing Church Bells",
+        "meaning": "Joyful celebration, blessing, and ringing in a new season."
+      },
+      {
+        "item": "Congregational Hymns",
+        "meaning": "One community lifting shared prayers and good wishes."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Arrive 15–20 minutes early so everyone is seated before the processional music begins.",
+        "Stand when the officiant cues the entrance and sing along warmly even if you softly hum."
+      ],
+      "avoid": [
+        "Avoid walking across the center aisle once the processional doors open—wait for an usher to guide you."
+      ]
+    },
+    "nuance": "From gospel choirs swaying with clapping joy to quiet acoustic strings and cathedral organs, musical styles beautifully reflect each parish and culture.",
+    "relatedIds": [
+      "baraat-procession",
+      "zaffe-procession",
+      "christian-wedding-vows-rings"
+    ]
+  },
+  {
+    "id": "christian-reception-cake-toast",
+    "title": "Blessing Meal, Cake & Toasts",
+    "origin": "Global Christian wedding receptions",
+    "regionId": "americas-caribbean",
+    "stageId": "post-wedding",
+    "categoryId": "feasts-homecomings",
+    "pronunciation": "bles-ing meel, kayk & tohsts",
+    "literalMeaning": "Shared grace, sweet cake & blessings",
+    "duration": "2–4 hours",
+    "summary": "Following the ceremony, guests gather around a shared feast opened with a prayer of grace, laugh through heartfelt toasts, and cheer as the couple cuts and shares the first slice of wedding cake.",
+    "meaning": "Breaking bread together celebrates hospitality and gratitude. Cutting the tiered cake jointly marks the couple’s first cooperative task as married partners feeding one another with care.",
+    "familyRole": "Parents, siblings, best man, and maid of honor share funny memories and loving wishes, while guests clink glasses softly and welcome both families.",
+    "steps": [
+      "The newlyweds enter to applause, and an elder or officiant offers a brief blessing (grace) before dinner.",
+      "Heartfelt speeches and celebratory toasts honor the couple and thank attending guests.",
+      "Holding the knife together, the couple cuts the first slice of tiered wedding cake and feeds each other gently.",
+      "Music, dancing, and late-evening desserts keep the celebration warm and welcoming."
+    ],
+    "symbols": [
+      {
+        "item": "Table Grace",
+        "meaning": "Gratitude for family, nourishment, and joyful fellowship."
+      },
+      {
+        "item": "Tiered Wedding Cake",
+        "meaning": "Sweetness, abundance, and celebrating life’s shared milestones."
+      },
+      {
+        "item": "Raised Glass",
+        "meaning": "Wishes for health, peace, and lasting happiness."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Pause quietly with bowed head or respectful stillness during the opening dinner blessing.",
+        "Keep guest toasts warm, concise (2–3 minutes), and gracious for listeners of all ages."
+      ],
+      "avoid": [
+        "Avoid sipping during a toast made in someone’s honor—raise your glass warmly and wait until the speaker finishes."
+      ]
+    },
+    "nuance": "In Britain and the Caribbean, rich spiced fruitcake soaked lovingly for weeks is traditional; many couples now blend flavors or save the top tier to share on their first anniversary.",
+    "relatedIds": [
+      "bread-and-salt",
+      "la-tornaboda",
+      "ethiopian-melse"
+    ]
   }
 ]

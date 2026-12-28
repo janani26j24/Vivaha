@@ -34,17 +34,17 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(health.counts.regions, 6);
     assert.equal(health.counts.stages, 5);
     assert.equal(health.counts.categories, 6);
-    assert.equal(health.counts.traditions, 30);
-    assert.equal(health.counts.quizzes, 21);
-    assert.equal(health.counts.scenarios, 9);
+    assert.equal(health.counts.traditions, 36);
+    assert.equal(health.counts.quizzes, 24);
+    assert.equal(health.counts.scenarios, 10);
 
     const bundleRes = await fetch(`${ctx.baseUrl}/api/bundle`);
     assert.equal(bundleRes.status, 200);
     const bundle = await bundleRes.json();
-    assert.equal(bundle.traditions.length, 30);
-    assert.equal(bundle.regions.reduce((sum, r) => sum + r.count, 0), 30);
-    assert.equal(bundle.stages.reduce((sum, s) => sum + s.count, 0), 30);
-    assert.equal(bundle.categories.reduce((sum, c) => sum + c.count, 0), 30);
+    assert.equal(bundle.traditions.length, 36);
+    assert.equal(bundle.regions.reduce((sum, r) => sum + r.count, 0), 36);
+    assert.equal(bundle.stages.reduce((sum, s) => sum + s.count, 0), 36);
+    assert.equal(bundle.categories.reduce((sum, c) => sum + c.count, 0), 36);
   } finally {
     await ctx.close();
   }
@@ -56,7 +56,7 @@ test('traditions endpoint filters by region, stage, and search query', async () 
     const regionRes = await fetch(`${ctx.baseUrl}/api/traditions?region=east-asia`);
     const regionBody = await regionRes.json();
     assert.equal(regionRes.status, 200);
-    assert.equal(regionBody.count, 4);
+    assert.equal(regionBody.count, 5);
     assert.ok(regionBody.traditions.every((t) => t.regionId === 'east-asia'));
 
     const stageRes = await fetch(`${ctx.baseUrl}/api/traditions?stage=ceremony`);
@@ -72,7 +72,7 @@ test('traditions endpoint filters by region, stage, and search query', async () 
     const byCatRes = await fetch(`${ctx.baseUrl}/api/traditions?category=sacred-vows`);
     const byCatBody = await byCatRes.json();
     assert.equal(byCatRes.status, 200);
-    assert.equal(byCatBody.count, 6);
+    assert.equal(byCatBody.count, 8);
     assert.ok(byCatBody.traditions.every((t) => t.categoryId === 'sacred-vows'));
 
     const qRes = await fetch(`${ctx.baseUrl}/api/traditions?q=turmeric`);
@@ -127,12 +127,12 @@ test('quizzes and scenarios endpoints return valid educational content', async (
     const qRes = await fetch(`${ctx.baseUrl}/api/quizzes?region=europe-nordic`);
     const qBody = await qRes.json();
     assert.equal(qRes.status, 200);
-    assert.equal(qBody.count, 3);
+    assert.equal(qBody.count, 5);
 
     const scRes = await fetch(`${ctx.baseUrl}/api/scenarios`);
     const scBody = await scRes.json();
     assert.equal(scRes.status, 200);
-    assert.equal(scBody.count, 9);
+    assert.equal(scBody.count, 10);
     for (const sc of scBody.scenarios) {
       assert.equal(sc.options.filter((o) => o.verdict === 'best').length, 1);
     }

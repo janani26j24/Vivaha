@@ -214,5 +214,29 @@
         "feedback": "If you have dietary restrictions you can decline quietly and politely—and always silence phones during sacred prayers."
       }
     ]
+  },
+  {
+    "id": "sc-christian-church",
+    "traditionId": "church-processional-bells",
+    "regionId": "europe-nordic",
+    "title": "Arriving for a Church Wedding",
+    "prompt": "You reach the church sanctuary just as the usher signals that the doors are about to open for the bridal processional.",
+    "options": [
+      {
+        "label": "Dash swiftly down the center aisle to grab a front-row seat before the bride enters.",
+        "verdict": "tricky",
+        "feedback": "Entering the center aisle mid-processional disrupts the couple’s entrance—always take a discreet side door or wait calmly at the back."
+      },
+      {
+        "label": "Pause quietly at the side, follow the usher’s cue to a back pew, silence your phone, and stand warmly with the congregation.",
+        "verdict": "best",
+        "feedback": "Graceful and considerate! Arriving calmly and following the usher keeps the sacred entrance peaceful and joyful."
+      },
+      {
+        "label": "Take flash photos across the aisle while everyone stands silently for the vows.",
+        "verdict": "tricky",
+        "feedback": "Check if the church asks for an unplugged ceremony—flash photography is usually avoided inside sanctuaries."
+      }
+    ]
   }
 ]

@@ -292,5 +292,47 @@
     ],
     "answerIndex": 0,
     "explanation": "Tossing puffed rice (kheel) expresses deep thanks to the bride’s parents and asks that abundance remain in their home."
+  },
+  {
+    "id": "q-christian-rings",
+    "regionId": "europe-nordic",
+    "traditionId": "christian-wedding-vows-rings",
+    "question": "Why are circular wedding rings exchanged during Christian wedding vows?",
+    "options": [
+      "To mark which guests attended the church early",
+      "As an unbroken circle symbolizing eternal, faithful love",
+      "To signal the end of dinner toasts",
+      "Because square bands were banned in winter"
+    ],
+    "answerIndex": 1,
+    "explanation": "A circle has no beginning and no end—representing constant, enduring faithfulness and covenant commitment."
+  },
+  {
+    "id": "q-veil-cord-meaning",
+    "regionId": "east-asia",
+    "traditionId": "veil-and-cord",
+    "question": "In a Filipino Christian wedding, what shape is the silk cord (yugal) draped over the couple’s shoulders?",
+    "options": [
+      "A straight sash down the front",
+      "A figure-eight (infinity loop)",
+      "A triangular cape",
+      "A tiny wrist bracelet"
+    ],
+    "answerIndex": 1,
+    "explanation": "The figure-eight yugal cord expresses infinite devotion, harmony, and shared responsibility—echoing El Lazo in Catholic traditions worldwide."
+  },
+  {
+    "id": "q-old-new-borrowed-blue",
+    "regionId": "europe-nordic",
+    "traditionId": "something-old-new-borrowed-blue",
+    "question": "In “Something Old, New, Borrowed & Blue,” what does “Something Blue” traditionally represent?",
+    "options": [
+      "Wishes for cool rainy weather",
+      "Faithfulness, loyalty, and calm devotion",
+      "A promise to travel by sea",
+      "The color of the reception cake icing"
+    ],
+    "answerIndex": 1,
+    "explanation": "Historically, blue symbolized constancy, purity, and faithful love—often worn subtly as a bouquet ribbon or hidden stitch."
   }
 ]
