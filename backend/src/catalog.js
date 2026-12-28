@@ -57,6 +57,15 @@ export function loadCatalog(dataDir) {
     if (!Array.isArray(t.symbols) || t.symbols.length === 0) {
       throw new Error(`Tradition "${t.id}" must include at least one symbol`);
     }
+    if (!t.historicalOrigin || !t.attireAndSetting) {
+      throw new Error(`Tradition "${t.id}" must include historicalOrigin and attireAndSetting`);
+    }
+    if (!Array.isArray(t.traditionalElements) || t.traditionalElements.length === 0) {
+      throw new Error(`Tradition "${t.id}" must include at least one traditionalElement`);
+    }
+    if (!t.guestChecklist || !t.guestChecklist.bestMoment || !t.guestChecklist.whatToWear || !t.guestChecklist.giftOrGreeting) {
+      throw new Error(`Tradition "${t.id}" must include complete guestChecklist`);
+    }
     traditionMap.set(t.id, t);
   }
 
@@ -157,6 +166,9 @@ export function loadCatalog(dataDir) {
           t.meaning,
           t.familyRole,
           t.nuance,
+          t.historicalOrigin,
+          t.attireAndSetting,
+          ...(t.traditionalElements || []),
           ...t.symbols.map((s) => `${s.item} ${s.meaning}`),
         ]
           .join(' ')

@@ -47,7 +47,20 @@
       "san-san-kudo",
       "handfasting"
     ],
-    "categoryId": "sacred-vows"
+    "categoryId": "sacred-vows",
+    "historicalOrigin": "Documented in Vedic marriage hymns (Rigveda) over 3,000 years ago, Saptapadi became the legal and spiritual cornerstone of Hindu marriage ceremonies across India and Nepal.",
+    "attireAndSetting": "Held beneath a four-pillar mandap adorned with marigolds, banana trunks, and mango leaves; couples wear crimson, gold, or ivory silk sarees, lehengas, or sherwanis.",
+    "traditionalElements": [
+      "Agni (sacred fire)",
+      "Gathbandhan knot",
+      "Seven vows",
+      "Akshata rice"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The seventh step, when the couple becomes lifelong friends and guests shower petals.",
+      "whatToWear": "Festive modest attire; avoid stark black or pure white unless requested.",
+      "giftOrGreeting": "Wish the couple \"Shubh Vivah\" or offer warm congratulations with both palms joined."
+    }
   },
   {
     "id": "haldi-ceremony",
@@ -93,7 +106,20 @@
       "henna-night",
       "mehendi-night"
     ],
-    "categoryId": "blessings-cleansing"
+    "categoryId": "blessings-cleansing",
+    "historicalOrigin": "Rooted in ancient Ayurvedic skincare and auspicious temple rituals, turmeric paste was historically applied at home to cool, brighten, and protect couples before outdoor ceremonies.",
+    "attireAndSetting": "Bright morning courtyards or gardens draped in yellow fabric and marigolds; everyone wears relaxed cotton kurtas, sarees, or sundresses meant to catch golden stains.",
+    "traditionalElements": [
+      "Turmeric & chickpea flour",
+      "Rose water",
+      "Brass urli bowl",
+      "Mango leaf brush"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When elders begin with gentle forehead blessings before cousins turn up the music.",
+      "whatToWear": "Light, washable yellow or ivory cotton you do not mind staining.",
+      "giftOrGreeting": "No formal gift is expected—your laughter and bright energy are the blessing."
+    }
   },
   {
     "id": "mehendi-night",
@@ -137,7 +163,20 @@
       "haldi-ceremony",
       "baraat-procession"
     ],
-    "categoryId": "blessings-cleansing"
+    "categoryId": "blessings-cleansing",
+    "historicalOrigin": "Henna body art spread across South Asia, the Middle East, and North Africa over millennia, becoming a beloved bridal ritual symbolizing good luck, cooling calm, and celebration.",
+    "attireAndSetting": "Afternoon garden lounges or lantern-lit terraces with colorful cushions; flowing greens, pinks, mustard yellows, and lightweight embroidery keep hands free.",
+    "traditionalElements": [
+      "Fresh henna cones",
+      "Lemon-sugar seal",
+      "Dholak folk songs",
+      "Hidden initials game"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Spotting the artist tuck the partner’s initials into the bride’s palm artwork.",
+      "whatToWear": "Short-sleeve or rolled-sleeve festive outfits so henna can dry cleanly.",
+      "giftOrGreeting": "Compliment the bride’s motif designs and enjoy the tea and sweet snacks offered."
+    }
   },
   {
     "id": "baraat-procession",
@@ -182,7 +221,20 @@
       "mehendi-night",
       "saptapadi"
     ],
-    "categoryId": "music-processions"
+    "categoryId": "music-processions",
+    "historicalOrigin": "Historically a caravan of family traveling between villages to announce a wedding, the baraat evolved into today’s joyful street parade of brass bands, dhol drums, and dancing kin.",
+    "attireAndSetting": "Open streets or hotel driveways glowing with lanterns and parasols; grooms wear embroidered sherwanis, turbans (safa), and floral garlands while relatives sport bright festive tones.",
+    "traditionalElements": [
+      "Dhol drum beat",
+      "Safa turban",
+      "Milni garlands",
+      "Welcome aarti tray"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Milni at the venue gate, when elders from both families embrace and swap garlands.",
+      "whatToWear": "Vibrant festive attire paired with comfortable dancing shoes or backup flats.",
+      "giftOrGreeting": "Clap along to the dhol rhythm and cheer warmly when the families meet."
+    }
   },
   {
     "id": "san-san-kudo",
@@ -227,7 +279,20 @@
       "saptapadi",
       "greek-crowns"
     ],
-    "categoryId": "sacred-vows"
+    "categoryId": "sacred-vows",
+    "historicalOrigin": "Emerging from samurai-era banquets in Japan’s Muromachi period and later integrated into Shinto shrine weddings in the early 1900s, three-three-nine honors auspicious odd numbers.",
+    "attireAndSetting": "Quiet cedar-wood Shinto shrine halls lined with shide paper streamers; brides wear pure white shiromuku kimono with a silk hood and grooms wear dark crested montsuki hakama.",
+    "traditionalElements": [
+      "Three sakazuki cups",
+      "Omiki rice wine",
+      "Miko attendants",
+      "Norito blessing"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The final ninth sip that silently seals both partners and families together.",
+      "whatToWear": "Understated dark or muted formalwear; avoid all-white outfits.",
+      "giftOrGreeting": "Offer a gentle bow and present celebratory goshugi cash envelopes at the reception desk."
+    }
   },
   {
     "id": "chinese-tea-ceremony",
@@ -276,7 +341,20 @@
       "pyebaek",
       "red-silk-attire"
     ],
-    "categoryId": "family-elders"
+    "categoryId": "family-elders",
+    "historicalOrigin": "Inspired by Confucian values of filial respect and Tang-dynasty tea hospitality, formal wedding tea service became a cherished way to weave two extended families into one.",
+    "attireAndSetting": "A sunlit family parlor or hotel suite decorated with red Double Happiness (囍) banners; couples wear embroidered crimson qipao or xiuhe jackets and kneel on soft red cushions.",
+    "traditionalElements": [
+      "Red porcelain teapot",
+      "Jujubes & lotus seeds",
+      "Hongbao red envelopes",
+      "Double Happiness (囍)"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The couple addressing parents and grandparents by their new family titles for the first time.",
+      "whatToWear": "Cheerful reds, golds, pastels, or jewel tones; avoid all-black or stark white.",
+      "giftOrGreeting": "Use both hands whenever handing over a red envelope or receiving a cup of tea."
+    }
   },
   {
     "id": "pyebaek",
@@ -320,7 +398,20 @@
       "red-silk-attire",
       "la-tornaboda"
     ],
-    "categoryId": "family-elders"
+    "categoryId": "family-elders",
+    "historicalOrigin": "Originated in Joseon-dynasty Korea as the bride’s formal greeting to her new household’s elders; modern Korean weddings widely celebrate Pyebaek with both sets of parents equally.",
+    "attireAndSetting": "An intimate wooden-screened room with a low banquet table holding pyramid towers of dates, chestnuts, and snacks; couples wear bright embroidered silk wonsam and samogwandae hanbok.",
+    "traditionalElements": [
+      "Hanbok silk attire",
+      "Tower of jujubes",
+      "Chestnut catch cloth",
+      "Playful piggyback walk"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When elders toss jujubes and chestnuts into the silk cloth while everyone counts the catch.",
+      "whatToWear": "Smart, respectful attire; guests watching inside sit neatly behind the family line.",
+      "giftOrGreeting": "Offer warm applause after the deep bows and cheer during the lighthearted photo moments."
+    }
   },
   {
     "id": "red-silk-attire",
@@ -367,7 +458,20 @@
       "kente-cloth",
       "norwegian-crown"
     ],
-    "categoryId": "attire-heirlooms"
+    "categoryId": "attire-heirlooms",
+    "historicalOrigin": "Across imperial China, Vietnam, and South Asia, crimson dyes made from madder and safflower signaled celebration, warmth, and warding off misfortune across royal and village weddings alike.",
+    "attireAndSetting": "Hand-tailored silk studios and joyous wedding-morning dressing rooms filled with family heirlooms; paired with gleaming gold bangles, jade pendants, or carved hairpins.",
+    "traditionalElements": [
+      "Crimson silk brocade",
+      "Dragon & phoenix motifs",
+      "Gold heirloom jewelry",
+      "Peony embroidery"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The morning outfit reveal when parents help fasten heirloom jewelry or sashes.",
+      "whatToWear": "Jewel tones, emerald, champagne, or soft florals—avoid head-to-toe bridal red.",
+      "giftOrGreeting": "Compliment the embroidery craftsmanship and ask if any motif holds a family story."
+    }
   },
   {
     "id": "henna-night",
@@ -411,7 +515,20 @@
       "haldi-ceremony",
       "zaffe-procession"
     ],
-    "categoryId": "blessings-cleansing"
+    "categoryId": "blessings-cleansing",
+    "historicalOrigin": "Practiced for centuries across Morocco, Tunisia, Turkey, Egypt, and the Levant, henna nights blend pre-wedding hospitality, ancestral blessings (baraka), and women’s folk music.",
+    "attireAndSetting": "Candlelit salons or courtyards scented with orange blossom and mint tea; ornate velvet kaftans, takchitas, or embroidered dresses glow beneath brass lanterns.",
+    "traditionalElements": [
+      "Fresh henna paste",
+      "Lit wax candles",
+      "Sugar cones & milk",
+      "Mint tea & pastries"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The candlelit procession when mothers and sisters sing traditional blessings.",
+      "whatToWear": "Colorful festive kaftans, maxi dresses, or dressy separates.",
+      "giftOrGreeting": "Clap along to the rhythm, accept mint tea graciously, and ask before photographing."
+    }
   },
   {
     "id": "zaffe-procession",
@@ -455,7 +572,20 @@
       "henna-night",
       "hora-chair-dance"
     ],
-    "categoryId": "music-processions"
+    "categoryId": "music-processions",
+    "historicalOrigin": "Dating back centuries across Egypt and the Levant, the zaffe announced a wedding through every alleyway with drums, horns, poetry, and joyous community accompaniment.",
+    "attireAndSetting": "Grand reception doorways opening onto wide marble aisles; couples enter in glamorous formalwear surrounded by drummers in embroidered vests, ribbon dancers, and flashing smiles.",
+    "traditionalElements": [
+      "Tabla & duff drums",
+      "Zaghrouta ululation",
+      "Dabke line dance",
+      "Candelabra dancers"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When the hall doors burst open and the drumline transitions straight into dabke.",
+      "whatToWear": "Glamorous eveningwear paired with shoes sturdy enough for energetic circle dancing.",
+      "giftOrGreeting": "Say \"Mabrouk!\" (Congratulations!) and leave a clear aisle for the musicians."
+    }
   },
   {
     "id": "greek-crowns",
@@ -500,7 +630,20 @@
       "mexican-lasso",
       "norwegian-crown"
     ],
-    "categoryId": "sacred-vows"
+    "categoryId": "sacred-vows",
+    "historicalOrigin": "Rooted in ancient Greek athlete wreaths and formalized in Byzantine Orthodox liturgy, stefana crowns symbolize glory, shared stewardship, and spiritual honor in the couple’s home.",
+    "attireAndSetting": "Warmly lit Orthodox churches beneath golden icons and beeswax tapers; couples wear classic formalwear joined above by twin slender metal or orange-blossom wreaths.",
+    "traditionalElements": [
+      "Twin stefana wreaths",
+      "Connecting white ribbon",
+      "Koufeta sugar almonds",
+      "Ceremonial wine cup"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When the sponsor crosses their arms and exchanges the crowns three times.",
+      "whatToWear": "Polished church-appropriate attire with shoulders respectfully covered.",
+      "giftOrGreeting": "Say \"Na zisete!\" (\"May you live a long, happy life together!\")."
+    }
   },
   {
     "id": "sofreh-aghd",
@@ -548,7 +691,20 @@
       "mexican-lasso",
       "chinese-tea-ceremony"
     ],
-    "categoryId": "attire-heirlooms"
+    "categoryId": "attire-heirlooms",
+    "historicalOrigin": "With roots reaching back to pre-Islamic Zoroastrian Persian traditions symbolizing light, harvest, and abundance, the sofreh remains an artistic centerpiece of Iranian weddings today.",
+    "attireAndSetting": "Sunlit rooms or floral arches framing a hand-embroidered silk cloth spread low on the floor; guests gather closely around the mirror, brass candelabras, and overflowing herbs.",
+    "traditionalElements": [
+      "Mirror & candelabras",
+      "Shaved sugar cones (kaleh ghand)",
+      "Flatbread & herbs",
+      "Pinky-finger honey"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Friends playfully delaying the bride’s \"yes\" before sugar rains across the silk veil.",
+      "whatToWear": "Elegant formalwear; step carefully around the delicate spread on the floor.",
+      "giftOrGreeting": "Say \"Mobarak basheh!\" and admire the heirloom items after the vows conclude."
+    }
   },
   {
     "id": "kente-cloth",
@@ -595,7 +751,20 @@
       "norwegian-crown",
       "knocking-on-door"
     ],
-    "categoryId": "attire-heirlooms"
+    "categoryId": "attire-heirlooms",
+    "historicalOrigin": "Woven by Ashanti and Ewe master artisans in Ghana since the 17th century, kente evolved from royal court dress into an unmistakable emblem of pride, heritage, and marriage.",
+    "attireAndSetting": "Vibrant outdoor tents and banquet halls humming with highlife music; couples enter wearing coordinated geometric kente wraps, beaded necklaces, and gilded sandals.",
+    "traditionalElements": [
+      "Handwoven silk-cotton strips",
+      "Color proverbs",
+      "Beaded necklaces",
+      "Aso-style family accents"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The grand coordinated entrance when both families cheer the cloth’s proverb name.",
+      "whatToWear": "Crisp, colorful traditional or formal attire; admire rather than imitate royal weaves.",
+      "giftOrGreeting": "Ask your host about the proverb behind their kente pattern—it is always cherished."
+    }
   },
   {
     "id": "knocking-on-door",
@@ -639,7 +808,20 @@
       "yoruba-prostration",
       "chinese-tea-ceremony"
     ],
-    "categoryId": "family-elders"
+    "categoryId": "family-elders",
+    "historicalOrigin": "Across West African Akan communities, formal knocking honors marriage as an alliance between two entire lineages—verifying mutual respect, transparency, and readiness before celebration.",
+    "attireAndSetting": "Family homes or airy garden verandas arranged in welcoming seating arcs; both sides wear crisp lace, tailored suits, or coordinating traditional prints.",
+    "traditionalElements": [
+      "Okyeame spokespersons",
+      "Wrapped gift trays",
+      "Elders’ libations/prayers",
+      "Kola nuts or drinks"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The witty, playful banter as spokespersons politely introduce the groom’s intent.",
+      "whatToWear": "Smart, respectful attire suitable for greeting senior elders.",
+      "giftOrGreeting": "Greet elders warmly in order of seniority and enjoy the storytelling pace."
+    }
   },
   {
     "id": "yoruba-prostration",
@@ -683,7 +865,20 @@
       "kente-cloth",
       "jumping-the-broom"
     ],
-    "categoryId": "family-elders"
+    "categoryId": "family-elders",
+    "historicalOrigin": "Deeply embedded in Yoruba ethics of omoluabi (character and humility), dobale honors parents’ sacrifices while welcoming the new partner’s family with joyful reverence.",
+    "attireAndSetting": "Vibrant celebration halls filled with matching family aso-ebi fabrics, tall gele headwraps, embroidered agbada robes, and talking drums pulsing across the floor.",
+    "traditionalElements": [
+      "Full prostration (dobale)",
+      "Alaga ceremony hosts",
+      "Talking drum",
+      "Matching aso-ebi attire"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The bride’s parents smiling warmly and pronouncing heartfelt prayers as the groom rises.",
+      "whatToWear": "Bold festive colors or the family’s chosen aso-ebi palette if invited.",
+      "giftOrGreeting": "Stand respectfully during prayers and clap warmly when the Alaga leads cheers."
+    }
   },
   {
     "id": "ethiopian-melse",
@@ -728,7 +923,20 @@
       "pyebaek",
       "kente-cloth"
     ],
-    "categoryId": "feasts-homecomings"
+    "categoryId": "feasts-homecomings",
+    "historicalOrigin": "Historically celebrated in the bride’s parents’ village after the main wedding, melse ensures unhurried connection, ancestral blessing, and generous coffee hospitality across both families.",
+    "attireAndSetting": "Bright afternoon gatherings perfumed with frankincense and roasting coffee; guests wear ivory handwoven cotton habesha kemis trimmed with glittering gold borders.",
+    "traditionalElements": [
+      "Habesha kemis cotton",
+      "Three-round coffee ceremony",
+      "Eskista shoulder dance",
+      "Netela shawls"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When elders drape fine shawls around the newlyweds and the eskista circle erupts.",
+      "whatToWear": "Light ivory, gold-trimmed, or smart festive outfits comfortable for dancing.",
+      "giftOrGreeting": "Stay for all three pours of roasted coffee if you can—each carries a blessing."
+    }
   },
   {
     "id": "handfasting",
@@ -772,7 +980,20 @@
       "saptapadi",
       "greek-crowns"
     ],
-    "categoryId": "sacred-vows"
+    "categoryId": "sacred-vows",
+    "historicalOrigin": "Practiced across medieval Scotland, Ireland, and Celtic lands as a year-and-a-day betrothal promise, handfasting gifted the modern English phrase \"tying the knot.\"",
+    "attireAndSetting": "Woodland clearings, historic stone halls, or garden lawns; couples pair classic gowns or kilts with heirloom tartan sashes and braided ribbons in chosen hues.",
+    "traditionalElements": [
+      "Braided cords / tartans",
+      "Infinity wrist knot",
+      "Color-meaning vows",
+      "Keepsake bound cord"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When the couple gently slides their hands free and lifts the intact keepsake knot.",
+      "whatToWear": "Garden- or woodland-friendly formalwear; layers work wonderfully outdoors.",
+      "giftOrGreeting": "If invited to drape a ribbon, speak one short, heartfelt wish aloud."
+    }
   },
   {
     "id": "norwegian-crown",
@@ -815,7 +1036,20 @@
       "red-silk-attire",
       "kente-cloth"
     ],
-    "categoryId": "attire-heirlooms"
+    "categoryId": "attire-heirlooms",
+    "historicalOrigin": "During the 17th–19th centuries, Norwegian parishes kept gleaming silver brudekrone crowns safely in the church chest, lending them to brides across generations as a communal heirloom.",
+    "attireAndSetting": "Timber stave churches, fjord meadows, or rustic banquet barns; couples wear wool bunad folk attire embroidered with valley motifs alongside gleaming silver solje brooches.",
+    "traditionalElements": [
+      "Silver brudekrone crown",
+      "Wool bunad dress",
+      "Hardanger fiddle",
+      "Kransekake almond tower"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The soft metallic chime as the bride walks behind the Hardanger fiddler.",
+      "whatToWear": "Classic formalwear or your own regional folk attire if you have one.",
+      "giftOrGreeting": "Wish the couple \"Gratulerer med dagen!\" and admire the heirloom silver gently."
+    }
   },
   {
     "id": "bread-and-salt",
@@ -858,7 +1092,20 @@
       "pyebaek",
       "ethiopian-melse"
     ],
-    "categoryId": "feasts-homecomings"
+    "categoryId": "feasts-homecomings",
+    "historicalOrigin": "An ancient Slavic emblem of peace and generous welcome, offering freshly baked bread and precious salt evolved into a joyful threshold ritual across Poland, Ukraine, and neighboring lands.",
+    "attireAndSetting": "Reception hall entrances lined with smiling family members; parents hold a richly braided korovai loaf resting on an embroidered rushnyk linen towel.",
+    "traditionalElements": [
+      "Braided korovai bread",
+      "Small dish of salt",
+      "Embroidered linen towel",
+      "Toasting glasses"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The playful tug to see who tears off the larger bite of sweet braided bread.",
+      "whatToWear": "Festive formalwear; gather near the doorway when invited for the welcome.",
+      "giftOrGreeting": "Offer warm applause and say \"Na zdrowie!\" or \"Sto lat!\" (Wishing 100 joyful years)."
+    }
   },
   {
     "id": "polterabend",
@@ -901,7 +1148,20 @@
       "la-tornaboda",
       "baraat-procession"
     ],
-    "categoryId": "blessings-cleansing"
+    "categoryId": "blessings-cleansing",
+    "historicalOrigin": "Rooted in centuries-old German folk sayings (\"Scherben bringen Glück\" — shards bring luck), Polterabend turns noisy neighborhood warmth into a practical teamwork test before the big day.",
+    "attireAndSetting": "Relaxed backyard patios, village courtyards, or driveway tarps strung with cafe lights; casual jeans, cozy sweaters, and sturdy sneakers replace wedding formality.",
+    "traditionalElements": [
+      "Old porcelain dishes",
+      "Stoneware flowerpots",
+      "Two brooms & dustpan",
+      "Draft beer & bratwurst"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Cheering the couple as they sweep up a cheerful mountain of smashed porcelain together.",
+      "whatToWear": "Casual outdoor layers and mandatory closed-toe shoes.",
+      "giftOrGreeting": "Bring old ceramic mugs or plates—never glass or mirrors!"
+    }
   },
   {
     "id": "mexican-lasso",
@@ -945,7 +1205,20 @@
       "greek-crowns",
       "jumping-the-broom"
     ],
-    "categoryId": "sacred-vows"
+    "categoryId": "sacred-vows",
+    "historicalOrigin": "Introduced across Spain and Latin America through centuries of Catholic ceremony, El Lazo visually echoes the biblical bond of unity using handcrafted rosaries, beads, or orange blossoms.",
+    "attireAndSetting": "Warmly adorned churches and colonial courtyards filled with white lilies and candles; couples kneel calmly while honored sponsors step gently to their shoulders.",
+    "traditionalElements": [
+      "Figure-eight rosary/cord",
+      "Padrinos & madrinas",
+      "Las Arras 13 coins",
+      "Orange blossoms"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Sponsors gracefully twisting the oversized cord into an infinity loop above both partners.",
+      "whatToWear": "Polished church attire suited for a reverent Catholic Mass or ceremony.",
+      "giftOrGreeting": "Congratulate warmly with \"¡Felicidades!\" and keep flash cameras quiet during prayer."
+    }
   },
   {
     "id": "jumping-the-broom",
@@ -989,7 +1262,20 @@
       "yoruba-prostration",
       "kente-cloth"
     ],
-    "categoryId": "family-elders"
+    "categoryId": "family-elders",
+    "historicalOrigin": "Embraced with immense resilience by enslaved African Americans barred from legal marriage, jumping the broom survived generations as a proud celebration of ancestors, freedom, and home.",
+    "attireAndSetting": "Church aisles, botanical gardens, or historic venues; family-crafted straw brooms wrapped in lace, kente ribbon, and fresh florals lie across the center aisle.",
+    "traditionalElements": [
+      "Hand-decorated broom",
+      "Family ribbons & shells",
+      "Count-of-three leap",
+      "Keepsake wall display"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Counting down \"One, two, three!\" as the couple leaps hand in hand into applause.",
+      "whatToWear": "Festive formalwear suited to the couple’s venue and dress code.",
+      "giftOrGreeting": "Appreciate the historical brief shared by the officiant and cheer wholeheartedly."
+    }
   },
   {
     "id": "hora-chair-dance",
@@ -1034,7 +1320,20 @@
       "baraat-procession",
       "bread-and-salt"
     ],
-    "categoryId": "music-processions"
+    "categoryId": "music-processions",
+    "historicalOrigin": "Brought to Jewish celebrations around the world through Eastern European and Mediterranean roots, the Hora blends egalitarian circle dancing with joyful elevation honoring the bride and groom.",
+    "attireAndSetting": "Lively ballroom dance floors bursting into concentric circles as klezmer bands play; sturdy armless chairs wait eagerly at the edge of the floor.",
+    "traditionalElements": [
+      "Concentric circle dance",
+      "Two armless chairs",
+      "Linked white napkin",
+      "Hava Nagila melody"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Both partners rising skyward waving a linked handkerchief above laughing circles.",
+      "whatToWear": "Comfortable formalwear and secure shoes if helping lift a chair.",
+      "giftOrGreeting": "Say \"Mazel Tov!\" and jump joyfully into the outer circle at any comfort level."
+    }
   },
   {
     "id": "la-tornaboda",
@@ -1077,7 +1376,20 @@
       "pyebaek",
       "polterabend"
     ],
-    "categoryId": "feasts-homecomings"
+    "categoryId": "feasts-homecomings",
+    "historicalOrigin": "Growing out of multi-day village fiestas across Mexico and Central America where distant cousins traveled far by horse or bus, la tornaboda keeps warm fellowship glowing the day after.",
+    "attireAndSetting": "Sunny family backyards or open-air patios filled with long communal tables, acoustic guitar playlists, clay mugs of coffee, and steaming pots of comforting soup.",
+    "traditionalElements": [
+      "Steaming pozole or soup",
+      "Chilaquiles & tamales",
+      "Acoustic guitar music",
+      "Candid photo swapping"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Swapping hilarious dance-floor stories over seconds of warm homemade soup.",
+      "whatToWear": "Relaxed smart-casual clothes, sunhats, and comfortable sandals or sneakers.",
+      "giftOrGreeting": "Offer to share your favorite candid photos from the night before with the newlyweds."
+    }
   },
   {
     "id": "ganesh-puja",
@@ -1127,7 +1439,20 @@
       "haldi-ceremony",
       "saptapadi",
       "kanyadaan"
-    ]
+    ],
+    "historicalOrigin": "Grounded in Puranic and Hindu household traditions across India and Nepal, invoking Ganesha before major milestones seeks clarity, humility, and steady harmony before formal vows.",
+    "attireAndSetting": "Calm home altars or decorated mandap corners scented with sandalwood and incense; families gather in bright cotton kurtas, silk sarees, or cheerful smart-casual attire.",
+    "traditionalElements": [
+      "Brass diya oil lamp",
+      "Coconut & mango leaves",
+      "Kalava wrist thread",
+      "Sweet modak prasad"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When elders tie sacred red threads on the couple’s wrists and share sweet prasad.",
+      "whatToWear": "Modest, bright traditional or semi-formal attire; easy-to-remove shoes.",
+      "giftOrGreeting": "Accept prasad warmly with your right hand (or both hands)."
+    }
   },
   {
     "id": "jaimala-varmala",
@@ -1172,7 +1497,20 @@
       "saptapadi",
       "baraat-procession",
       "mangalsutra-sindoor"
-    ]
+    ],
+    "historicalOrigin": "Echoing ancient Vedic swayamvara epics where a partner publicly chose their match with a floral wreath, Jaimala remains one of the most joyful moments of Hindu weddings.",
+    "attireAndSetting": "Elevated floral stages framed by cascading roses and warm stage lights; both partners wear coordinating silks and hold lush garlands braided with jasmine, roses, or marigolds.",
+    "traditionalElements": [
+      "Fresh rose/jasmine garlands",
+      "Playful sibling lifts",
+      "Petal shower",
+      "Opening music cue"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The smiling split-second both garlands rest around each other’s shoulders.",
+      "whatToWear": "Festive, colorful attire; comfortable shoes if standing close to the stage.",
+      "giftOrGreeting": "Toss soft loose flower petals gently—avoid heavy stems or whole buds."
+    }
   },
   {
     "id": "kanyadaan",
@@ -1217,7 +1555,20 @@
       "saptapadi",
       "ganesh-puja",
       "chinese-tea-ceremony"
-    ]
+    ],
+    "historicalOrigin": "Described in classical Dharmashastra texts as a sacred parental offering of trust and care, modern families increasingly reinterpret kanyadaan as mutual respect uniting both homes.",
+    "attireAndSetting": "Intimate mandap seating with brass plates, sacred water pots (kalash), betel leaves, and fresh rose petals; parents sit face to face with the couple beside the glowing fire.",
+    "traditionalElements": [
+      "Brass blessing plate",
+      "Betel leaf & coin",
+      "Sacred water pour",
+      "Dharma-artha-kama vows"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When parents place their children’s palms together and whisper quiet blessings.",
+      "whatToWear": "Respectful festive formalwear suited for a solemn ceremony segment.",
+      "giftOrGreeting": "Keep voices soft and hold a tissue handy—this moment often touches everyone deeply."
+    }
   },
   {
     "id": "mangalsutra-sindoor",
@@ -1266,7 +1617,20 @@
       "saptapadi",
       "jaimala-varmala",
       "red-silk-attire"
-    ]
+    ],
+    "historicalOrigin": "Tracing back over a millennium across South and North India—from Sangam-era Tamil thaali poetry to Maharashtrian black-beaded vati pendants—these emblems honor lasting partnership.",
+    "attireAndSetting": "The bright emotional crest inside the mandap as nadaswaram and thavil drums swell; goldsmith-crafted necklaces wait on turmeric-and-flower trays blessed by elders.",
+    "traditionalElements": [
+      "Gold & black beads / thaali",
+      "Three sacred knots",
+      "Crimson sindoor powder",
+      "Getti melam drums"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The crescendo of drums as the third knot is tied and tinted rice fills the air.",
+      "whatToWear": "Bright traditional silks or elegant modest formalwear.",
+      "giftOrGreeting": "Toss auspicious akshata rice upward on cue while smiling warmly."
+    }
   },
   {
     "id": "sangeet-night",
@@ -1311,7 +1675,20 @@
       "mehendi-night",
       "baraat-procession",
       "hora-chair-dance"
-    ]
+    ],
+    "historicalOrigin": "Born in North Indian homes where women gathered around clay dholak drums to sing teasing, affectionate folk songs, the sangeet blossomed globally into dazzling stage-lit family shows.",
+    "attireAndSetting": "Twinkling courtyards, banquet ballrooms, or garden marquees equipped with stage lights, live food stalls, and wide open dance floors packed with cheering guests.",
+    "traditionalElements": [
+      "Choreographed family dances",
+      "Dholak folk medleys",
+      "Comedy skits",
+      "Live chaat & mithai stalls"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The couple’s surprise duet right before the open dance floor erupts.",
+      "whatToWear": "Sparkling, breathable outfits built for twirling—pack flats if wearing heels.",
+      "giftOrGreeting": "Cheer loudly for every performer, especially shy parents and kids."
+    }
   },
   {
     "id": "vidaai-griha-pravesh",
@@ -1360,7 +1737,20 @@
       "bread-and-salt",
       "ethiopian-melse",
       "kanyadaan"
-    ]
+    ],
+    "historicalOrigin": "Long part of North and Central Indian domestic heritage, these paired departure and arrival rites acknowledge a daughter’s roots while warmly blessing the threshold of a new home.",
+    "attireAndSetting": "Decorated departure doorways draped with ribbons and marigold garlands, followed by a warm entry hall holding a brass rice kalash, red alta water tray, and glowing aarti lamp.",
+    "traditionalElements": [
+      "Puffed rice (kheel)",
+      "Tipped brass rice vessel",
+      "Crimson alta footprints",
+      "Milk-and-ring game"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The gentle footstep tipping the gleaming rice kalash inward to welcome abundance.",
+      "whatToWear": "Stay comfortably dressed in your ceremony attire; tissues are always helpful.",
+      "giftOrGreeting": "Offer quiet space for family embraces and warm smiles as the couple arrives."
+    }
   },
   {
     "id": "christian-wedding-vows-rings",
@@ -1405,7 +1795,20 @@
       "unity-candle-ceremony",
       "greek-crowns",
       "handfasting"
-    ]
+    ],
+    "historicalOrigin": "Shaped across early Christian covenant blessings and codified in medieval prayer books like the Book of Common Prayer, spoken vows and circular rings spread worldwide across denominations.",
+    "attireAndSetting": "Sunlit sanctuaries, wooden chapels, or stone cathedrals decorated with altar florals and candles; couples wear timeless gowns, veils, tailored suits, or regional church attire.",
+    "traditionalElements": [
+      "Scripture readings",
+      "Covenant vows",
+      "Blessed gold bands",
+      "Joined right hands"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The quiet breath right after both rings slide onto each other’s fingers.",
+      "whatToWear": "Polished, modest church-appropriate formalwear.",
+      "giftOrGreeting": "Follow the printed order of service for standing cues and shared responses."
+    }
   },
   {
     "id": "unity-candle-ceremony",
@@ -1449,7 +1852,20 @@
       "christian-wedding-vows-rings",
       "mexican-lasso",
       "saptapadi"
-    ]
+    ],
+    "historicalOrigin": "Popularized in the mid-20th century within North American Protestant and interfaith Christian weddings, the unity candle creates a serene visual poem of two homes becoming one.",
+    "attireAndSetting": "A slender brass or glass altar stand holding two outer tapers flanking a thicker central pillar candle, often surrounded by soft white blooms and gentle acoustic music.",
+    "traditionalElements": [
+      "Two outer taper candles",
+      "Central unity pillar",
+      "Mothers’ lighting role",
+      "Instrumental solo"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Both tapers tilting gently together until one steady central flame catches.",
+      "whatToWear": "Standard wedding ceremony attire matching the sanctuary dress code.",
+      "giftOrGreeting": "Enjoy the silent moment without flash photography obstructing the candle glow."
+    }
   },
   {
     "id": "veil-and-cord",
@@ -1498,7 +1914,20 @@
       "mexican-lasso",
       "handfasting",
       "christian-wedding-vows-rings"
-    ]
+    ],
+    "historicalOrigin": "Blending Spanish Catholic lasso customs with rich Filipino baybayin and family sponsorship heritage, belo at yugal remains a luminous hallmark of Philippine church weddings.",
+    "attireAndSetting": "Airy parish churches lined with tropical white blooms; grooms commonly wear sheer embroidered barong tagalog shirts while brides wear classic lace gowns or terno sleeves.",
+    "traditionalElements": [
+      "Sheer white veil (belo)",
+      "Braided silk cord (yugal)",
+      "13 arrhae coins",
+      "Principal & secondary sponsors"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Sponsors fastening the shared veil and draping the shimmering infinity cord over both partners.",
+      "whatToWear": "Semi-formal resort attire, barong, or light breathable church wear.",
+      "giftOrGreeting": "Say \"Mabuhay!\" or \"Congratulations!\" warmly after the Mass concludes."
+    }
   },
   {
     "id": "something-old-new-borrowed-blue",
@@ -1546,7 +1975,20 @@
       "norwegian-crown",
       "red-silk-attire",
       "kente-cloth"
-    ]
+    ],
+    "historicalOrigin": "First printed in an 1871 Lancashire rhyme in England (\"Something olde, something new, something borrowed, something blue, and a silver sixpence in her shoe\"), it quickly became beloved worldwide.",
+    "attireAndSetting": "Quiet bridal dressing suites filled with vanity mirrors, keepsake boxes, family brooches, embroidered handkerchiefs, and tiny blue satin ribbons stitched inside hems.",
+    "traditionalElements": [
+      "Heirloom piece (old)",
+      "Fresh garment (new)",
+      "Friend’s token (borrowed)",
+      "Blue ribbon & sixpence"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Hearing the touching story behind the borrowed or heirloom piece during toasts.",
+      "whatToWear": "Festive guest attire—avoid wearing a full white bridal-style gown.",
+      "giftOrGreeting": "If lending a keepsake, include a short handwritten note wishing love and luck."
+    }
   },
   {
     "id": "church-processional-bells",
@@ -1591,7 +2033,20 @@
       "baraat-procession",
       "zaffe-procession",
       "christian-wedding-vows-rings"
-    ]
+    ],
+    "historicalOrigin": "Medieval European church bells rang out over villages to signal legal, joyful marriage announcements, pairing over centuries with stately organ marches and community hymns.",
+    "attireAndSetting": "High-vaulted churches, stone bell towers, and sunlit entry steps lined with guests holding bubbles, lavender sprigs, or soft flower petals.",
+    "traditionalElements": [
+      "Organ or string prelude",
+      "Congregational hymns",
+      "Recessional march",
+      "Ringing bell tower"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Stepping outside into bright daylight as bells peal out over the newlyweds.",
+      "whatToWear": "Classic formalwear; arrive 15–20 minutes early to be seated smoothly.",
+      "giftOrGreeting": "Stand warmly when the doors open and sing softly along during hymns."
+    }
   },
   {
     "id": "christian-reception-cake-toast",
@@ -1640,7 +2095,20 @@
       "bread-and-salt",
       "la-tornaboda",
       "ethiopian-melse"
-    ]
+    ],
+    "historicalOrigin": "From Roman grain cakes broken over couples to multi-tiered Victorian royal icing towers, sharing blessed food, toasts, and sweet cake grew into the joyful centerpiece of modern receptions.",
+    "attireAndSetting": "Candlelit banquet halls, garden tents, or historic barns styled with linen tables, floral centerpieces, and a gleaming display table for the tiered wedding cake.",
+    "traditionalElements": [
+      "Opening grace prayer",
+      "Heartfelt toasts",
+      "Joint cake cutting",
+      "Shared first bite"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Raising glasses together after the final toast and cheering the first slice of cake.",
+      "whatToWear": "Reception-ready attire suitable for dining and evening dancing.",
+      "giftOrGreeting": "Wait until a toast finishes before sipping—and keep speeches gracious and brief."
+    }
   },
   {
     "id": "nikah-ceremony",
@@ -1685,7 +2153,20 @@
       "mahr-gift",
       "walima-banquet",
       "aarsi-mushaf"
-    ]
+    ],
+    "historicalOrigin": "Established in 7th-century Arabian Islamic jurisprudence as a dignified mutual contract protecting both spouses’ rights, the nikah spread across continents blending faith with local beauty.",
+    "attireAndSetting": "Serene mosques, floral home lawns, or softly draped banquet halls; couples wear modest silk or velvet attire, ivory shararas, tailored suits, or gold-trimmed thobes.",
+    "traditionalElements": [
+      "Khutbah sermon",
+      "Nikahnama contract",
+      "Ijab-e-qubool consent",
+      "Closing du’a & dates"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The calm silence before both partners speak acceptance and every hand lifts in du’a.",
+      "whatToWear": "Modest festive attire (covered shoulders/knees; bring a light scarf for mosque entry).",
+      "giftOrGreeting": "Wish the couple \"BarakAllahu lakuma!\" or warm congratulations with a smile."
+    }
   },
   {
     "id": "mahr-gift",
@@ -1729,7 +2210,20 @@
       "nikah-ceremony",
       "red-silk-attire",
       "kente-cloth"
-    ]
+    ],
+    "historicalOrigin": "Mandated directly in Quranic guidance as an expression of honor and fairness, the mahr replaced earlier practices where families kept bridal payments—giving full ownership to the bride.",
+    "attireAndSetting": "Typically recorded gracefully alongside the nikahnama during the ceremony signing; heirloom boxes of gold jewelry, coins, or treasured books may sit discreetly on velvet trays.",
+    "traditionalElements": [
+      "Agreed written amount",
+      "Gold / heirloom keepsake",
+      "Prompt or deferred terms",
+      "Bride’s sole ownership"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Hearing the officiant respectfully confirm the mahr agreement during the contract reading.",
+      "whatToWear": "Same modest celebratory attire worn for the nikah.",
+      "giftOrGreeting": "Honor the tradition’s spirit—never ask personal questions about monetary value."
+    }
   },
   {
     "id": "dholki-mehndi",
@@ -1774,7 +2268,20 @@
       "mehendi-night",
       "henna-night",
       "sangeet-night"
-    ]
+    ],
+    "historicalOrigin": "Blending centuries-old Punjabi and North Indian acoustic drumming evenings with Islamic rasm-e-heena blessings, dholki nights turn living rooms into joyful pre-wedding havens.",
+    "attireAndSetting": "Fairy-lit home rooftops or carpeted lounges piled with bright bolsters, marigold drapes, and brass trays holding fresh green leaves, oil, sweets, and henna cones.",
+    "traditionalElements": [
+      "Two-sided dholak drum",
+      "Tappe folk songs",
+      "Henna leaf blessing",
+      "Homemade mithai & tea"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Friendly singing rounds trading playful teasing songs between both families.",
+      "whatToWear": "Bright, relaxed traditional wear you can sit comfortably on floor cushions in.",
+      "giftOrGreeting": "Clap along wholeheartedly and enjoy the late-night chai and snacks."
+    }
   },
   {
     "id": "rukhsati-farewell",
@@ -1818,7 +2325,20 @@
       "vidaai-griha-pravesh",
       "kanyadaan",
       "aarsi-mushaf"
-    ]
+    ],
+    "historicalOrigin": "Deeply cherished across South Asian Muslim households for generations, rukhsati merges tender parental farewell poetry with the comforting prayer of walking beneath the Quran.",
+    "attireAndSetting": "Quietly illuminated venue doorways or garden paths lined with immediate relatives holding soft baskets of rose petals and a velvet-wrapped Quran.",
+    "traditionalElements": [
+      "Quran canopy blessing",
+      "Parents’ final embraces",
+      "Scattered rose petals",
+      "Prayerful departure"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The hushed, loving moment the couple walks slowly beneath the wrapped Quran.",
+      "whatToWear": "Stay comfortably dressed in wedding formalwear.",
+      "giftOrGreeting": "Give immediate family gentle space for hugs rather than crowding with phones."
+    }
   },
   {
     "id": "walima-banquet",
@@ -1863,7 +2383,20 @@
       "nikah-ceremony",
       "la-tornaboda",
       "christian-reception-cake-toast"
-    ]
+    ],
+    "historicalOrigin": "Strongly encouraged in prophetic Islamic tradition as a humble yet generous public meal announcing a marriage, the walima prioritizes feeding neighbors, friends, and loved ones alike.",
+    "attireAndSetting": "Airy banquet halls or garden pavilions styled in soft pastels, ivory, emerald, and gold; long buffet or plated tables overflow with regional delicacies and sweet desserts.",
+    "traditionalElements": [
+      "Groom’s family hosting",
+      "Opening gratitude prayer",
+      "Generous regional feast",
+      "Alcohol-free hospitality"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Sharing abundant regional dishes and sweet kheer or baklava across joyful tables.",
+      "whatToWear": "Elegant modest evening or daytime formalwear in soft or jewel tones.",
+      "giftOrGreeting": "Bring a thoughtful card, homeware, or cash envelope—never alcohol."
+    }
   },
   {
     "id": "aarsi-mushaf",
@@ -1907,7 +2440,20 @@
       "nikah-ceremony",
       "rukhsati-farewell",
       "sofreh-aghd"
-    ]
+    ],
+    "historicalOrigin": "Flourishing in Mughal-era North India and preserved fondly across Pakistan and India today, aarsi mushaf crafted a poetic private moment for couples first meeting after the nikah.",
+    "attireAndSetting": "Stage sofas softly shaded by a shimmering silk dupatta canopy; an ornate hand mirror, a cloth-bound Quran, and delicate bowls of sweet rose milk sit neatly on a satin tray.",
+    "traditionalElements": [
+      "Ornate hand mirror",
+      "Cloth-bound Quran",
+      "Silk dupatta canopy",
+      "Sweet sharbat / dates"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The shy, radiant grin when both partners finally lock eyes inside the mirror.",
+      "whatToWear": "Festive attire matching the nikah or evening reception.",
+      "giftOrGreeting": "Keep respectful space beside the open Quran and cheer warmly at the laughter."
+    }
   },
   {
     "id": "tamil-oonjal",
@@ -1955,7 +2501,20 @@
       "jaimala-varmala",
       "mangalsutra-sindoor",
       "kerala-sadya-pudava"
-    ]
+    ],
+    "historicalOrigin": "Rich in South Indian temple and Sangam musical heritage, Tamil oonjal rituals blend protective folk blessings with soothing laali melodies to calm the couple before sacred vows.",
+    "attireAndSetting": "A gleaming rosewood or brass swing draped with thick jasmine and rose garlands right beside the main mandapam; couples shine in Kanjeevaram silk sarees and crisp silk veshtis.",
+    "traditionalElements": [
+      "Jasmine-strung swing",
+      "Tamil laali songs",
+      "Colored arathi rice balls",
+      "Banana & milk offering"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Elders swaying the swing softly while tossing colorful rice balls aside for protection.",
+      "whatToWear": "Vibrant silk sarees, kurtas, or neat festive attire; bright hues are loved.",
+      "giftOrGreeting": "Accept your return gift bag (thamboolam) with both hands and say \"Vazhthukkal!\""
+    }
   },
   {
     "id": "kerala-sadya-pudava",
@@ -2003,7 +2562,20 @@
       "tamil-oonjal",
       "walima-banquet",
       "la-tornaboda"
-    ]
+    ],
+    "historicalOrigin": "Drawing on centuries of Kerala harvest feasts and handloom kasavu weaving traditions, pudava kodukkal promises graceful care followed by one of India’s most celebrated vegetarian banquets.",
+    "attireAndSetting": "Brightly lit kalyana mandapams and long dining rows covered with freshly rinsed green plantain leaves; ivory-and-gold kasavu drapes glow beside gleaming brass nilavilakku lamps.",
+    "traditionalElements": [
+      "Kasavu pudava saree",
+      "20+ dish banana-leaf sadya",
+      "Warm payasam",
+      "Nilavilakku oil lamp"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The steaming final pour of rich palada or ada pradhaman payasam across your leaf.",
+      "whatToWear": "Ivory-and-gold kasavu, light linen, or breezy festive attire.",
+      "giftOrGreeting": "Fold your banana leaf inward toward yourself when full to thank the cooks."
+    }
   },
   {
     "id": "bengali-shubho-drishti",
@@ -2051,7 +2623,20 @@
       "jaimala-varmala",
       "aarsi-mushaf",
       "maharashtrian-antarpat"
-    ]
+    ],
+    "historicalOrigin": "Shaped across centuries of Bengal riverine poetry and household artistry, shubho drishti weaves playful teamwork, conch-shell acoustics, and theatrical anticipation into the heart of biye.",
+    "attireAndSetting": "Vibrant red-and-gold draped courtyards echoing with blowing shankh shells; brides wear Banarasi silk, red-and-white shankha pola bangles, and hand-carved white sola-pith crowns.",
+    "traditionalElements": [
+      "Painted wooden pidi",
+      "Fresh betel leaves (paan)",
+      "Conch shell (shankh)",
+      "Uludhwani ululation"
+    ],
+    "guestChecklist": {
+      "bestMoment": "When the betel leaves part smoothly and the couple sees each other amid soaring conch sounds.",
+      "whatToWear": "Warm crimson, gold, ivory, or jewel-toned festive wear.",
+      "giftOrGreeting": "Cheer warmly and say \"Shubho Bibaho!\" to congratulate both families."
+    }
   },
   {
     "id": "maharashtrian-antarpat",
@@ -2099,7 +2684,20 @@
       "bengali-shubho-drishti",
       "jaimala-varmala",
       "saptapadi"
-    ]
+    ],
+    "historicalOrigin": "Rooted in centuries-old Marathi poetic traditions, Saint Ramdas and classical scholars popularized rhythmic mangalashtak stanzas blessing weddings across Maharashtra with community song.",
+    "attireAndSetting": "Morning ceremony halls fragrant with jasmine; brides wear draped nine-yard Nauvari sarees with crescent nath nose rings while both partners match in pearl mundavalya headbands.",
+    "traditionalElements": [
+      "Painted silk antarpat",
+      "Eight mangalashtak verses",
+      "Mundavalya pearl bands",
+      "Turmeric akshata rice"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The final chorus of \"Shubh Mangal Savdhan!\" as the veil drops to booming drums.",
+      "whatToWear": "Bright traditional silks, festive kurtas, or joyful colors (green bangles loved!).",
+      "giftOrGreeting": "Toss your pinch of akshata rice softly upward right as the veil drops."
+    }
   },
   {
     "id": "punjabi-chooda-kaleere",
@@ -2143,7 +2741,20 @@
       "mangalsutra-sindoor",
       "red-silk-attire",
       "something-old-new-borrowed-blue"
-    ]
+    ],
+    "historicalOrigin": "Historically crafted from lacquer and ivory across undivided Punjab and lovingly modernized in bright acrylic and gold, chooda and kaleere honor a maternal uncle’s enduring bond.",
+    "attireAndSetting": "Joyful morning living rooms or shaded garden verandas filled with rose-petal milk bowls, shimmering silk pouches, and rows of giggling cousins seated eagerly beneath dangling chimes.",
+    "traditionalElements": [
+      "21 red-ivory bangles",
+      "Milk & rose-petal wash",
+      "Golden kaleere umbrellas",
+      "Mama’s blessing"
+    ],
+    "guestChecklist": {
+      "bestMoment": "Friends bracing playfully as the bride shakes golden kaleere overhead for luck.",
+      "whatToWear": "Bright daytime suits, lehengas, or kurtas in festive pinks, yellows, or greens.",
+      "giftOrGreeting": "Hug gently around the delicate kaleere drops and laugh warmly with the group."
+    }
   },
   {
     "id": "gujarati-ponkvu",
@@ -2187,6 +2798,19 @@
       "baraat-procession",
       "knocking-on-door",
       "ganesh-puja"
-    ]
+    ],
+    "historicalOrigin": "Long practiced across Gujarati courtyards as an affectionate ice-breaker between in-laws, ponkvu blends humorous folk hospitality with symbolic lessons in humility and steadiness.",
+    "attireAndSetting": "Threshold arches hung with bandhanwar torans and fresh marigolds; families gather snugly around brass aarti trays and twin terracotta pots resting right on the welcome mat.",
+    "traditionalElements": [
+      "Lit aarti brass tray",
+      "Playful nose tug",
+      "Stacked samput clay pots",
+      "Sweet kansar wheat"
+    ],
+    "guestChecklist": {
+      "bestMoment": "The groom trying earnestly to dodge the mother-in-law’s smiling nose tug.",
+      "whatToWear": "Colorful festive attire (patola, bandhani, kurtas, or bright contemporary outfits).",
+      "giftOrGreeting": "Cheer warmly at the entrance and congratulate with \"Shubh Vivah!\""
+    }
   }
 ]

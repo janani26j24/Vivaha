@@ -984,6 +984,55 @@ h3,
   font-size: 0.92rem;
 }
 
+.detail-subhead {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 0.35rem;
+}
+
+.detail-element-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.guest-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.guest-guide-item {
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border-top: 3px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.guest-guide-item strong {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary);
+}
+
+.guest-guide-item span {
+  font-size: 0.87rem;
+  color: var(--ink);
+}
+
+@media (max-width: 680px) {
+  .guest-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .note-textarea {
   width: 100%;
   min-height: 110px;

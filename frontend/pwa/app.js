@@ -395,6 +395,9 @@ function getFilteredTraditions() {
       t.summary,
       t.meaning,
       t.literalMeaning,
+      t.historicalOrigin || '',
+      t.attireAndSetting || '',
+      ...(t.traditionalElements || []),
       ...t.symbols.map((s) => `${s.item} ${s.meaning}`),
     ]
       .join(' ')
@@ -754,6 +757,60 @@ function renderDetail(id) {
             ${t.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')}
           </ol>
         </section>
+
+        ${
+          t.historicalOrigin || t.attireAndSetting
+            ? `
+          <section class="panel">
+            <h2>Origins, Setting & Attire</h2>
+            ${
+              t.historicalOrigin
+                ? `<h3 class="detail-subhead">Historical Roots</h3><p style="margin:0 0 1rem; color:var(--ink);">${esc(t.historicalOrigin)}</p>`
+                : ''
+            }
+            ${
+              t.attireAndSetting
+                ? `<h3 class="detail-subhead">Setting & Dress</h3><p style="margin:0; color:var(--ink-muted);">${esc(t.attireAndSetting)}</p>`
+                : ''
+            }
+            ${
+              Array.isArray(t.traditionalElements) && t.traditionalElements.length
+                ? `
+                  <h3 class="detail-subhead" style="margin-top:1.1rem">Signature Elements & Terms</h3>
+                  <div class="detail-element-chips">
+                    ${t.traditionalElements.map((el) => `<span class="tag accent" style="--accent:${esc(region.accent)}">${esc(el)}</span>`).join('')}
+                  </div>
+                `
+                : ''
+            }
+          </section>
+        `
+            : ''
+        }
+
+        ${
+          t.guestChecklist
+            ? `
+          <section class="panel">
+            <h2>Guest Quick Guide</h2>
+            <div class="guest-guide-grid">
+              <div class="guest-guide-item">
+                <strong>Best Moment to Watch</strong>
+                <span>${esc(t.guestChecklist.bestMoment)}</span>
+              </div>
+              <div class="guest-guide-item">
+                <strong>What to Wear</strong>
+                <span>${esc(t.guestChecklist.whatToWear)}</span>
+              </div>
+              <div class="guest-guide-item">
+                <strong>Greeting & Gift Cue</strong>
+                <span>${esc(t.guestChecklist.giftOrGreeting)}</span>
+              </div>
+            </div>
+          </section>
+        `
+            : ''
+        }
 
         <section class="panel">
           <h2>Cultural Nuance</h2>
