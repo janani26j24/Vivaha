@@ -54,6 +54,11 @@ function yesterdayKey() {
 function defaultState() {
   return {
     theme: 'system',
+    profile: {
+      displayName: '',
+      bio: '',
+      favoriteRegion: '',
+    },
     learnedIds: [],
     bookmarkedIds: [],
     notes: {},
@@ -72,6 +77,10 @@ function loadState() {
     return {
       ...defaultState(),
       ...parsed,
+      profile: {
+        ...defaultState().profile,
+        ...(parsed.profile && typeof parsed.profile === 'object' ? parsed.profile : {}),
+      },
       learnedIds: Array.isArray(parsed.learnedIds) ? parsed.learnedIds : [],
       bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
       notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
@@ -1758,57 +1767,94 @@ function renderNotebook() {
   const session = loadSession();
   const isSignedIn = Boolean(account && session && session.email === account.email);
   const badges = computeBadges();
+  const earnedCount = badges.filter((b) => b.earned).length;
   const savedItems = state.bookmarkedIds.map(getTradition).filter(Boolean);
   const noteEntries = Object.entries(state.notes)
     .filter(([, text]) => String(text).trim())
     .map(([id, text]) => ({ tradition: getTradition(id), text }))
     .filter((x) => x.tradition);
 
-  appEl.innerHTML = `
-    <div class="section-header" style="margin-top:0.2rem">
-      <div>
-        <p class="eyebrow">Profile & Notebook</p>
-        <h1>Your learning journey</h1>
-        <p>Progress stays on your device first. Status: <strong>${esc(syncStatus)}</strong></p>
-      </div>
-      <div class="hero-actions">
-        <button class="btn btn-secondary btn-sm" type="button" id="export-json">Export JSON</button>
-        <button class="btn btn-danger btn-sm" type="button" id="reset-progress">Reset progress</button>
-      </div>
-    </div>
+  const displayName = (state.profile.displayName || '').trim() || account?.name || 'Wedding Explorer';
+  const bio =
+    (state.profile.bio || '').trim() ||
+    'Exploring rituals, symbolism, and respectful guest etiquette around the world.';
+  const favRegion = state.profile.favoriteRegion ? getRegion(state.profile.favoriteRegion) : null;
+  const overallPct = bundle.counts.traditions
+    ? Math.round((state.learnedIds.length / bundle.counts.traditions) * 100)
+    : 0;
 
-    <section class="panel account-card">
-      ${
-        account
-          ? `
-        <div class="account-info">
-          <div class="account-avatar">${esc(initialsOf(account.name))}</div>
+  appEl.innerHTML = `
+    <section class="profile-hero">
+      <div class="profile-hero-top">
+        <div class="profile-identity">
+          <div class="account-avatar account-avatar-xl">${esc(initialsOf(displayName))}</div>
           <div>
-            <strong>${esc(account.name)} <span class="tag ${isSignedIn ? 'learned' : ''}">${isSignedIn ? 'Signed in' : 'Signed out'}</span></strong>
-            <span>${esc(account.email)} · Joined ${esc(account.createdAt)}</span>
+            <div class="tradition-card-meta" style="margin-bottom:0.35rem">
+              <span class="tag ${isSignedIn ? 'learned' : account ? 'saved' : ''}">
+                ${isSignedIn ? 'Signed in' : account ? 'Signed out' : 'Guest profile'}
+              </span>
+              ${favRegion ? `<span class="tag accent" style="--accent:${esc(favRegion.accent)}">Fav: ${esc(favRegion.shortName)}</span>` : ''}
+            </div>
+            <h1>${esc(displayName)}</h1>
+            <p class="profile-bio">${esc(bio)}</p>
+            <p class="profile-meta-line">
+              ${account ? `${esc(account.email)} · Joined ${esc(account.createdAt)} · ` : ''}
+              Sync: <strong>${esc(syncStatus)}</strong>
+            </p>
           </div>
         </div>
-        <div class="hero-actions">
+
+        <div class="profile-actions">
+          <button class="btn btn-secondary btn-sm" type="button" id="toggle-edit-profile">Edit profile</button>
           ${
-            isSignedIn
-              ? `<button class="btn btn-secondary btn-sm" type="button" id="sign-out-btn">${icon('logout')} Log out</button>`
-              : '<a class="btn btn-primary btn-sm" href="#/login">Sign in</a>'
+            account
+              ? isSignedIn
+                ? `<button class="btn btn-secondary btn-sm" type="button" id="sign-out-btn">${icon('logout')} Log out</button>`
+                : `<a class="btn btn-primary btn-sm" href="#/login">Sign in</a>`
+              : `
+                <a class="btn btn-secondary btn-sm" href="#/login">Sign in</a>
+                <a class="btn btn-primary btn-sm" href="#/register">${icon('user')} Register</a>
+              `
           }
-          <a class="btn btn-secondary btn-sm" href="#/register">Register different</a>
-          <button class="btn btn-danger btn-sm" type="button" id="remove-account">Remove account</button>
         </div>
-      `
-          : `
-        <div>
-          <strong style="font-family:var(--font-display); font-size:1.12rem; display:block;">Your local profile</strong>
-          <span style="color:var(--ink-muted); font-size:0.9rem;">Sign in to an existing profile or register with your name, email, and password.</span>
+      </div>
+
+      <form id="profile-edit-form" class="profile-edit-panel" hidden>
+        <div class="grid-2">
+          <div class="field">
+            <label for="prof-name">Display Name</label>
+            <input id="prof-name" type="text" maxlength="48" placeholder="Your name" value="${esc(state.profile.displayName || account?.name || '')}" />
+          </div>
+          <div class="field">
+            <label for="prof-region">Favorite Region</label>
+            <select id="prof-region" class="filter-select" style="width:100%; border-radius:var(--radius-sm); padding:0.72rem 0.9rem;">
+              <option value="">No preference</option>
+              ${bundle.regions
+                .map(
+                  (r) =>
+                    `<option value="${esc(r.id)}" ${state.profile.favoriteRegion === r.id ? 'selected' : ''}>${esc(r.name)}</option>`,
+                )
+                .join('')}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="prof-bio">Learning Goal / Bio</label>
+          <input id="prof-bio" type="text" maxlength="120" placeholder="e.g. Preparing for a friend's multicultural wedding!" value="${esc(state.profile.bio || '')}" />
         </div>
         <div class="hero-actions">
-          <a class="btn btn-secondary btn-sm" href="#/login">Sign in</a>
-          <a class="btn btn-primary btn-sm" href="#/register">${icon('user')} Register account</a>
+          <button type="submit" class="btn btn-primary btn-sm">Save profile</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="cancel-edit-profile">Cancel</button>
         </div>
-      `
-      }
+      </form>
+
+      <div class="profile-overall">
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:0.4rem;">
+          <strong>Overall Wedding Customs Journey</strong>
+          <span>${overallPct}% complete (${state.learnedIds.length}/${bundle.counts.traditions})</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:0"><div class="progress-fill" style="width:${overallPct}%"></div></div>
+      </div>
     </section>
 
     <div class="stat-grid">
@@ -1825,25 +1871,49 @@ function renderNotebook() {
         <span>Best quiz score</span>
       </div>
       <div class="stat-card">
-        <strong>${state.scenariosDone.length}/${bundle.counts.scenarios}</strong>
-        <span>Scenarios cleared</span>
+        <strong>${earnedCount}/${badges.length}</strong>
+        <span>Badges earned</span>
       </div>
     </div>
 
-    <div class="panel">
-      <h2>Milestones & Badges</h2>
-      <div class="badge-grid">
-        ${badges
-          .map(
-            (b) => `
-          <div class="badge-card ${b.earned ? 'earned' : ''}">
-            <strong>${b.earned ? '★ ' : ''}${esc(b.title)}</strong>
-            <span>${esc(b.desc)}</span>
-          </div>
-        `,
-          )
-          .join('')}
-      </div>
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Progress by Region</h2>
+        <div class="region-progress-list">
+          ${bundle.regions
+            .map((r) => {
+              const total = r.count || 1;
+              const done = state.learnedIds.filter((id) => getTradition(id)?.regionId === r.id).length;
+              const rPct = Math.round((done / total) * 100);
+              return `
+                <div class="region-progress-row" style="--accent:${esc(r.accent)}">
+                  <div class="region-progress-head">
+                    <span><span class="region-dot-sm" aria-hidden="true"></span>${esc(r.name)}</span>
+                    <strong>${done}/${r.count}</strong>
+                  </div>
+                  <div class="progress-track progress-track-sm"><div class="progress-fill" style="width:${rPct}%; background:var(--accent)"></div></div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Milestones & Badges</h2>
+        <div class="badge-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          ${badges
+            .map(
+              (b) => `
+            <div class="badge-card ${b.earned ? 'earned' : ''}">
+              <strong>${b.earned ? '★ ' : ''}${esc(b.title)}</strong>
+              <span>${esc(b.desc)}</span>
+            </div>
+          `,
+            )
+            .join('')}
+        </div>
+      </section>
     </div>
 
     <div class="grid-2">
@@ -1901,14 +1971,14 @@ function renderNotebook() {
                   )
                   .join('')}
               </ul>`
-            : '<p style="color:var(--ink-muted); margin:0;">Complete a quiz in Practice to track your scores here.</p>'
+            : '<p style="color:var(--ink-muted); margin:0;">Complete a quiz to track your scores here.</p>'
         }
       </section>
 
       <section class="panel">
-        <h2>Appearance</h2>
-        <p style="margin-top:0; color:var(--ink-muted); font-size:0.9rem;">Choose a light parchment canvas, candlelight dark mode, or follow your system setting.</p>
-        <div class="chip-row">
+        <h2>Settings & Account</h2>
+        <p style="margin-top:0; color:var(--ink-muted); font-size:0.88rem;">Theme preference:</p>
+        <div class="chip-row" style="margin-bottom:1.15rem">
           ${['system', 'light', 'dark']
             .map(
               (mode) =>
@@ -1916,9 +1986,34 @@ function renderNotebook() {
             )
             .join('')}
         </div>
+        <div class="hero-actions">
+          <button class="btn btn-secondary btn-sm" type="button" id="export-json">Export JSON</button>
+          <a class="btn btn-secondary btn-sm" href="#/register">${account ? 'Switch account' : 'Register account'}</a>
+          ${account ? '<button class="btn btn-danger btn-sm" type="button" id="remove-account">Remove account</button>' : ''}
+          <button class="btn btn-danger btn-sm" type="button" id="reset-progress">Reset progress</button>
+        </div>
       </section>
     </div>
   `;
+
+  const editForm = document.getElementById('profile-edit-form');
+  document.getElementById('toggle-edit-profile').addEventListener('click', () => {
+    editForm.hidden = !editForm.hidden;
+  });
+  document.getElementById('cancel-edit-profile').addEventListener('click', () => {
+    editForm.hidden = true;
+  });
+  editForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.profile = {
+      displayName: document.getElementById('prof-name').value.trim(),
+      bio: document.getElementById('prof-bio').value.trim(),
+      favoriteRegion: document.getElementById('prof-region').value,
+    };
+    saveState();
+    showToast('Profile updated!');
+    renderNotebook();
+  });
 
   appEl.querySelectorAll('[data-theme-mode]').forEach((btn) => {
     btn.addEventListener('click', () => {

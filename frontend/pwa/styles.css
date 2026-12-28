@@ -1164,6 +1164,116 @@ h3,
 }
 
 /* Toast */
+/* User Profile Hero & Region Breakdown */
+.profile-hero {
+  background:
+    radial-gradient(circle at 92% 10%, var(--gold-soft), transparent 48%),
+    radial-gradient(circle at 6% 90%, var(--blush-glow), transparent 45%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+  border-top: 5px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.85rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.35rem;
+  backdrop-filter: blur(8px);
+}
+
+.profile-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.account-avatar-xl {
+  width: 72px;
+  height: 72px;
+  font-size: 1.65rem;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+.profile-identity h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+}
+
+.profile-bio {
+  margin: 0 0 0.35rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+  max-width: 56ch;
+}
+
+.profile-meta-line {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.profile-edit-panel {
+  margin-top: 1.25rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.profile-overall {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.region-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.region-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 0.32rem;
+}
+
+.region-progress-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.region-dot-sm {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent, var(--primary));
+  display: inline-block;
+}
+
+.progress-track-sm {
+  height: 7px;
+  margin-bottom: 0;
+}
+
 .logout-header-btn {
   padding: 0.4rem 0.8rem;
   font-size: 0.82rem;
@@ -1649,6 +1759,10 @@ h3,
     padding: 0.45rem;
     width: 38px;
     height: 38px;
+  }
+  .profile-identity {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .bottom-nav {
     display: flex;
