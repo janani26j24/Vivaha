@@ -4,8 +4,8 @@
   "description": "Explore wedding customs, symbolism, guest etiquette, side-by-side comparisons, quizzes, and study notes offline.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf6f0",
-  "theme_color": "#b84a39",
+  "background_color": "#fcf4f1",
+  "theme_color": "#8f2540",
   "icons": [
     {
       "src": "/icon.svg",
