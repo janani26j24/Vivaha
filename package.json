@@ -1,8 +1,8 @@
 {
-  "name": "vivaha",
+  "name": "ritual-atlas",
   "version": "1.0.0",
   "private": true,
-  "description": "Vivaha — an offline-first learning app for wedding customs, rituals and etiquette around the world.",
+  "description": "RitualAtlas — an offline-first learning app for wedding customs, symbols and guest etiquette around the world.",
   "scripts": {
     "postinstall": "npm --prefix backend install",
     "start": "node backend/src/server.js",
@@ -10,7 +10,7 @@
     "test": "npm --prefix backend test",
     "test:e2e": "npm --prefix backend run test:e2e",
     "screenshots": "npm --prefix backend run screenshots",
-    "export-data": "npm --prefix backend run export-data"
+    "icons": "npm --prefix backend run icons"
   },
   "engines": {
     "node": ">=20"

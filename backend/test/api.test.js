@@ -5,10 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 
-import { createApp } from '../src/app.js';
-import { ProgressStore } from '../src/progress-store.js';
+import { createApp, defaultWebDir } from '../src/app.js';
 
-const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'vivaha-api-'));
+const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ritualatlas-api-'));
 let fileCounter = 0;
 
 function tempFile(name) {
@@ -21,12 +20,13 @@ after(() => {
 });
 
 async function withServer(options, run) {
-  const app = createApp({ progressFile: tempFile('progress.json'), ...options });
-  const server = app.listen(0, '127.0.0.1');
+  const progressFile = options.progressFile ?? tempFile('progress.json');
+  const server = createApp({ progressFile, ...options });
+  server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const { port } = server.address();
   try {
-    await run(`http://127.0.0.1:${port}`);
+    await run(`http://127.0.0.1:${port}`, { progressFile, server });
   } finally {
     server.close();
     server.closeAllConnections?.();
@@ -34,354 +34,516 @@ async function withServer(options, run) {
   }
 }
 
-async function getJson(url, init) {
+async function requestJson(url, init) {
   const response = await fetch(url, init);
-  const body = response.status === 204 ? null : await response.json();
-  return { status: response.status, body };
+  const text = await response.text();
+  return {
+    status: response.status,
+    headers: response.headers,
+    body: text ? JSON.parse(text) : null,
+  };
 }
 
-function postJson(url, payload) {
-  return getJson(url, {
-    method: 'POST',
+function sendJson(url, method, payload) {
+  return requestJson(url, {
+    method,
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: typeof payload === 'string' ? payload : JSON.stringify(payload),
   });
 }
 
-describe('health and meta', () => {
+function validSnapshot(overrides = {}) {
+  return {
+    deviceId: 'device-abc-12345',
+    learned: 4,
+    mastered: 3,
+    journeysCompleted: 1,
+    streak: 2,
+    ...overrides,
+  };
+}
+
+describe('health, meta and atlas', () => {
   it('reports health with content counts', async () => {
     await withServer({}, async (base) => {
-      const { status, body } = await getJson(`${base}/api/health`);
+      const { status, body, headers } = await requestJson(`${base}/api/health`);
       assert.equal(status, 200);
-      assert.equal(body.status, 'ok');
-      assert.equal(body.customs, 32);
-      assert.equal(body.quizQuestions, 26);
+      assert.match(headers.get('content-type'), /^application\/json/);
+      assert.deepEqual(body, {
+        status: 'ok',
+        name: 'RitualAtlas API',
+        customs: 40,
+        regions: 8,
+        journeys: 8,
+        glossary: 33,
+      });
     });
   });
 
-  it('lists regions, categories and per-region counts', async () => {
+  it('describes meta counts, regions and categories', async () => {
     await withServer({}, async (base) => {
-      const { status, body } = await getJson(`${base}/api/meta`);
+      const { status, body } = await requestJson(`${base}/api/meta`);
       assert.equal(status, 200);
-      assert.deepEqual(body.regions, [
-        'South Asia',
-        'East Asia',
-        'Middle East & Central Asia',
-        'Europe',
-        'Africa',
-        'Americas',
-        'Pacific',
-      ]);
+      assert.equal(body.counts.customs, 40);
+      assert.equal(body.counts.etiquetteTips, 48);
+      assert.equal(body.regions.length, 8);
       assert.equal(body.categories.length, 6);
       assert.equal(body.allRegions, 'All regions');
-      assert.equal(body.allCategories, 'All categories');
-      assert.equal(body.counts.customs, 32);
-      assert.equal(body.counts.quizQuestions, 26);
-      assert.equal(body.counts.byRegion.Europe, 5);
-      assert.equal(body.counts.byRegion['East Asia'], 5);
+      assert.ok(body.regions.every((region) => region.customs === 5));
+    });
+  });
+
+  it('serves one offline-ready atlas payload', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await requestJson(`${base}/api/atlas`);
+      assert.equal(status, 200);
+      assert.deepEqual(
+        Object.keys(body).sort(),
+        ['categories', 'customs', 'etiquette', 'glossary', 'journeys', 'meta', 'regions'],
+      );
+      assert.equal(body.customs.length, 40);
+      assert.equal(body.regions.length, 8);
+      assert.equal(body.glossary.length, 33);
+      assert.equal(body.journeys.length, 8);
+      assert.equal(body.etiquette.length, 8);
     });
   });
 });
 
-describe('customs API', () => {
-  it('returns every custom with the expected fields', async () => {
+describe('regions', () => {
+  it('lists every region with counts and its journey id', async () => {
     await withServer({}, async (base) => {
-      const { status, body } = await getJson(`${base}/api/customs`);
+      const { status, body } = await requestJson(`${base}/api/regions`);
       assert.equal(status, 200);
-      assert.equal(body.length, 32);
-      assert.equal(new Set(body.map((custom) => custom.id)).size, 32);
-      for (const custom of body) {
-        assert.equal(typeof custom.title, 'string');
-        assert.equal(typeof custom.region, 'string');
-        assert.equal(typeof custom.culture, 'string');
-        assert.equal(typeof custom.category, 'string');
-        assert.equal(typeof custom.summary, 'string');
-        assert.equal(typeof custom.meaning, 'string');
-        assert.ok(Array.isArray(custom.howItIsPracticed) && custom.howItIsPracticed.length > 0);
-        assert.ok(Array.isArray(custom.etiquette) && custom.etiquette.length > 0);
-        assert.ok(Array.isArray(custom.relatedIds));
+      assert.equal(body.regions.length, 8);
+      for (const region of body.regions) {
+        assert.equal(region.customCount, 5);
+        assert.ok(region.journeyId);
       }
+    });
+  });
+
+  it('returns a full region view', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await requestJson(`${base}/api/regions/europe`);
+      assert.equal(status, 200);
+      assert.equal(body.region.name, 'Europe');
+      assert.equal(body.customs.length, 5);
+      assert.ok(body.customs.every((custom) => custom.region === 'europe'));
+      assert.equal(body.etiquette.region, 'europe');
+      assert.equal(body.glossary.length, 4);
+      assert.equal(body.journey.id, 'european-wedding');
+    });
+  });
+
+  it('returns 404 JSON for an unknown region', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await requestJson(`${base}/api/regions/atlantis`);
+      assert.equal(status, 404);
+      assert.deepEqual(body, { error: 'Region not found.' });
+    });
+  });
+});
+
+describe('customs', () => {
+  it('lists all customs and echoes empty filters', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await requestJson(`${base}/api/customs`);
+      assert.equal(status, 200);
+      assert.equal(body.total, 40);
+      assert.equal(body.customs.length, 40);
+      assert.deepEqual(body.filters, { region: null, category: null, q: '' });
     });
   });
 
   it('filters by region, category and search text', async () => {
     await withServer({}, async (base) => {
-      const europe = await getJson(`${base}/api/customs?region=Europe`);
-      assert.equal(europe.status, 200);
-      assert.equal(europe.body.length, 5);
-      assert.ok(europe.body.every((custom) => custom.region === 'Europe'));
+      const asia = await requestJson(`${base}/api/customs?region=south-asia`);
+      assert.equal(asia.body.total, 5);
+      assert.ok(asia.body.customs.every((custom) => custom.region === 'south-asia'));
 
-      const all = await getJson(`${base}/api/customs?region=All%20regions`);
-      assert.equal(all.body.length, 32);
+      const filtered = await requestJson(`${base}/api/customs?region=south-asia&category=pre-wedding`);
+      assert.deepEqual(filtered.body.customs.map((custom) => custom.id), ['mehndi', 'baraat']);
+      assert.deepEqual(filtered.body.filters, { region: 'south-asia', category: 'pre-wedding', q: '' });
 
-      const attire = await getJson(`${base}/api/customs?category=Attire%20%26%20symbols`);
-      assert.equal(attire.status, 200);
-      assert.equal(attire.body.length, 4);
-      assert.ok(attire.body.every((custom) => custom.category === 'Attire & symbols'));
+      const search = await requestJson(`${base}/api/customs?q=${encodeURIComponent('Türkiye')}`);
+      assert.deepEqual(search.body.customs.map((custom) => custom.id).sort(), ['henna_night', 'taki_toreni']);
+      assert.equal(search.body.filters.q, 'Türkiye');
 
-      const henna = await getJson(`${base}/api/customs?q=henna&region=South%20Asia`);
-      assert.equal(henna.status, 200);
-      assert.ok(henna.body.some((custom) => custom.id === 'mehndi'));
-      assert.ok(henna.body.every((custom) => custom.region === 'South Asia'));
-
-      const nothing = await getJson(`${base}/api/customs?q=zzzznotfound`);
-      assert.equal(nothing.status, 200);
-      assert.deepEqual(nothing.body, []);
+      const none = await requestJson(`${base}/api/customs?q=zzzz`);
+      assert.deepEqual(none.body, { customs: [], total: 0, filters: { region: null, category: null, q: 'zzzz' } });
     });
   });
 
-  it('rejects unknown region and category filters', async () => {
+  it('rejects unknown region or category filters with 400', async () => {
     await withServer({}, async (base) => {
-      const region = await getJson(`${base}/api/customs?region=Atlantis`);
-      assert.equal(region.status, 400);
-      assert.match(region.body.error, /Unknown region/);
+      const badRegion = await requestJson(`${base}/api/customs?region=mars`);
+      assert.equal(badRegion.status, 400);
+      assert.match(badRegion.body.error, /Unknown region/);
 
-      const category = await getJson(`${base}/api/customs?category=Snacks`);
-      assert.equal(category.status, 400);
-      assert.match(category.body.error, /Unknown category/);
-
-      const repeated = await getJson(`${base}/api/customs?region=Europe&region=Africa`);
-      assert.equal(repeated.status, 400);
+      const badCategory = await requestJson(`${base}/api/customs?category=snacks`);
+      assert.equal(badCategory.status, 400);
+      assert.match(badCategory.body.error, /Unknown category/);
     });
   });
 
-  it('returns one custom by id or a 404', async () => {
+  it('returns a custom detail view with related content', async () => {
     await withServer({}, async (base) => {
-      const found = await getJson(`${base}/api/customs/haldi`);
-      assert.equal(found.status, 200);
-      assert.equal(found.body.id, 'haldi');
-      assert.equal(found.body.title, 'Haldi Ceremony');
-      assert.deepEqual(found.body.relatedIds, ['mehndi', 'baraat']);
+      const { status, body } = await requestJson(`${base}/api/customs/saptapadi`);
+      assert.equal(status, 200);
+      assert.equal(body.custom.id, 'saptapadi');
+      assert.equal(body.region.id, 'south-asia');
+      assert.equal(body.category.label, 'Ceremony');
+      assert.equal(body.related.length, 3);
+      assert.ok(body.glossary.some((entry) => entry.id === 'saptapadi'));
+      assert.equal(body.journeys.length, 1);
+      assert.equal(body.journeys[0].id, 'south-asian-wedding');
+      assert.equal(body.journeys[0].stepIndex, 3);
+    });
+  });
 
-      const missing = await getJson(`${base}/api/customs/does-not-exist`);
-      assert.equal(missing.status, 404);
-      assert.match(missing.body.error, /No custom/);
+  it('returns 404 for an unknown custom', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await requestJson(`${base}/api/customs/does-not-exist`);
+      assert.equal(status, 404);
+      assert.deepEqual(body, { error: 'Custom not found.' });
     });
   });
 });
 
-describe('quiz API', () => {
-  it('returns the full question bank for offline caching', async () => {
+describe('journeys, glossary and etiquette', () => {
+  it('lists journeys and returns the ordered journey view', async () => {
     await withServer({}, async (base) => {
-      const { status, body } = await getJson(`${base}/api/quiz/bank`);
-      assert.equal(status, 200);
-      assert.equal(body.length, 26);
-      assert.equal(new Set(body.map((question) => question.id)).size, 26);
-      assert.ok(body.every((question) => question.options.length === 4));
-    });
-  });
-
-  it('returns five unique questions by default', async () => {
-    await withServer({}, async (base) => {
-      const { status, body } = await getJson(`${base}/api/quiz/questions`);
-      assert.equal(status, 200);
-      assert.equal(body.length, 5);
-      assert.equal(new Set(body.map((question) => question.id)).size, 5);
-      for (const question of body) {
-        assert.equal(question.options.length, 4);
-        assert.ok(question.correctIndex >= 0 && question.correctIndex < 4);
-        assert.equal(typeof question.explanation, 'string');
-        assert.ok(question.explanation.length > 0);
-      }
-    });
-  });
-
-  it('filters by region and caps at the number of available questions', async () => {
-    await withServer({}, async (base) => {
-      const customs = (await getJson(`${base}/api/customs`)).body;
-      const regionOf = new Map(customs.map((custom) => [custom.id, custom.region]));
-
-      const europe = await getJson(`${base}/api/quiz/questions?region=Europe`);
-      assert.equal(europe.status, 200);
-      assert.equal(europe.body.length, 4);
-      assert.ok(europe.body.every((question) => regionOf.get(question.customId) === 'Europe'));
-
-      const pacific = await getJson(`${base}/api/quiz/questions?region=Pacific&count=2`);
-      assert.equal(pacific.status, 200);
-      assert.equal(pacific.body.length, 2);
-      assert.ok(pacific.body.every((question) => regionOf.get(question.customId) === 'Pacific'));
-
-      const all = await getJson(`${base}/api/quiz/questions?count=20`);
-      assert.equal(all.status, 200);
-      assert.equal(all.body.length, 20);
-      assert.equal(new Set(all.body.map((question) => question.id)).size, 20);
-    });
-  });
-
-  it('is deterministic for a fixed random source', async () => {
-    const random = () => 0;
-    await withServer({ random }, async (base) => {
-      const first = await getJson(`${base}/api/quiz/questions?region=Europe`);
-      const second = await getJson(`${base}/api/quiz/questions?region=Europe`);
-      assert.deepEqual(
-        first.body.map((question) => question.id),
-        second.body.map((question) => question.id),
-      );
-    });
-  });
-
-  it('rejects invalid query parameters', async () => {
-    await withServer({}, async (base) => {
-      for (const query of [
-        'count=0',
-        'count=21',
-        'count=abc',
-        'count=-3',
-        'region=Mars',
-        'region=Europe&region=Pacific',
-      ]) {
-        const { status, body } = await getJson(`${base}/api/quiz/questions?${query}`);
-        assert.equal(status, 400, `expected 400 for ${query}`);
-        assert.equal(typeof body.error, 'string');
-      }
-    });
-  });
-});
-
-describe('progress API', () => {
-  it('records quiz results, computes a summary and persists them', async () => {
-    const progressFile = tempFile('progress.json');
-    await withServer({ progressFile }, async (base) => {
-      const first = await postJson(`${base}/api/progress/quiz-results`, {
-        score: 4,
-        total: 5,
-        region: 'Europe',
-      });
-      assert.equal(first.status, 201);
-      assert.equal(first.body.score, 4);
-      assert.equal(first.body.total, 5);
-      assert.equal(first.body.percent, 80);
-      assert.equal(first.body.region, 'Europe');
-      assert.equal(typeof first.body.id, 'string');
-      assert.ok(!Number.isNaN(Date.parse(first.body.completedAt)));
-
-      const second = await postJson(`${base}/api/progress/quiz-results`, {
-        score: 3,
-        total: 5,
-      });
-      assert.equal(second.status, 201);
-      assert.equal(second.body.percent, 60);
-      assert.equal(second.body.region, 'All regions');
-
-      const list = await getJson(`${base}/api/progress/quiz-results`);
+      const list = await requestJson(`${base}/api/journeys`);
       assert.equal(list.status, 200);
-      assert.equal(list.body.results.length, 2);
-      assert.equal(list.body.results[0].id, second.body.id);
-      assert.equal(list.body.results[1].id, first.body.id);
-      assert.deepEqual(list.body.summary, { attempts: 2, bestPercent: 80, averagePercent: 70 });
+      assert.equal(list.body.journeys.length, 8);
+      assert.ok(list.body.journeys.every((journey) => journey.stepCount >= 4 && journey.regionName));
 
-      const reloaded = new ProgressStore(progressFile);
-      assert.equal(reloaded.list().length, 2);
-      assert.equal(reloaded.summary().bestPercent, 80);
+      const detail = await requestJson(`${base}/api/journeys/pacific-wedding`);
+      assert.equal(detail.status, 200);
+      assert.equal(detail.body.region.id, 'pacific');
+      assert.equal(detail.body.steps.length, 5);
+      assert.equal(detail.body.steps[0].custom.id, 'powhiri');
+      assert.equal(detail.body.steps[0].index, 1);
+      assert.equal(detail.body.journey.title, 'A Pacific Wedding');
     });
   });
 
-  it('rejects invalid results and malformed JSON', async () => {
+  it('returns 404 for an unknown journey', async () => {
     await withServer({}, async (base) => {
-      for (const payload of [
-        { score: 6, total: 5 },
-        { score: -1, total: 5 },
-        { score: 2.5, total: 5 },
-        { score: '4', total: 5 },
-        { score: 4, total: 0 },
-        { score: 4, total: 51 },
-        { score: 4, total: 5, region: 'Mars' },
-        { score: 4 },
-        [],
-      ]) {
-        const { status, body } = await postJson(`${base}/api/progress/quiz-results`, payload);
-        assert.equal(status, 400, `expected 400 for ${JSON.stringify(payload)}`);
-        assert.equal(typeof body.error, 'string');
+      const { status, body } = await requestJson(`${base}/api/journeys/nowhere`);
+      assert.equal(status, 404);
+      assert.deepEqual(body, { error: 'Journey not found.' });
+    });
+  });
+
+  it('lists sorted glossary terms and supports search and region filters', async () => {
+    await withServer({}, async (base) => {
+      const all = await requestJson(`${base}/api/glossary`);
+      assert.equal(all.status, 200);
+      assert.equal(all.body.total, 33);
+      const terms = all.body.glossary.map((entry) => entry.term);
+      assert.deepEqual(terms, [...terms].sort((a, b) => a.localeCompare(b, 'en')));
+
+      const search = await requestJson(`${base}/api/glossary?q=kava`);
+      assert.ok(search.body.glossary.some((entry) => entry.id === 'yaqona'));
+
+      const region = await requestJson(`${base}/api/glossary?region=pacific`);
+      assert.equal(region.body.total, 4);
+
+      const bad = await requestJson(`${base}/api/glossary?region=mars`);
+      assert.equal(bad.status, 400);
+    });
+  });
+
+  it('lists etiquette guides for every region', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await requestJson(`${base}/api/etiquette`);
+      assert.equal(status, 200);
+      assert.equal(body.etiquette.length, 8);
+      for (const entry of body.etiquette) {
+        assert.ok(entry.dos.length >= 2);
+        assert.ok(entry.donts.length >= 2);
+        assert.ok(entry.note);
+      }
+    });
+  });
+});
+
+describe('progress mirror', () => {
+  it('starts empty, stores snapshots per device and persists to disk', async () => {
+    await withServer({}, async (base, { progressFile }) => {
+      const empty = await requestJson(`${base}/api/progress`);
+      assert.equal(empty.status, 200);
+      assert.deepEqual(empty.body, { snapshots: [], count: 0 });
+
+      const created = await sendJson(`${base}/api/progress`, 'POST', validSnapshot());
+      assert.equal(created.status, 201);
+      assert.equal(created.body.snapshot.deviceId, 'device-abc-12345');
+      assert.equal(created.body.snapshot.learned, 4);
+      assert.ok(!Number.isNaN(Date.parse(created.body.snapshot.updatedAt)));
+      assert.ok(fs.existsSync(progressFile));
+      const stored = JSON.parse(fs.readFileSync(progressFile, 'utf8'));
+      assert.equal(stored.snapshots['device-abc-12345'].mastered, 3);
+
+      const updated = await sendJson(`${base}/api/progress`, 'POST', validSnapshot({ learned: 9, streak: 5 }));
+      assert.equal(updated.status, 201);
+      assert.equal(updated.body.snapshot.learned, 9);
+
+      const other = await sendJson(`${base}/api/progress`, 'POST', validSnapshot({ deviceId: 'second-device-99', learned: 1 }));
+      assert.equal(other.status, 201);
+
+      const list = await requestJson(`${base}/api/progress`);
+      assert.equal(list.body.count, 2);
+      assert.equal(list.body.snapshots[0].learned, 1);
+      assert.equal(list.body.snapshots[1].learned, 9);
+      assert.equal(list.body.snapshots[1].streak, 5);
+    });
+  });
+
+  it('reloads persisted snapshots in a new app instance', async () => {
+    const progressFile = tempFile('shared-progress.json');
+    await withServer({ progressFile }, async (base) => {
+      const created = await sendJson(`${base}/api/progress`, 'POST', validSnapshot({ learned: 7 }));
+      assert.equal(created.status, 201);
+    });
+    await withServer({ progressFile }, async (base) => {
+      const list = await requestJson(`${base}/api/progress`);
+      assert.equal(list.body.count, 1);
+      assert.equal(list.body.snapshots[0].learned, 7);
+    });
+  });
+
+  it('validates the snapshot payload', async () => {
+    await withServer({}, async (base) => {
+      const cases = [
+        validSnapshot({ deviceId: 'short' }),
+        validSnapshot({ deviceId: 'has space in it' }),
+        validSnapshot({ learned: -1 }),
+        validSnapshot({ mastered: 1.5 }),
+        validSnapshot({ journeysCompleted: 'two' }),
+        validSnapshot({ streak: 99999 }),
+      ];
+      for (const payload of cases) {
+        const { status, body } = await sendJson(`${base}/api/progress`, 'POST', payload);
+        assert.equal(status, 400, JSON.stringify(payload));
+        assert.ok(body.error);
       }
 
-      const malformed = await getJson(`${base}/api/progress/quiz-results`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: '{"score": 4,',
-      });
-      assert.equal(malformed.status, 400);
-      assert.match(malformed.body.error, /valid JSON/);
+      const missing = validSnapshot();
+      delete missing.mastered;
+      const missingResult = await sendJson(`${base}/api/progress`, 'POST', missing);
+      assert.equal(missingResult.status, 400);
 
-      const remaining = await getJson(`${base}/api/progress/quiz-results`);
-      assert.equal(remaining.body.results.length, 0);
+      const arrayBody = await sendJson(`${base}/api/progress`, 'POST', [1, 2, 3]);
+      assert.equal(arrayBody.status, 400);
+
+      const badJson = await sendJson(`${base}/api/progress`, 'POST', '{not json');
+      assert.equal(badJson.status, 400);
+      assert.deepEqual(badJson.body, { error: 'Request body must be valid JSON.' });
+
+      const empty = await requestJson(`${base}/api/progress`, { method: 'POST' });
+      assert.equal(empty.status, 400);
+
+      const count = await requestJson(`${base}/api/progress`);
+      assert.equal(count.body.count, 0);
     });
   });
 
-  it('clears saved results', async () => {
+  it('rejects oversized bodies with 413', async () => {
     await withServer({}, async (base) => {
-      await postJson(`${base}/api/progress/quiz-results`, { score: 5, total: 5 });
-      const cleared = await getJson(`${base}/api/progress/quiz-results`, { method: 'DELETE' });
-      assert.equal(cleared.status, 204);
+      const payload = validSnapshot({ padding: 'x'.repeat(40 * 1024) });
+      const { status, body } = await sendJson(`${base}/api/progress`, 'POST', payload);
+      assert.equal(status, 413);
+      assert.deepEqual(body, { error: 'Request body is too large.' });
+    });
+  });
 
-      const list = await getJson(`${base}/api/progress/quiz-results`);
-      assert.deepEqual(list.body.results, []);
-      assert.deepEqual(list.body.summary, { attempts: 0, bestPercent: 0, averagePercent: 0 });
+  it('clears snapshots with DELETE', async () => {
+    await withServer({}, async (base, { progressFile }) => {
+      await sendJson(`${base}/api/progress`, 'POST', validSnapshot());
+      const cleared = await requestJson(`${base}/api/progress`, { method: 'DELETE' });
+      assert.equal(cleared.status, 204);
+      assert.equal(cleared.body, null);
+      assert.equal(fs.existsSync(progressFile), false);
+      const list = await requestJson(`${base}/api/progress`);
+      assert.deepEqual(list.body, { snapshots: [], count: 0 });
+    });
+  });
+});
+
+describe('API errors and methods', () => {
+  it('returns JSON 404 for unknown API routes', async () => {
+    await withServer({}, async (base) => {
+      for (const route of ['/api', '/api/nope', '/api/customs/saptapadi/extra']) {
+        const { status, body, headers } = await requestJson(`${base}${route}`);
+        assert.equal(status, 404, route);
+        assert.match(headers.get('content-type'), /^application\/json/);
+        assert.deepEqual(body, { error: 'Not found.' });
+      }
+    });
+  });
+
+  it('returns 405 with an Allow header for unsupported methods', async () => {
+    await withServer({}, async (base) => {
+      const postCustoms = await requestJson(`${base}/api/customs`, { method: 'POST' });
+      assert.equal(postCustoms.status, 405);
+      assert.equal(postCustoms.headers.get('allow'), 'GET');
+      assert.deepEqual(postCustoms.body, { error: 'Method not allowed.' });
+
+      const putProgress = await requestJson(`${base}/api/progress`, { method: 'PUT' });
+      assert.equal(putProgress.status, 405);
+      assert.equal(putProgress.headers.get('allow'), 'GET, POST, DELETE');
+
+      const deleteHealth = await requestJson(`${base}/api/health`, { method: 'DELETE' });
+      assert.equal(deleteHealth.status, 405);
+      assert.equal(deleteHealth.headers.get('allow'), 'GET');
+    });
+  });
+
+  it('rejects malformed path encodings', async () => {
+    await withServer({}, async (base) => {
+      const { status, body } = await requestJson(`${base}/api/customs/%E0%A4%A`);
+      assert.equal(status, 400);
+      assert.deepEqual(body, { error: 'Invalid path encoding.' });
     });
   });
 });
 
 describe('static hosting', () => {
-  it('serves the web app shell with a single-page fallback for routes', async () => {
-    const frontendDir = tempFile('web');
-    fs.mkdirSync(path.join(frontendDir, 'assets'), { recursive: true });
-    fs.writeFileSync(path.join(frontendDir, 'index.html'), '<html><body>Vivaha shell</body></html>');
-    fs.writeFileSync(path.join(frontendDir, 'sw.js'), '// service worker');
-    fs.writeFileSync(path.join(frontendDir, 'assets', 'app.js'), 'console.log("ok");');
+  function makeWebDir() {
+    const root = fs.mkdtempSync(path.join(tempRoot, 'web-'));
+    const webDir = path.join(root, 'site');
+    fs.mkdirSync(path.join(webDir, 'icons'), { recursive: true });
+    fs.writeFileSync(path.join(webDir, 'index.html'), '<!doctype html><title>Shell</title><h1>Shell</h1>');
+    fs.writeFileSync(path.join(webDir, 'styles.css'), 'body { color: red; }');
+    fs.writeFileSync(path.join(webDir, 'app.js'), 'console.log("hi");');
+    fs.writeFileSync(path.join(webDir, 'sw.js'), 'self.addEventListener("install", () => {});');
+    fs.writeFileSync(path.join(webDir, 'manifest.webmanifest'), '{"name":"Test"}');
+    fs.writeFileSync(path.join(webDir, 'icons', 'icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"></svg>');
+    fs.writeFileSync(path.join(webDir, 'data.json'), '{"ok":true}');
+    fs.writeFileSync(path.join(root, 'secret.txt'), 'top-secret');
+    return webDir;
+  }
 
-    await withServer({ frontendDir }, async (base) => {
+  it('serves index.html at the root with safe headers', async () => {
+    await withServer({ webDir: makeWebDir() }, async (base) => {
+      const response = await fetch(`${base}/`);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8');
+      assert.equal(response.headers.get('cache-control'), 'no-cache');
+      assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+      assert.equal(response.headers.get('referrer-policy'), 'same-origin');
+      assert.match(await response.text(), /<title>Shell<\/title>/);
+    });
+  });
+
+  it('serves static files with the right content types', async () => {
+    await withServer({ webDir: makeWebDir() }, async (base) => {
+      const expectations = [
+        ['/styles.css', 'text/css; charset=utf-8'],
+        ['/app.js', 'text/javascript; charset=utf-8'],
+        ['/manifest.webmanifest', 'application/manifest+json; charset=utf-8'],
+        ['/icons/icon.svg', 'image/svg+xml'],
+        ['/data.json', 'application/json; charset=utf-8'],
+      ];
+      for (const [route, contentType] of expectations) {
+        const response = await fetch(`${base}${route}`);
+        assert.equal(response.status, 200, route);
+        assert.equal(response.headers.get('content-type'), contentType, route);
+        await response.arrayBuffer();
+      }
+    });
+  });
+
+  it('marks sw.js as no-cache', async () => {
+    await withServer({ webDir: makeWebDir() }, async (base) => {
+      const response = await fetch(`${base}/sw.js`);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('cache-control'), 'no-cache');
+      assert.equal(response.headers.get('content-type'), 'text/javascript; charset=utf-8');
+    });
+  });
+
+  it('supports HEAD requests without a body', async () => {
+    await withServer({ webDir: makeWebDir() }, async (base) => {
+      const response = await fetch(`${base}/styles.css`, { method: 'HEAD' });
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('content-type'), 'text/css; charset=utf-8');
+      assert.ok(Number(response.headers.get('content-length')) > 0);
+      assert.equal(await response.text(), '');
+    });
+  });
+
+  it('falls back to the shell for extensionless HTML navigations only', async () => {
+    await withServer({ webDir: makeWebDir() }, async (base) => {
+      const shell = await fetch(`${base}/atlas`, { headers: { accept: 'text/html' } });
+      assert.equal(shell.status, 200);
+      assert.match(await shell.text(), /<title>Shell<\/title>/);
+
+      const apiLike = await fetch(`${base}/atlas`, { headers: { accept: 'application/json' } });
+      assert.equal(apiLike.status, 404);
+      assert.match(apiLike.headers.get('content-type'), /^text\/plain/);
+
+      const asset = await fetch(`${base}/missing.js`, { headers: { accept: 'text/html' } });
+      assert.equal(asset.status, 404);
+      assert.match(await asset.text(), /Not found\./);
+    });
+  });
+
+  it('blocks directory listings and path traversal', async () => {
+    await withServer({ webDir: makeWebDir() }, async (base) => {
+      const dir = await fetch(`${base}/icons/`);
+      assert.equal(dir.status, 404);
+
+      const encoded = await fetch(`${base}/..%2f..%2fsecret.txt`);
+      assert.equal(encoded.status, 404);
+      const encodedBody = await encoded.text();
+      assert.ok(!encodedBody.includes('top-secret'));
+      assert.match(encodedBody, /Not found\./);
+
+      const plain = await fetch(`${base}/../secret.txt`);
+      assert.equal(plain.status, 404);
+      assert.ok(!(await plain.text()).includes('top-secret'));
+
+      const backslash = await fetch(`${base}/..%5c..%5csecret.txt`);
+      assert.equal(backslash.status, 404);
+    });
+  });
+
+  it('rejects non-GET methods on static files', async () => {
+    await withServer({ webDir: makeWebDir() }, async (base) => {
+      const response = await fetch(`${base}/index.html`, { method: 'POST' });
+      assert.equal(response.status, 405);
+      assert.equal(response.headers.get('allow'), 'GET, HEAD');
+    });
+  });
+
+  it('explains itself when the web app directory is missing', async () => {
+    const webDir = path.join(tempRoot, 'does-not-exist');
+    await withServer({ webDir }, async (base) => {
       const root = await fetch(`${base}/`);
       assert.equal(root.status, 200);
-      assert.match(await root.text(), /Vivaha shell/);
+      assert.match(root.headers.get('content-type'), /^text\/plain/);
+      assert.match(await root.text(), /RitualAtlas API is running/);
 
-      const asset = await fetch(`${base}/assets/app.js`);
-      assert.equal(asset.status, 200);
-      assert.match(await asset.text(), /console\.log/);
-
-      const worker = await fetch(`${base}/sw.js`);
-      assert.equal(worker.status, 200);
-      assert.equal(worker.headers.get('cache-control'), 'no-cache');
-
-      for (const route of ['/explore', '/custom/haldi', '/quiz?region=Europe']) {
-        const deepLink = await fetch(`${base}${route}`, {
-          headers: { accept: 'text/html' },
-        });
-        assert.equal(deepLink.status, 200, `expected shell for ${route}`);
-        assert.match(await deepLink.text(), /Vivaha shell/);
-      }
-
-      const api = await getJson(`${base}/api/unknown`);
-      assert.equal(api.status, 404);
-      assert.equal(typeof api.body.error, 'string');
-
-      const health = await getJson(`${base}/api/health`);
+      const health = await requestJson(`${base}/api/health`);
       assert.equal(health.status, 200);
+      assert.equal(health.body.status, 'ok');
     });
   });
 
-  it('returns 404 for missing static files instead of the app shell', async () => {
-    const frontendDir = tempFile('web');
-    fs.mkdirSync(path.join(frontendDir, 'assets'), { recursive: true });
-    fs.writeFileSync(path.join(frontendDir, 'index.html'), '<html><body>Vivaha shell</body></html>');
-
-    await withServer({ frontendDir }, async (base) => {
-      for (const missing of ['/assets/missing.js', '/missing.css', '/icons/missing.png']) {
-        const response = await fetch(`${base}${missing}`);
-        assert.equal(response.status, 404, `expected 404 for ${missing}`);
-        assert.doesNotMatch(await response.text(), /Vivaha shell/);
-      }
-    });
-  });
-
-  it('explains how to start the app when the web folder is missing', async () => {
-    await withServer({ frontendDir: path.join(tempRoot, 'missing-web') }, async (base) => {
+  it('ships the real frontend assets in the default web directory', async () => {
+    for (const file of ['index.html', 'styles.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icons/favicon.svg']) {
+      assert.ok(fs.existsSync(path.join(defaultWebDir, file)), `expected ${file} in ${defaultWebDir}`);
+    }
+    await withServer({}, async (base) => {
       const root = await fetch(`${base}/`);
       assert.equal(root.status, 200);
-      const text = await root.text();
-      assert.match(text, /Vivaha API is running/);
-      assert.match(text, /npm start/);
-
-      const missing = await fetch(`${base}/explore`);
-      assert.equal(missing.status, 404);
+      assert.match(await root.text(), /RitualAtlas/);
+      const sw = await fetch(`${base}/sw.js`);
+      assert.equal(sw.status, 200);
+      assert.equal(sw.headers.get('cache-control'), 'no-cache');
     });
   });
 });

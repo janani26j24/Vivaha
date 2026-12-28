@@ -8,12 +8,12 @@ if (!Number.isInteger(port) || port < 0 || port > 65535) {
   process.exit(1);
 }
 
-const app = createApp();
-const server = app.listen(port, host, () => {
+const server = createApp();
+server.listen(port, host, () => {
   const address = server.address();
   const listeningPort = typeof address === 'object' && address !== null ? address.port : port;
-  console.log(`Vivaha API listening on http://${host}:${listeningPort}`);
-  console.log(`Health check: http://${host}:${listeningPort}/api/health`);
+  console.log(`RitualAtlas running on http://${host}:${listeningPort}`);
+  console.log(`API health: http://${host}:${listeningPort}/api/health`);
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

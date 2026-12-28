@@ -1,8 +1,8 @@
 {
-  "name": "vivaha-backend",
-  "version": "0.1.0",
+  "name": "ritual-atlas-backend",
+  "version": "1.0.0",
   "private": true,
-  "description": "REST API and static host for the Vivaha wedding customs learning app",
+  "description": "Zero-dependency Node API and static host for RitualAtlas",
   "type": "module",
   "main": "src/server.js",
   "engines": {
@@ -14,10 +14,7 @@
     "test": "node --test test/",
     "test:e2e": "node --test e2e/",
     "screenshots": "node scripts/capture-screenshots.mjs",
-    "export-data": "node scripts/export-data.mjs"
-  },
-  "dependencies": {
-    "express": "^5.1.0"
+    "icons": "node scripts/generate-icons.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"

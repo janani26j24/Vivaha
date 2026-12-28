@@ -10,6 +10,7 @@ import { createApp } from '../src/app.js';
 const backendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(backendRoot, '..');
 const outputDir = path.join(repoRoot, 'assets', 'screenshots');
+const PROGRESS_KEY = 'ritualatlas.progress.v1';
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -25,13 +26,11 @@ const CHROME_CANDIDATES = [
 
 function findBrowser() {
   const found = CHROME_CANDIDATES.find((candidate) => fs.existsSync(candidate));
-  if (!found) {
-    throw new Error('No Chrome/Chromium found. Set CHROME_PATH to capture screenshots.');
-  }
+  if (!found) throw new Error('No Chrome/Chromium found. Set CHROME_PATH to capture screenshots.');
   return found;
 }
 
-function dayKey(date) {
+function dayKey(date = new Date()) {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${date.getFullYear()}-${month}-${day}`;
@@ -44,58 +43,111 @@ function daysAgo(days, hour = 18) {
   return date.toISOString();
 }
 
-function seedProgress() {
+function card(box, days = 0) {
+  return { box, reviews: box === 'got' ? 2 : 1, lastReviewed: daysAgo(days) };
+}
+
+function seedProgress(overrides = {}) {
   return {
+    version: 1,
+    theme: 'light',
     learned: [
-      'haldi',
       'mehndi',
+      'baraat',
       'saptapadi',
       'chinese_tea_ceremony',
       'handfasting',
-      'jumping_the_broom',
-      'maile_lei',
+      'yaqona',
+      'lei_exchange',
+      'el_lazo',
+      'knocking_ceremony',
+      'stefana',
     ],
-    bookmarked: ['anand_karaj', 'sofreh_aghd', 'quaich'],
-    quizResults: [
-      { id: 'seed-1', takenAt: daysAgo(0, 9), score: 5, total: 5, region: 'All regions', percent: 100 },
-      { id: 'seed-2', takenAt: daysAgo(1, 20), score: 4, total: 5, region: 'South Asia', percent: 80 },
-      { id: 'seed-3', takenAt: daysAgo(3, 19), score: 3, total: 5, region: 'Europe', percent: 60 },
+    bookmarks: ['vidaai', 'sofreh_aghd', 'koloa'],
+    activeJourney: 'south-asian-wedding',
+    cards: {
+      mehndi: card('got', 2),
+      baraat: card('got', 2),
+      saptapadi: card('got', 1),
+      chinese_tea_ceremony: card('got', 3),
+      handfasting: card('got', 4),
+      lei_exchange: card('got', 1),
+      el_lazo: card('got', 3),
+      knocking_ceremony: card('got', 5),
+      stefana: card('got', 2),
+      yaqona: card('again', 1),
+      koloa: card('again', 0),
+    },
+    cardSessions: [
+      { date: daysAgo(0, 9), deck: 'smart', total: 6, got: 4 },
+      { date: daysAgo(1, 20), deck: 'review', total: 4, got: 3 },
+      { date: daysAgo(3, 19), deck: 'all', total: 10, got: 7 },
     ],
-    streak: 4,
-    lastActiveDay: dayKey(new Date()),
-    theme: 'light',
+    streak: { count: 4, lastDay: dayKey() },
+    ...overrides,
   };
 }
 
-async function createSeededContext(browser, options) {
-  const { progress = seedProgress(), ...contextOptions } = options;
+function summarySeed() {
+  const allIds = [
+    'knocking_ceremony', 'kente_cloth', 'dobale', 'libation', 'buna',
+    'las_arras', 'el_lazo', 'dollar_dance', 'black_cake', 'jumping_the_broom',
+    'chinese_tea_ceremony', 'door_games', 'double_happiness', 'san_san_kudo', 'pyebaek',
+    'polterabend', 'stefana', 'bread_and_salt', 'confetti_almonds', 'handfasting',
+    'henna_night', 'aqd_kitab', 'zaffa', 'sofreh_aghd', 'taki_toreni',
+    'lei_exchange', 'yaqona', 'koloa', 'powhiri', 'earth_oven_feast',
+    'mehndi', 'baraat', 'saptapadi', 'mangalsutra', 'vidaai',
+    'akad_nikah', 'rod_nam_dam_hua', 'betel_and_areca', 'bersanding', 'pamamanhikan',
+  ];
+  const cards = {};
+  for (const id of allIds) cards[id] = card(id === 'koloa' ? 'again' : 'got', 1);
+  return {
+    version: 1,
+    theme: 'light',
+    learned: allIds,
+    bookmarks: ['vidaai', 'sofreh_aghd'],
+    activeJourney: 'pacific-wedding',
+    cards,
+    cardSessions: [
+      { date: daysAgo(0, 9), deck: 'review', total: 3, got: 2 },
+      { date: daysAgo(1, 20), deck: 'smart', total: 12, got: 10 },
+    ],
+    streak: { count: 6, lastDay: dayKey() },
+  };
+}
+
+async function openSeededPage(browser, base, { progress, pathName = '/', errors, ...contextOptions }) {
   const context = await browser.newContext({
     serviceWorkers: 'block',
     reducedMotion: 'reduce',
     ...contextOptions,
   });
-  await context.addInitScript((value) => {
-    window.localStorage.setItem('vivaha.progress.v1', JSON.stringify(value));
-  }, progress);
-  return context;
-}
-
-async function openSeededPage(browser, base, options) {
-  const context = await createSeededContext(browser, options);
+  if (progress) {
+    await context.addInitScript(
+      ({ key, value }) => {
+        try {
+          if (!window.localStorage.getItem(key)) window.localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          /* ignore */
+        }
+      },
+      { key: PROGRESS_KEY, value: progress },
+    );
+  }
   const page = await context.newPage();
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  const collected = errors ?? [];
+  page.on('pageerror', (error) => collected.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
+    if (message.type() === 'error') collected.push(`console: ${message.text()}`);
   });
-  await page.goto(base, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.hero');
-  return { context, page, errors };
+  await page.goto(`${base}${pathName}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#app .hero, #app .page-head, #app .fatal');
+  return { context, page, errors: collected };
 }
 
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'vivaha-shots-'));
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ritualatlas-shots-'));
   const app = createApp({ progressFile: path.join(tempRoot, 'progress.json') });
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -108,42 +160,93 @@ async function main() {
   const captured = [];
   const errors = [];
 
+  async function snap(page, name, options = {}) {
+    await page.waitForTimeout(180);
+    await page.screenshot({ path: path.join(outputDir, name), ...options });
+    captured.push(name);
+  }
+
+  async function goHash(page, hash, selector) {
+    await page.evaluate((value) => {
+      location.hash = value;
+    }, hash);
+    await page.waitForSelector(selector);
+  }
+
   try {
-    const desktop = await openSeededPage(browser, base, { viewport: { width: 1440, height: 1000 } });
-    errors.push(...desktop.errors);
-    await desktop.page.screenshot({ path: path.join(outputDir, '01-learn.png') });
-    captured.push('01-learn.png');
+    const desktop = await openSeededPage(browser, base, {
+      progress: seedProgress(),
+      viewport: { width: 1440, height: 1000 },
+      errors,
+    });
+    await snap(desktop.page, '01-home.png');
 
-    await desktop.page.locator('.sidebar [data-nav="explore"]').click();
-    await desktop.page.waitForSelector('.explore-panel');
-    await desktop.page.screenshot({ path: path.join(outputDir, '02-explore.png') });
-    captured.push('02-explore.png');
+    await goHash(desktop.page, '#/atlas', '.custom-grid .custom-card');
+    await snap(desktop.page, '02-atlas.png');
 
-    await desktop.page.locator('#explore-results [data-custom-id="haldi"] .card-link').click();
-    await desktop.page.waitForSelector('.detail-layout');
-    await desktop.page.screenshot({ path: path.join(outputDir, '03-custom-detail.png') });
-    captured.push('03-custom-detail.png');
+    await goHash(desktop.page, '#/regions/south-asia', '.region-hero');
+    await desktop.page.waitForSelector('.ritual-row');
+    await snap(desktop.page, '03-region.png', { fullPage: true });
 
-    await desktop.page.locator('.sidebar [data-nav="quiz"]').click();
-    await desktop.page.waitForSelector('.quiz-setup-grid');
-    await desktop.page.screenshot({ path: path.join(outputDir, '04-quiz.png') });
-    captured.push('04-quiz.png');
+    await goHash(desktop.page, '#/customs/saptapadi', '.detail-head');
+    await snap(desktop.page, '04-ritual-detail.png', { fullPage: true });
 
-    await desktop.page.locator('.sidebar [data-nav="progress"]').click();
-    await desktop.page.waitForSelector('.stat-grid');
-    await desktop.page.screenshot({ path: path.join(outputDir, '05-progress.png') });
-    captured.push('05-progress.png');
+    await goHash(desktop.page, '#/journeys', '.journey-grid .journey-card');
+    await snap(desktop.page, '05-journeys.png');
+
+    await goHash(desktop.page, '#/journeys/south-asian-wedding', '.journey-hero');
+    await desktop.page.waitForSelector('.step-card');
+    await snap(desktop.page, '06-journey-detail.png', { fullPage: true });
+
+    await goHash(desktop.page, '#/practice', '.practice-panel');
+    await snap(desktop.page, '07-practice.png');
+
+    await desktop.page.locator('[data-action="start-session"]').click();
+    await desktop.page.waitForSelector('.flashcard');
+    await snap(desktop.page, '08-practice-card.png');
+
+    await desktop.page.locator('[data-action="end-session"]').click();
+    await desktop.page.waitForSelector('.practice-panel');
+
+    await goHash(desktop.page, '#/progress', '.stat-grid');
+    await snap(desktop.page, '10-progress.png', { fullPage: true });
     await desktop.context.close();
 
+    const summary = await openSeededPage(browser, base, {
+      progress: summarySeed(),
+      viewport: { width: 1440, height: 1000 },
+      pathName: '/#/practice',
+      errors,
+    });
+    await summary.page.waitForSelector('.practice-panel');
+    await summary.page.locator('[data-action="choose-deck"][data-deck="review"]').click();
+    await summary.page.locator('[data-action="start-session"]').click();
+    await summary.page.waitForSelector('.flashcard');
+    await summary.page.locator('.flashcard').click();
+    await summary.page.waitForSelector('.flashcard.is-flipped');
+    await summary.page.locator('[data-action="grade"][data-grade="got"]').click();
+    await summary.page.waitForSelector('.summary-card');
+    await snap(summary.page, '09-practice-summary.png');
+    await summary.context.close();
+
     const mobile = await openSeededPage(browser, base, {
+      progress: seedProgress(),
       viewport: { width: 390, height: 844 },
       deviceScaleFactor: 2,
       isMobile: true,
       hasTouch: true,
+      errors,
     });
-    await mobile.page.screenshot({ path: path.join(outputDir, '06-mobile.png') });
-    captured.push('06-mobile.png');
+    await snap(mobile.page, '11-mobile-home.png');
     await mobile.context.close();
+
+    const dark = await openSeededPage(browser, base, {
+      progress: seedProgress({ theme: 'dark' }),
+      viewport: { width: 1440, height: 1000 },
+      errors,
+    });
+    await snap(dark.page, '12-dark-home.png');
+    await dark.context.close();
 
     if (errors.length > 0) {
       throw new Error(`Browser errors while capturing screenshots:\n${errors.join('\n')}`);
@@ -152,6 +255,7 @@ async function main() {
     await browser.close();
     server.close();
     server.closeAllConnections?.();
+    await once(server, 'close');
     fs.rmSync(tempRoot, { recursive: true, force: true });
   }
 

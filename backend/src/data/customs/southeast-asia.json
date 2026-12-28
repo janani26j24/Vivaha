@@ -1,0 +1,112 @@
+[
+  {
+    "id": "akad_nikah",
+    "name": "Akad Nikah",
+    "altName": "Islamic Marriage Contract",
+    "region": "southeast-asia",
+    "origin": "Indonesia · Malaysia · Brunei · Singapore",
+    "category": "ceremony",
+    "summary": "The Islamic marriage contract ceremony in which the bride's guardian and the groom make an offer and acceptance before witnesses.",
+    "what": "Akad nikah is the religious contract that makes a Muslim marriage official under Islamic law. It is usually separate from, and earlier than, the grand reception.",
+    "how": "A wali (the bride's guardian) or their representative states the offer (ijab), and the groom replies with the acceptance (qabul). The couple's consent, two witnesses and the mahr (marriage gift) are required. The ceremony may be at a mosque, a religious office or the bride's home, and is often followed by prayers and photo sessions in traditional dress.",
+    "why": "The contract protects the bride's rights and makes the union public and accountable. The mahr is not a payment for the bride but a gift that becomes her own property, giving her independence and security.",
+    "guestTip": "Dress modestly with covered shoulders and knees, remain quiet during the contract and avoid walking in front of anyone who is praying.",
+    "dos": [
+      "Dress modestly and remove your shoes if you enter a mosque.",
+      "Offer congratulations and prayers after the contract is signed."
+    ],
+    "donts": [
+      "Don't make noise during the ijab and qabul or the prayers.",
+      "Don't ask the couple about the amount of the mahr."
+    ],
+    "related": ["bersanding", "henna_night", "betel_and_areca"]
+  },
+  {
+    "id": "rod_nam_dam_hua",
+    "name": "Rod Nam Dam Hua",
+    "altName": "Water Blessing",
+    "region": "southeast-asia",
+    "origin": "Thailand",
+    "category": "ceremony",
+    "summary": "A Thai wedding blessing in which elders pour scented water over the couple's hands and give their good wishes.",
+    "what": "Rod nam dam hua is a Thai water-blessing rite, often part of a traditional wedding. Elders and guests pour lustral or scented water gently from a small bowl over the couple's hands.",
+    "how": "The couple sit side by side with their hands joined, palms up, on a ceremonial tray. Elders take turns pouring water from a conch shell or bowl while whispering blessings. In some weddings a thread is tied around the wrists, and a white thread may connect the couple's heads or hands. Guests are often invited to pour a little water too.",
+    "why": "Water is a symbol of purity and cleansing. The pouring is a blessing for a fresh start and a cool, peaceful marriage, while the elders' words pass on wisdom to the new family.",
+    "guestTip": "If invited to pour, use a little water at a time and say a short blessing; don't soak the couple's clothes.",
+    "dos": [
+      "Pour gently and share a short blessing in your own words.",
+      "Keep the tray and the couple's hands steady."
+    ],
+    "donts": [
+      "Don't pour large amounts or splash the couple.",
+      "Don't touch the threaded wrists or the flowers on the tray unless asked."
+    ],
+    "related": ["betel_and_areca", "bersanding", "lei_exchange"]
+  },
+  {
+    "id": "betel_and_areca",
+    "name": "Betel and Areca",
+    "altName": "Trầu cau",
+    "region": "southeast-asia",
+    "origin": "Vietnam",
+    "category": "pre-wedding",
+    "summary": "Trays of betel leaves and areca nuts presented between families — an ancient Vietnamese symbol of love and marriage.",
+    "what": "Betel leaves and areca nuts (trầu cau) are traditionally offered together on round and square trays. The pairing is central to Vietnamese engagement and wedding gifts, and a single tray is often set on the ancestors' altar.",
+    "how": "The groom's family brings trays covered in red cloth, containing betel, areca, tea, cakes, fruit and sometimes jewellery, to the bride's home. The bride's family receives them and the offerings are placed on the altar. The story of the betel tree and limestone — a tale of two brothers and a wife whose devotion turned them into the leaf, nut and lime — explains why the three are chewed together.",
+    "why": "The leaf, nut and lime transform only when combined, so the tray is a picture of marriage: two people and their families made whole together. The round tray and square tray also recall the sky and the earth, a complete harmony.",
+    "guestTip": "Accept tray gifts with both hands, and if you are offered a betel quid, a small chew is polite even if you don't finish it.",
+    "dos": [
+      "Carry trays with both hands and follow the family's order of presentation.",
+      "Dress respectfully and offer a gift or envelope to the couple."
+    ],
+    "donts": [
+      "Don't open covered trays before the family does.",
+      "Don't photograph the ancestors' altar without asking."
+    ],
+    "related": ["akad_nikah", "rod_nam_dam_hua", "pamamanhikan"]
+  },
+  {
+    "id": "bersanding",
+    "name": "Bersanding",
+    "altName": "Seated in State",
+    "region": "southeast-asia",
+    "origin": "Malaysia · Brunei · Singapore",
+    "category": "ceremony",
+    "summary": "The Malay wedding climax when the couple are seated side by side like royalty, blessed with water, drums and a communal feast.",
+    "what": "Bersanding ('side by side') is the moment a Malay bride and groom are seated together on the pelamin, a decorated dais, in front of their families and guests. It is often the centrepiece of the day.",
+    "how": "The couple, dressed in elaborate matching songket or baju and sometimes in several outfits, are led to the dais. Elders sprinkle rose water and scented rice on their palms (merenjis) while kompang drummers play. Guests come up to congratulate them and receive a bunga telur (decorated 'flower egg') as a favour, and a feast is served afterward.",
+    "why": "Being seated together in public is the formal presentation of the couple to the community. The blessing of water, the drums and the gifts all ask for prosperity, fertility and a harmonious marriage.",
+    "guestTip": "Dress modestly and smartly; when you go up to the dais, greet the couple briefly and accept the bunga telur offered to you.",
+    "dos": [
+      "Wear modest, festive clothes; batik or songket is a lovely choice if you have it.",
+      "Keep your blessing on the dais short so others can have their turn."
+    ],
+    "donts": [
+      "Don't touch the couple's elaborate headpieces or clothing.",
+      "Don't take a bunga telur before one is offered to you."
+    ],
+    "related": ["akad_nikah", "henna_night", "rod_nam_dam_hua"]
+  },
+  {
+    "id": "pamamanhikan",
+    "name": "Pamamanhikan",
+    "altName": "Asking for the Bride's Hand",
+    "region": "southeast-asia",
+    "origin": "Philippines",
+    "category": "pre-wedding",
+    "summary": "A Filipino custom in which the groom's family formally visits the bride's family to ask for her hand and share a meal.",
+    "what": "Pamamanhikan is a traditional Filipino courtship and engagement practice. The groom and his parents visit the bride's family at home, bringing food and gifts, to ask formally for the bride's hand in marriage.",
+    "how": "The groom's family arrives with dishes or ingredients for a shared meal. The bride's parents welcome them, and the two families talk over food. In traditional setups the groom may help cook or serve. The elders discuss the couple's plans, offer advice and give their blessing; the visit often ends with the engagement made official (in modern times, sometimes with a ring).",
+    "why": "The visit is about respect and the joining of two families, not just two people. Asking for a blessing openly means the marriage starts with the goodwill of both sides.",
+    "guestTip": "Only close family usually attends the pamamanhikan, so confirm your invitation; bring a dish or a small gift if the host suggests it.",
+    "dos": [
+      "Bring food or a gift as a token of respect.",
+      "Help with serving or clearing if the host invites you to."
+    ],
+    "donts": [
+      "Don't discuss wedding budgets or plans with the elders unless you are family.",
+      "Don't skip the meal — sharing food is the heart of the visit."
+    ],
+    "related": ["betel_and_areca", "akad_nikah", "bersanding"]
+  }
+]

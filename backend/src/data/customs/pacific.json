@@ -1,0 +1,112 @@
+[
+  {
+    "id": "lei_exchange",
+    "name": "Lei Exchange",
+    "altName": "Exchanging Leis",
+    "region": "pacific",
+    "origin": "Hawaiʻi",
+    "category": "symbols",
+    "summary": "The bride and groom exchange flower garlands — often maile and pikake — as a symbol of love and aloha.",
+    "what": "A lei is a garland of flowers, leaves, shells or kukui nuts worn around the neck. At a Hawaiian wedding, the couple exchange leis, and families and guests may also give them.",
+    "how": "The groom often wears a maile lei (a fragrant green vine) and the bride a white flower lei such as pikake or tuberose. During the ceremony or reception, the couple exchange leis and may entwine two leis together to symbolise their union. Guests are greeted with leis at the door or given them at the reception.",
+    "why": "The lei is a gift of aloha — love, greeting and honour. Exchanging and intertwining garlands says that the couple's lives are now bound, and the fragrance is a blessing that lingers.",
+    "guestTip": "Wear aloha attire, accept any lei offered with both hands, and don't remove it in front of the giver.",
+    "dos": [
+      "Accept a lei with both hands and keep it on during the celebration.",
+      "Wear a bright aloha shirt or a light dress that suits the islands."
+    ],
+    "donts": [
+      "Don't refuse a lei or take it off in front of the person who gave it.",
+      "Don't touch the couple's leis or the maile vine during the ceremony."
+    ],
+    "related": ["koloa", "yaqona", "powhiri"]
+  },
+  {
+    "id": "yaqona",
+    "name": "Yaqona",
+    "altName": "Kava Ceremony",
+    "region": "pacific",
+    "origin": "Fiji",
+    "category": "ceremony",
+    "summary": "The Fijian kava ceremony, in which a drink from the pepper root is served to guests to open a gathering and show respect.",
+    "what": "Yaqona is the Fijian name for kava, a drink made from the pounded root of the pepper plant. A yaqona ceremony at a Fijian wedding or gathering formally welcomes guests and honours the couple's families.",
+    "how": "The root is pounded and mixed with water in a large tanoa bowl, strained and served in a bilo — a half-coconut shell cup — passed round in order of rank. Speakers make short speeches, and the bowl is presented to the guest of honour first. At a traditional wedding, tabua (a polished sperm whale tooth) and mats may also be presented, and guests clap and say 'Bula' before drinking.",
+    "why": "Yaqona is a sign of respect, peace and hospitality. Sharing the bowl binds the guests to the family and asks for a blessing on the couple; the ceremonial clapping and speech give the occasion dignity.",
+    "guestTip": "Accept the bowl with both hands, say 'Bula' before drinking, and clap once after you have drunk; a small sip is fine if the bowl is large.",
+    "dos": [
+      "Sit cross-legged and quietly while the yaqona is prepared and served.",
+      "Accept the bowl with both hands and say 'Bula' before you drink."
+    ],
+    "donts": [
+      "Don't step over the tanoa bowl or the yaqona roots.",
+      "Don't drink noisily or turn your back to the bowl while drinking."
+    ],
+    "related": ["koloa", "lei_exchange", "earth_oven_feast"]
+  },
+  {
+    "id": "koloa",
+    "name": "Koloa",
+    "altName": "Tongan Treasures",
+    "region": "pacific",
+    "origin": "Tonga",
+    "category": "symbols",
+    "summary": "Fine woven mats, ngatu barkcloth and other treasured textiles given and displayed at Tongan weddings to honour the couple.",
+    "what": "Koloa is the Tongan word for valuables such as finely woven pandanus mats, ngatu (decorated barkcloth), baskets and plaited fans. They are central to Tongan weddings and other life events.",
+    "how": "The bride's family and relatives prepare and display koloa at the wedding, spreading mats and ngatu in layers and presenting them with speeches, food and sometimes kava. The groom's family also gives gifts (such as a feast, yams or ngatu) in return. The koloa are counted and displayed for the community to see, and they pass between families as lasting bonds.",
+    "why": "Koloa are not just objects — they are relationships. Each mat and cloth may have been made or given by a relative, and passing them on at a wedding ties the two families together across generations.",
+    "guestTip": "Dress modestly and smartly, and don't step over or touch the displayed mats and ngatu; admire them from the side.",
+    "dos": [
+      "Wear modest, formal clothes, and a taʻovala if one is offered or expected.",
+      "Admire the koloa from the edge and follow the family's seating instructions."
+    ],
+    "donts": [
+      "Don't step over or walk across the displayed mats and cloth.",
+      "Don't handle the koloa unless a family member invites you to."
+    ],
+    "related": ["yaqona", "earth_oven_feast", "lei_exchange"]
+  },
+  {
+    "id": "powhiri",
+    "name": "Pōwhiri",
+    "altName": "Māori Formal Welcome",
+    "region": "pacific",
+    "origin": "Aotearoa New Zealand · Māori",
+    "category": "ceremony",
+    "summary": "A formal Māori welcome — call, speeches, songs and hongi — often used when guests arrive for a wedding on a marae.",
+    "what": "A pōwhiri is a formal welcome onto a marae (meeting ground) by the tangata whenua (people of the land). At a Māori wedding held on a marae, the couple's guests are welcomed in this way before the ceremony.",
+    "how": "A woman from the host side calls the visitors on with a karanga (a high, wailing call). The visitors walk on together, with the women in front. Speeches (whaikōrero) follow, with waiata (songs) in support, and then the visitors and hosts greet each other with the hongi — pressing noses and foreheads together, sharing the breath of life. A meal and further celebration usually follow.",
+    "why": "The pōwhiri removes the tapu (sacredness) of the visitors and makes them one with the hosts. The hongi shares the breath of life and turns guests into family, an apt way to begin a marriage.",
+    "guestTip": "Wait for the karanga before walking on, enter with the women in front, and join the hongi when your turn comes; it's gentler than a handshake.",
+    "dos": [
+      "Wait for the call and walk on as a group, women leading.",
+      "Remove your shoes if you enter a wharenui (meeting house)."
+    ],
+    "donts": [
+      "Don't walk onto the marae before the karanga is finished.",
+      "Don't eat or chew gum during the speeches and greeting."
+    ],
+    "related": ["lei_exchange", "yaqona", "koloa"]
+  },
+  {
+    "id": "earth_oven_feast",
+    "name": "Earth-Oven Feast",
+    "altName": "Umu · Lovo · Hāngī",
+    "region": "pacific",
+    "origin": "Samoa · Tonga · Fiji · Aotearoa New Zealand · Cook Islands",
+    "category": "feast-music",
+    "summary": "A feast cooked in an earth oven — food wrapped in leaves and steamed over hot stones — shared after the wedding ceremony.",
+    "what": "Across the Pacific, food for weddings and other big gatherings is cooked in a pit oven lined with heated stones. It is called umu in Sāmoa, lovo in Fiji, hāngī in Aotearoa and umu or ‘umu in Tonga and the Cook Islands.",
+    "how": "A pit is dug and filled with stones heated over a fire. Meat (often pork, chicken or lamb), fish, taro, kumara (sweet potato), breadfruit and palusami (coconut cream wrapped in taro leaves) are wrapped in banana or taro leaves and layered over the stones. The oven is covered with leaves, mats and earth and left to steam for hours. It is opened for the wedding feast, often after a blessing and speeches, and served with music and dancing.",
+    "why": "The earth oven is a communal effort: many hands prepare and cook the food, and the feast honours the guests. Sharing food from the land is a way of giving thanks and celebrating the couple's place in the community.",
+    "guestTip": "Wait for the blessing or for the hosts to invite you to eat, and try a little of what is offered — the food is the heart of the feast.",
+    "dos": [
+      "Wait to be invited to eat, especially if a blessing is said.",
+      "Try small portions of several dishes and thank your hosts."
+    ],
+    "donts": [
+      "Don't step over the food, the mats or the oven covering.",
+      "Don't serve yourself before the elders and the couple are served."
+    ],
+    "related": ["yaqona", "koloa", "lei_exchange"]
+  }
+]

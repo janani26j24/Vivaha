@@ -1,0 +1,112 @@
+[
+  {
+    "id": "henna_night",
+    "name": "Henna Night",
+    "altName": "Laylat al-Hinna",
+    "region": "middle-east-north-africa",
+    "origin": "Morocco · Algeria · Tunisia · Türkiye · Egypt · Levant",
+    "category": "pre-wedding",
+    "summary": "A women's evening of henna, songs and blessings on the eve of the wedding, celebrated across North Africa and the Middle East.",
+    "what": "Henna night is held shortly before the wedding. The bride's hands and feet are decorated with henna, and her female relatives and friends gather for music, sweets and blessings.",
+    "how": "In Türkiye the kına gecesi features a red veil and folk songs as the groom's family arrives with henna and trays of sweets. In Morocco and Algeria the negafa dresses the bride, and the henna is applied to the bride's hands while songs call for the groom to come. The evening is often for women only; in some families the groom has his own henna gathering.",
+    "why": "Henna is believed to bring blessing, luck and beauty. The songs and blessings prepare the bride for her new life and give her friends a chance to celebrate with her one last time.",
+    "guestTip": "Dress modestly and festively; if you photograph, ask the family first — many women prefer not to appear on camera.",
+    "dos": [
+      "Join the songs and ululations if you feel welcome to.",
+      "Bring a small gift or sweets for the bride."
+    ],
+    "donts": [
+      "Don't photograph women or children without permission.",
+      "Don't touch the bride's henna before it has dried and set."
+    ],
+    "related": ["aqd_kitab", "sofreh_aghd", "taki_toreni"]
+  },
+  {
+    "id": "aqd_kitab",
+    "name": "Aqd al-Kitab",
+    "altName": "The Marriage Contract",
+    "region": "middle-east-north-africa",
+    "origin": "Egypt · Levant · Gulf · wider Arab world",
+    "category": "ceremony",
+    "summary": "The signing of the Islamic marriage contract before witnesses, which may happen before or alongside the wedding party.",
+    "what": "Aqd al-kitab is the legal and religious contract of marriage. The bride and groom, their representatives (walis), two witnesses and often a sheikh or qadi take part in the ceremony.",
+    "how": "The sheikh reads the terms, including the mahr (a gift from the groom to the bride). The bride and groom state their consent, the contract is signed and prayers are said. Many couples have a henna night later and a larger reception after. In some countries the religious contract is followed by a civil marriage registration.",
+    "why": "The contract makes the marriage public and gives each partner rights and responsibilities under religious law. The mahr belongs to the bride, giving her security, while the witnesses hold the couple accountable to their promises.",
+    "guestTip": "Dress modestly and follow any separate seating; remain quiet during the contract reading and prayers.",
+    "dos": [
+      "Bring a gift or envelope for the couple.",
+      "Congratulate the families after the contract is signed."
+    ],
+    "donts": [
+      "Don't interrupt the sheikh or ask about the mahr amount in front of others.",
+      "Don't take photographs during prayers unless the family allows it."
+    ],
+    "related": ["henna_night", "zaffa", "taki_toreni"]
+  },
+  {
+    "id": "zaffa",
+    "name": "Zaffa",
+    "altName": "Wedding Procession",
+    "region": "middle-east-north-africa",
+    "origin": "Egypt · wider Arab world",
+    "category": "feast-music",
+    "summary": "A loud, festive procession with drums, dancers and songs that escorts the couple into their wedding celebration.",
+    "what": "A zaffa is a celebratory entrance, most famously in Egypt. It traditionally leads the groom to the bride and then escorts the couple into the reception hall.",
+    "how": "Zaffa groups bring mizmar (oboe) players, tabl baladi drummers and sometimes dancers carrying candelabra or swords. The groom's family processes with the musicians, then the couple together. Friends ululate and clap, and the couple may be led in a dance before taking their seats.",
+    "why": "The zaffa announces the marriage to everyone around and turns the couple's joy into shared noise and movement. Music is a blessing and a celebration of the new union.",
+    "guestTip": "Clap, ululate and dance if you're invited to, but keep the aisle clear when the couple enters.",
+    "dos": [
+      "Join the clapping and ululating when the drums begin.",
+      "Keep aisles and doorways clear for the procession."
+    ],
+    "donts": [
+      "Don't stand in the couple's path or ask for selfies mid-procession.",
+      "Don't photograph the hired dancers without asking."
+    ],
+    "related": ["aqd_kitab", "henna_night", "taki_toreni"]
+  },
+  {
+    "id": "sofreh_aghd",
+    "name": "Sofreh-ye Aghd",
+    "altName": "Wedding Spread",
+    "region": "middle-east-north-africa",
+    "origin": "Iran",
+    "category": "symbols",
+    "summary": "An Iranian wedding spread of symbolic objects — mirror, candles, honey, greenery — laid out to bless the couple.",
+    "what": "Sofreh-ye aghd is an elaborate arrangement placed on a cloth on the floor for the ceremony. Each item carries a symbolic wish for the marriage.",
+    "how": "The sofreh typically includes a mirror, candles, honey, greenery, gold coins, eggs, bread, rose water, a needle and thread, and a book of poetry or scripture. A white cloth may be held over the couple's heads while they look at each other in the mirror, and they may share a taste of honey. An elder performs the ceremony and offers prayers for the couple.",
+    "why": "The mirror and candles light the couple's future; honey stands for sweetness; greenery for life; coins for prosperity; eggs for fertility; thread and needle for family bonds; and bread for sustenance. Together the spread is a visual prayer for the marriage.",
+    "guestTip": "Admire the spread from the edge and don't touch or step over the sofreh or the mirror; wait for the family to invite you closer.",
+    "dos": [
+      "Take photos from a respectful distance and admire the arrangement.",
+      "Offer your congratulations after the ceremony."
+    ],
+    "donts": [
+      "Don't touch, rearrange or step over the sofreh items.",
+      "Don't photograph the mirror close-up while the couple is using it."
+    ],
+    "related": ["henna_night", "aqd_kitab", "zaffa"]
+  },
+  {
+    "id": "taki_toreni",
+    "name": "Takı Töreni",
+    "altName": "Jewelry Ceremony",
+    "region": "middle-east-north-africa",
+    "origin": "Türkiye",
+    "category": "post-wedding",
+    "summary": "A Turkish wedding tradition in which guests pin gold coins and notes to the couple's ribbon sash as gifts for their future.",
+    "what": "Takı töreni ('jewelry ceremony') is a much-loved part of a Turkish wedding. Friends and relatives dress the couple with a red ribbon or sash and fasten gold coins, banknotes or jewellery to it.",
+    "how": "After the ceremony, the couple stand side by side with sashes pinned across their chests. Guests queue to pin coins or folded notes with safety pins, often kissing cheeks and offering a wish. Close relatives may give gold coins or bracelets. The gifts become a savings pot for the couple's new home.",
+    "why": "Gold is a traditional store of value in Türkiye, so the gifts are practical help for a new household. Pinning it on publicly is also a way to wish the couple wealth and prosperity.",
+    "guestTip": "If you are invited to the takı töreni, bring a gold coin or a folded banknote to pin on the couple's sash.",
+    "dos": [
+      "Bring a coin or note to pin on the sash, and offer a short blessing.",
+      "Wait your turn in the queue and greet the couple warmly."
+    ],
+    "donts": [
+      "Don't push ahead or pin notes directly onto the couple's clothes instead of the sash.",
+      "Don't make a show of how much you are giving."
+    ],
+    "related": ["aqd_kitab", "zaffa", "henna_night"]
+  }
+]

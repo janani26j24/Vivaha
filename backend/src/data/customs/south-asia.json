@@ -1,0 +1,112 @@
+[
+  {
+    "id": "mehndi",
+    "name": "Mehndi",
+    "altName": "Henna Night",
+    "region": "south-asia",
+    "origin": "India · Pakistan · Bangladesh · Nepal",
+    "category": "pre-wedding",
+    "summary": "A joyful night before the wedding when the bride's hands and feet are decorated with henna and both families celebrate together.",
+    "what": "Mehndi is a temporary body art made from the powdered leaves of the henna plant. At a wedding it is applied in intricate patterns to the bride's hands, wrists, arms and feet, and often to guests as well.",
+    "how": "The bride's family hosts a gathering, usually at home, with music, dancing, sweets and plenty of henna cones. In some families the groom's initials are hidden in the bride's pattern for him to find on the wedding night, and a little henna is sent to the groom as a symbol of the bond.",
+    "why": "Henna stands for good fortune, joy and blessing. Many believe the darker the stain develops, the deeper the love and luck in the marriage — and the longer the henna lasts, the longer the couple's happiness.",
+    "guestTip": "Wear clothes that can handle a stray henna smudge, join the dancing if you like, and bring a small gift or blessing for the bride.",
+    "dos": [
+      "Wear comfortable, colourful clothes you don't mind staining.",
+      "Let an artist or relative apply henna to your palm as a blessing."
+    ],
+    "donts": [
+      "Don't touch the bride's hands while the henna is still drying.",
+      "Don't wear your best light-coloured outfit near the henna cones."
+    ],
+    "related": ["baraat", "saptapadi", "mangalsutra"]
+  },
+  {
+    "id": "baraat",
+    "name": "Baraat",
+    "altName": "Groom's Procession",
+    "region": "south-asia",
+    "origin": "India · Pakistan · Nepal",
+    "category": "pre-wedding",
+    "summary": "The groom's noisy, joyful procession to the wedding venue, with music, dancing and his family and friends.",
+    "what": "A baraat is the moment the groom travels to the wedding with his entourage. Depending on the family, he may arrive on a decorated horse, in a car, or on foot, surrounded by drummers and dancing relatives.",
+    "how": "The procession gathers at the groom's home or a nearby spot and moves toward the venue, often with a dhol drummer, brass band or DJ. At the entrance the bride's family welcomes them and an elder may perform an aarti with a lamp. The groom then proceeds to the ceremony.",
+    "why": "The baraat announces the groom's arrival publicly and turns a private agreement into a community celebration. It is also a moment of hospitality: the welcome of the groom's party by the bride's family sets the tone for the union of two families.",
+    "guestTip": "Join the dancing behind the groom's party, keep the road open for the procession, and respect the drummers' space.",
+    "dos": [
+      "Dance, clap and enjoy the music if you're invited to walk along.",
+      "Keep your camera and belongings close in the crowd."
+    ],
+    "donts": [
+      "Don't step in front of the groom's horse, car or the drummers.",
+      "Don't block the entrance when the bride's family comes to welcome the party."
+    ],
+    "related": ["mehndi", "saptapadi", "vidaai"]
+  },
+  {
+    "id": "saptapadi",
+    "name": "Saptapadi",
+    "altName": "Seven Steps",
+    "region": "south-asia",
+    "origin": "India · Nepal",
+    "category": "ceremony",
+    "summary": "The seven steps a Hindu bride and groom take together around the sacred fire, each one sealing a lifelong vow.",
+    "what": "Saptapadi is one of the central rites of a Hindu wedding. The couple walk seven steps clockwise around the agni (sacred fire), pausing on each step to make a promise about their marriage.",
+    "how": "After the kanyadaan and the tying of the mangalsutra, the groom leads the bride by her hand or the edge of her sari. For each step a vow is recited — often about nourishment, strength, prosperity, happiness, children, the seasons and friendship. The seventh step completes the marriage under Hindu law, and the couple then seek blessings from elders.",
+    "why": "The vows turn a public celebration into a shared commitment. Walking each step together is a reminder that a marriage is made by moving forward side by side, with fire as the witness to each promise.",
+    "guestTip": "Listen quietly during the vows and avoid flash photography; wait until the couple has finished before approaching for blessings.",
+    "dos": [
+      "Sit quietly and follow the priest's cues during the seven steps.",
+      "Offer blessings and gifts after the ritual is complete."
+    ],
+    "donts": [
+      "Don't walk between the couple and the fire during the vows.",
+      "Don't use a flash or call out during the recitation of vows."
+    ],
+    "related": ["mehndi", "mangalsutra", "vidaai"]
+  },
+  {
+    "id": "mangalsutra",
+    "name": "Mangalsutra",
+    "altName": "Sacred Necklace",
+    "region": "south-asia",
+    "origin": "India",
+    "category": "attire",
+    "summary": "A necklace of black beads and gold, tied by the groom, that many Hindu married women wear as a sign of their marriage.",
+    "what": "The mangalsutra is a pendant on a chain of small black beads and gold. In many Hindu communities the groom ties it around the bride's neck during the ceremony, often while a mantra is recited.",
+    "how": "The groom's family often has the necklace made from gold and black beads, sometimes using gold from both families. In Maharashtra, Karnataka and parts of north India it is tied during the wedding itself; in some traditions the bride receives it as a gift. Married women are often buried with it, and widows may stop wearing it.",
+    "why": "The black beads are believed to protect the marriage, while gold represents prosperity. Wearing the mangalsutra is a daily, visible reminder of the vows — a private symbol that is also a public sign of belonging.",
+    "guestTip": "Compliment the couple rather than handling the necklace, which is a personal and sacred object.",
+    "dos": [
+      "Admire the necklace and offer blessings to the couple.",
+      "Ask the family about its meaning if you're curious — most are happy to explain."
+    ],
+    "donts": [
+      "Don't touch a married woman's mangalsutra without permission.",
+      "Don't call it 'jewellery' or ask its price in front of others."
+    ],
+    "related": ["saptapadi", "mehndi", "vidaai"]
+  },
+  {
+    "id": "vidaai",
+    "name": "Vidaai",
+    "altName": "Farewell",
+    "region": "south-asia",
+    "origin": "India · Nepal · Bangladesh",
+    "category": "post-wedding",
+    "summary": "The emotional farewell when the bride leaves her parents' home to begin life with her new family.",
+    "what": "Vidaai, or bidai, is the moment at the end of an Indian wedding when the bride says goodbye to her parents and childhood home. It is usually the most tearful part of the celebrations.",
+    "how": "The bride and groom are seen off at the door by her parents and relatives. In many families the mother or sisters sprinkle rice or coins, and the bride may be given a coconut and a small farewell meal. She may throw a handful of rice over her shoulder to thank her ancestors, and the couple then leave for the groom's home, where a warm welcome (griha pravesh) awaits.",
+    "why": "Vidaai honours the bride's family and the life she is leaving. Its tears are not only sad: they acknowledge the love that raised her and the promise that she will always belong to both families.",
+    "guestTip": "Give the family space and quiet sympathy at this moment; avoid loud music or jokes until the couple has left.",
+    "dos": [
+      "Stand with the family as they say goodbye and offer gentle congratulations.",
+      "Help carry bags or gifts so the family can focus on the farewell."
+    ],
+    "donts": [
+      "Don't block the doorway or the car during the send-off.",
+      "Don't treat the tears as drama or film them for fun."
+    ],
+    "related": ["baraat", "saptapadi", "mehndi"]
+  }
+]

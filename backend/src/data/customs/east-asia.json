@@ -1,0 +1,112 @@
+[
+  {
+    "id": "chinese_tea_ceremony",
+    "name": "Chinese Tea Ceremony",
+    "altName": "Jing Cha",
+    "region": "east-asia",
+    "origin": "China · Taiwan · Chinese diaspora",
+    "category": "ceremony",
+    "summary": "The couple kneel and serve tea to their parents and new in-laws as a formal thank-you and welcome into the family.",
+    "what": "In a Chinese wedding, the tea ceremony is the moment the two families formally accept each other. The bride and groom offer cups of tea — often with lotus seeds and red dates — to their parents and grandparents.",
+    "how": "The couple usually kneel before each pair of elders and offer tea with both hands. The elders drink, then give red envelopes (hongbao) and gifts, often jewellery. The order varies: the groom's family is served first in many traditions, followed by the bride's. Modern ceremonies are often held at the family home or on a stage at the reception.",
+    "why": "Serving tea is a gesture of gratitude and respect for the parents who raised them. Accepting it marks the couple as part of the family, and the red envelopes and gifts are a blessing for the new household.",
+    "guestTip": "Stay seated and quiet while the family is served, and dress neatly — this is a formal family moment even at a relaxed wedding.",
+    "dos": [
+      "Keep phones away and watch quietly when the couple serves their parents.",
+      "Applaud warmly when the elders offer their blessings."
+    ],
+    "donts": [
+      "Don't walk in front of the kneeling couple or their parents.",
+      "Don't refuse tea or a red envelope if the family offers it to you with both hands."
+    ],
+    "related": ["door_games", "double_happiness", "pyebaek"]
+  },
+  {
+    "id": "door_games",
+    "name": "Door Games",
+    "altName": "Chuangmen",
+    "region": "east-asia",
+    "origin": "China · Singapore · Malaysia · Chinese diaspora",
+    "category": "pre-wedding",
+    "summary": "Playful challenges the bride's friends set for the groom and his groomsmen before they are allowed to see the bride.",
+    "what": "Door games take place on the wedding morning when the groom arrives to collect his bride. Her friends and sisters guard the door and demand that he prove his devotion through games, riddles and declarations of love.",
+    "how": "The groom's party may have to sing, do push-ups, eat strange foods or answer questions about the bride. Each challenge is often topped up with a red envelope, and the games end when the bride — or her friends — are satisfied. The couple then serve tea to the bride's parents before leaving.",
+    "why": "The games are a light-hearted test of the groom's commitment and a way for the bride's friends to celebrate and protect her. The laughter breaks the tension of a formal day and brings the two families together.",
+    "guestTip": "Cheer the groom on, but stay out of the doorway and let the bride's friends run the games.",
+    "dos": [
+      "Laugh and cheer — the games are meant to be fun, not a real obstacle.",
+      "Offer to film the fun for the couple, after checking they're happy to be filmed."
+    ],
+    "donts": [
+      "Don't unlock the door or spoil the challenges.",
+      "Don't take sides if the games make the groom squirm; keep the mood kind."
+    ],
+    "related": ["chinese_tea_ceremony", "double_happiness", "san_san_kudo"]
+  },
+  {
+    "id": "double_happiness",
+    "name": "Double Happiness",
+    "altName": "Shuangxi",
+    "region": "east-asia",
+    "origin": "China · Chinese diaspora",
+    "category": "symbols",
+    "summary": "The red 囍 symbol — two 'joy' characters joined as one — that decorates Chinese weddings and gifts.",
+    "what": "Shuangxi literally means 'double happiness'. The character 囍 is made by pairing two copies of the character for joy (喜) side by side, and it appears on invitations, decorations, red envelopes and even wedding cars.",
+    "how": "Families decorate the home and venue with the symbol in red and gold: cut-paper, stickers, bedding, tea sets and lanterns. Guests often bring gifts in red or gold packaging, paired items and red envelopes so that the joy is shared and doubled.",
+    "why": "The joined characters mirror the joined lives of the couple: one happiness becomes two. Red is the colour of luck and celebration in Chinese culture, and the symbol is a wish for a harmonious marriage blessed with good fortune.",
+    "guestTip": "Give gifts in pairs or red envelopes, and skip white flowers, clocks and sharp objects.",
+    "dos": [
+      "Choose red or gold wrapping and give paired gifts when you can.",
+      "Wear a touch of red — it is welcome at Chinese weddings."
+    ],
+    "donts": [
+      "Don't give clocks, umbrellas, knives or white flowers as gifts.",
+      "Don't wear all-white or all-black, colours associated with mourning."
+    ],
+    "related": ["door_games", "chinese_tea_ceremony", "pyebaek"]
+  },
+  {
+    "id": "san_san_kudo",
+    "name": "San San Kudo",
+    "altName": "Three-Three-Nine",
+    "region": "east-asia",
+    "origin": "Japan",
+    "category": "ceremony",
+    "summary": "A shared sake ritual in which the bride and groom sip three times from three cups, sealing their bond.",
+    "what": "San san kudo (literally 'three-three-nine') is a traditional Japanese wedding rite. Three shallow lacquered cups are filled with sake, and the couple — along with both families — take turns sipping.",
+    "how": "The couple each takes three sips from the first cup, then from a second and a third, passing the cups between them. In many Shinto weddings the ceremony is arranged so that each person sips nine times in all. Sharing sake between the two families follows.",
+    "why": "Sharing the same cup binds two families together, just as the sake is shared. The repetition of three symbolises harmony among three: the couple and both families.",
+    "guestTip": "Dress formally for a Shinto ceremony and follow the family's lead; if sake is offered to you, sip rather than gulp.",
+    "dos": [
+      "Watch quietly during the sipping and bow slightly when the cups are passed.",
+      "Accept a cup if it is offered to you and take a small sip."
+    ],
+    "donts": [
+      "Don't pour sake for yourself — pour for others and let them pour for you.",
+      "Don't rush the ritual or pass the cup with one hand."
+    ],
+    "related": ["chinese_tea_ceremony", "double_happiness", "pyebaek"]
+  },
+  {
+    "id": "pyebaek",
+    "name": "Pyebaek",
+    "altName": "Post-wedding Bows",
+    "region": "east-asia",
+    "origin": "South Korea",
+    "category": "post-wedding",
+    "summary": "A Korean family ritual in which the newlyweds bow to the groom's parents, share food and catch dates and chestnuts.",
+    "what": "Pyebaek is a Korean post-wedding custom, often held just after the main ceremony. The couple wear traditional hanbok, bow deeply to the groom's family and share symbolic food and drink.",
+    "how": "The bride and groom make deep bows (jeol) to the groom's parents and relatives, who offer blessings and sometimes envelopes of money. The couple then toss dates and chestnuts toward the bride's outstretched cloth; the number she catches is playfully said to predict how many children they will have. They share tteok (rice cakes) and a cup of wine.",
+    "why": "Pyebaek formally introduces the bride to her new family and asks for their blessing. The game with dates and chestnuts is a wish for a full and joyful family life.",
+    "guestTip": "Dress smartly, stay seated while the family bows, and enjoy the playful counting without shouting out answers.",
+    "dos": [
+      "Dress neatly and watch the bows quietly.",
+      "Applaud and smile when the dates and chestnuts are tossed."
+    ],
+    "donts": [
+      "Don't stand directly in front of the couple during their bows.",
+      "Don't touch the food set out for the pyebaek table until it's offered."
+    ],
+    "related": ["chinese_tea_ceremony", "san_san_kudo", "double_happiness"]
+  }
+]

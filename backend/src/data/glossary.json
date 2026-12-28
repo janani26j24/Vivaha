@@ -1,0 +1,42 @@
+[
+  { "id": "mehndi", "term": "Mehndi", "meaning": "Henna paste used to decorate hands and feet; also the name of the pre-wedding henna night.", "region": "south-asia", "customId": "mehndi" },
+  { "id": "baraat", "term": "Baraat", "meaning": "The groom's celebratory procession to the ceremony, usually with music and dancing.", "region": "south-asia", "customId": "baraat" },
+  { "id": "saptapadi", "term": "Saptapadi", "meaning": "The 'seven steps' taken together around the sacred fire, each accompanied by a vow.", "region": "south-asia", "customId": "saptapadi" },
+  { "id": "mangalsutra", "term": "Mangalsutra", "meaning": "A necklace of black beads and gold tied by many Hindu grooms; worn by many married women as a sign of marriage.", "region": "south-asia", "customId": "mangalsutra" },
+
+  { "id": "jing_cha", "term": "Jing cha", "meaning": "The Chinese tea ceremony in which the couple serve tea to their parents and new in-laws as a sign of respect and gratitude.", "region": "east-asia", "customId": "chinese_tea_ceremony" },
+  { "id": "hongbao", "term": "Hongbao", "meaning": "Red envelopes containing money, given for luck at weddings and Lunar New Year.", "region": "east-asia", "customId": "door_games" },
+  { "id": "shuangxi", "term": "Shuangxi (囍)", "meaning": "The 'double happiness' character, built from two 'joy' characters; a symbol of married joy.", "region": "east-asia", "customId": "double_happiness" },
+  { "id": "san_san_kudo", "term": "San san kudo", "meaning": "Literally 'three-three-nine': the shared sake ritual in which each person takes three sips from three cups.", "region": "east-asia", "customId": "san_san_kudo" },
+  { "id": "pyebaek", "term": "Pyebaek", "meaning": "The Korean post-wedding rite in which the couple bow to the groom's family and share dates and chestnuts.", "region": "east-asia", "customId": "pyebaek" },
+
+  { "id": "akad_nikah", "term": "Akad nikah", "meaning": "The Islamic marriage contract ceremony, in which an offer (ijab) and acceptance (qabul) are witnessed.", "region": "southeast-asia", "customId": "akad_nikah" },
+  { "id": "mas_kawin", "term": "Mas kawin", "meaning": "The marriage gift (mahr) a groom gives his bride in Indonesia and Malaysia; it is hers alone.", "region": "southeast-asia", "customId": "akad_nikah" },
+  { "id": "bunga_telur", "term": "Bunga telur", "meaning": "Decorated 'flower eggs' given to guests as favours at Malay weddings.", "region": "southeast-asia", "customId": "bersanding" },
+  { "id": "trau_cau", "term": "Trầu cau", "meaning": "Betel leaves and areca nut offered together on Vietnamese wedding trays, symbolising the couple.", "region": "southeast-asia", "customId": "betel_and_areca" },
+
+  { "id": "henna", "term": "Henna", "meaning": "A natural dye from the henna plant used to decorate hands; a symbol of joy and blessing.", "region": "middle-east-north-africa", "customId": "henna_night" },
+  { "id": "aqd", "term": "Aqd al-kitab", "meaning": "The marriage contract ceremony in which the couple consent before witnesses.", "region": "middle-east-north-africa", "customId": "aqd_kitab" },
+  { "id": "mahr", "term": "Mahr", "meaning": "A gift or sum the groom gives the bride as part of the marriage contract; it becomes her own property.", "region": "middle-east-north-africa", "customId": "aqd_kitab" },
+  { "id": "sofreh", "term": "Sofreh", "meaning": "A cloth spread with symbolic foods and objects for a ceremony; the sofreh-ye aghd is the Iranian wedding spread.", "region": "middle-east-north-africa", "customId": "sofreh_aghd" },
+  { "id": "taki", "term": "Takı", "meaning": "The Turkish jewelry ceremony in which guests pin gold coins and notes to the couple's ribbon sash.", "region": "middle-east-north-africa", "customId": "taki_toreni" },
+
+  { "id": "kola_nut", "term": "Kola nut", "meaning": "A caffeine-rich seed shared at many West African ceremonies as a sign of hospitality and blessing.", "region": "africa", "customId": "knocking_ceremony" },
+  { "id": "dobale", "term": "Dobale", "meaning": "Among the Yoruba, kneeling or prostrating to greet elders and show respect.", "region": "africa", "customId": "dobale" },
+  { "id": "kente", "term": "Kente", "meaning": "Handwoven cloth from Ghana, worn for important occasions; its patterns carry proverbs.", "region": "africa", "customId": "kente_cloth" },
+  { "id": "buna", "term": "Buna", "meaning": "Ethiopian coffee, served in a ceremony of three rounds: abol, tona and baraka.", "region": "africa", "customId": "buna" },
+
+  { "id": "polterabend", "term": "Polterabend", "meaning": "A German custom in which friends smash crockery before the wedding; the couple sweep up the shards together.", "region": "europe", "customId": "polterabend" },
+  { "id": "stefana", "term": "Stefana", "meaning": "Matching crowns used in Greek Orthodox weddings, tied together to symbolise unity.", "region": "europe", "customId": "stefana" },
+  { "id": "confetti", "term": "Confetti", "meaning": "In Italy, sugared almonds given to guests in odd numbers, traditionally five for health, wealth, fertility, long life and happiness.", "region": "europe", "customId": "confetti_almonds" },
+  { "id": "handfasting", "term": "Handfasting", "meaning": "An old Celtic practice of tying a couple's hands with cord or ribbon; revived in many modern and interfaith weddings.", "region": "europe", "customId": "handfasting" },
+
+  { "id": "arras", "term": "Arras", "meaning": "Thirteen coins given by the groom and blessed during the ceremony, a sign of shared support.", "region": "americas-caribbean", "customId": "las_arras" },
+  { "id": "lazo", "term": "Lazo", "meaning": "A large loop or rosary placed around the couple's shoulders in a figure eight, signifying unity.", "region": "americas-caribbean", "customId": "el_lazo" },
+  { "id": "black_cake", "term": "Black cake", "meaning": "A dark Caribbean fruitcake made with rum-soaked dried fruit, served at weddings and Christmas.", "region": "americas-caribbean", "customId": "black_cake" },
+
+  { "id": "lei", "term": "Lei", "meaning": "A garland of flowers, leaves or shells given as a sign of aloha and celebration.", "region": "pacific", "customId": "lei_exchange" },
+  { "id": "yaqona", "term": "Yaqona", "meaning": "The Fijian name for kava, a drink made from the pounded root of the pepper plant, shared ceremonially.", "region": "pacific", "customId": "yaqona" },
+  { "id": "koloa", "term": "Koloa", "meaning": "Tongan fine mats, ngatu barkcloth and other treasured textiles given at weddings and funerals.", "region": "pacific", "customId": "koloa" },
+  { "id": "hongi", "term": "Hongi", "meaning": "A Māori greeting in which two people press noses and foreheads together, sharing the breath of life.", "region": "pacific", "customId": "powhiri" }
+]

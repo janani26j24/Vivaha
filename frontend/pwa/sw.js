@@ -1,5 +1,8 @@
-const CACHE = 'vivaha-shell-v1';
-const CORE_ASSETS = [
+const VERSION = 'v2';
+const SHELL_CACHE = `ritualatlas-shell-${VERSION}`;
+const RUNTIME_CACHE = `ritualatlas-runtime-${VERSION}`;
+
+const SHELL_ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
@@ -8,83 +11,88 @@ const CORE_ASSETS = [
   '/icons/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
+  '/icons/pattern-rosette.svg',
+  '/icons/pattern-rosette-dark.svg',
 ];
-const WARM_API = ['/api/customs', '/api/meta', '/api/quiz/bank'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    await cache.addAll(CORE_ASSETS);
-    await Promise.allSettled(WARM_API.map((url) => cache.add(url)));
-    await self.skipWaiting();
-  })());
+  event.waitUntil(
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => key.startsWith('vivaha-') && key !== CACHE).map((key) => caches.delete(key)));
-    await self.clients.claim();
-  })());
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith('ritualatlas-') && key !== SHELL_CACHE && key !== RUNTIME_CACHE)
+            .map((key) => caches.delete(key)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  );
 });
-
-async function networkFirst(request, fallbackUrl) {
-  const cache = await caches.open(CACHE);
-  try {
-    const response = await fetch(request);
-    if (response && response.ok) await cache.put(fallbackUrl ?? request, response.clone());
-    return response;
-  } catch {
-    const cached = await cache.match(fallbackUrl ?? request);
-    if (cached) return cached;
-    if (request.url.includes('/api/')) {
-      return new Response(JSON.stringify({ error: 'You are offline and this data is not cached yet.' }), {
-        status: 503,
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      });
-    }
-    return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-  }
-}
-
-async function cacheFirst(request) {
-  const cache = await caches.open(CACHE);
-  const cached = await cache.match(request);
-  if (cached) {
-    fetch(request)
-      .then((response) => {
-        if (response && response.ok) cache.put(request, response.clone());
-      })
-      .catch(() => {});
-    return cached;
-  }
-  try {
-    const response = await fetch(request);
-    if (response && response.ok) await cache.put(request, response.clone());
-    return response;
-  } catch {
-    return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-  }
-}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.startsWith('/api/')) {
-    event.respondWith(networkFirst(request));
-    return;
-  }
-
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirst(request, '/index.html').catch(async () => {
-      const cache = await caches.open(CACHE);
-      return (await cache.match('/index.html')) ?? (await cache.match('/')) ?? Response.error();
-    }));
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy));
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match('/index.html')) || (await caches.match('/')) || Response.error()),
+    );
     return;
   }
 
-  event.respondWith(cacheFirst(request));
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          return new Response(JSON.stringify({ error: 'You are offline and this content is not cached.' }), {
+            status: 503,
+            headers: { 'content-type': 'application/json; charset=utf-8' },
+          });
+        }),
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      });
+    }),
+  );
 });

@@ -1,167 +1,184 @@
-# Vivaha — Wedding Customs
+# RitualAtlas
 
-**Vivaha** (Sanskrit for "marriage") is a learning app for wedding customs, rituals and etiquette from cultures around the world. It is made for couples planning a wedding, guests preparing to attend one, students, and anyone curious about how different communities celebrate marriage.
+An offline-first learning app for wedding customs, symbols and guest etiquette around the world.
+Explore 40 rituals from 8 regions, follow 8 guided journeys, practise with flashcard decks and keep
+your progress on your own device.
 
-The project is split into a `frontend/` and a `backend/`, with screenshots and root scripts at the top level:
+Zero build step, zero runtime dependencies: a small Node.js HTTP server serves the API and a vanilla
+HTML/CSS/JS progressive web app.
 
-```text
-Vivaha/
-  frontend/
-    pwa/        Installable offline-first web app (HTML, CSS, vanilla JS — no build step)
-    flutter/    Optional Flutter client for Android and web (requires the Flutter SDK)
-  backend/      Node.js + Express REST API, JSON progress store, static host for frontend/pwa/
-  assets/       Captured app screenshots in assets/screenshots/
-  package.json  Root scripts: start, dev, test, test:e2e, screenshots, export-data
-```
-
-| Part | Stack | Docs |
-|---|---|---|
-| `frontend/pwa/` + `backend/` | Node.js 20+ (tested on 26), Express 5, service worker + localStorage | this file, [`frontend/README.md`](frontend/README.md), [`backend/README.md`](backend/README.md) |
-| `frontend/flutter/` | Flutter 3.22+ / Dart 3.4+, `shared_preferences` | [`frontend/flutter/README.md`](frontend/flutter/README.md) |
-
----
+![RitualAtlas home](assets/screenshots/01-home.png)
 
 ## Features
 
-- **Learn** — daily "custom of the day", a continue-learning card, category shortcuts and a day streak.
-- **Explore** — search all 32 customs by title, culture, region or summary, with region and category filters.
-- **Custom detail** — meaning, how it is practiced, etiquette, related customs, bookmark and "mark as learned".
-- **Quiz** — pick a region or mix all regions, answer up to 5 questions, get an explanation after every answer, then review the round.
-- **Progress** — learned customs, bookmarks, day streak, best quiz score, recent attempts, saved customs and reset.
-- **Offline-first PWA** — installable, service-worker cached, progress in `localStorage`, theme (system / light / dark) remembered on the device.
-- **No login, no ads.** All 32 customs from 7 regions and 26 quiz questions work without an account.
-
-Screenshots: [`01-learn.png`](assets/screenshots/01-learn.png), [`02-explore.png`](assets/screenshots/02-explore.png), [`03-custom-detail.png`](assets/screenshots/03-custom-detail.png), [`04-quiz.png`](assets/screenshots/04-quiz.png), [`05-progress.png`](assets/screenshots/05-progress.png), [`06-mobile.png`](assets/screenshots/06-mobile.png).
-
----
+- **Atlas with three lenses** — search and filter 40 rituals (by region and category), browse 8 guest
+  etiquette guides (48 do/don't tips) and look up 33 glossary terms.
+- **Ritual handbooks** — every ritual has a plain-language guide (what it is, how it's done, why it
+  matters), guest tips, related rituals, a matching journey and key terms. Bookmark rituals or mark
+  them as learned.
+- **Guided journeys** — 8 ordered paths, one per region (4–5 steps each). Mark steps learned to
+  complete a journey.
+- **Practice cards** — four decks: *Smart mix* (needs-review first, then unseen, up to 12 cards),
+  *Needs review*, *Full atlas* and a single-card session started from any ritual page. Flip with
+  click/Space/Enter, grade with the buttons or `1` (Again) / `2` (Got it), and review a session summary.
+- **Progress dashboard** — learned/mastered counts, streak, earned badges, region breakdown, saved
+  rituals and session history. Progress is stored locally in `localStorage` and mirrored to the
+  server when online.
+- **Works offline** — a service worker pre-caches the app shell; the atlas payload and progress are
+  cached so the app keeps working without a network connection and syncs back when you reconnect.
+- **Accessible and responsive** — keyboard-friendly navigation, focus states, reduced-motion
+  support, light/dark/system themes, a mobile bottom navigation bar and a hash-based router.
+- **Friendly failure** — a "can't open the atlas" screen with retry, and a fallback to the last
+  cached atlas payload if the network is unavailable.
+- **Clear navigation** — Home, About, Categories, Quiz and Profile links in the top bar (and bottom
+  bar on mobile), with an About page explaining the project and how to explore it.
 
 ## Quick start
 
-Requires Node.js 20 or newer. From the repository root:
+Requires **Node.js 20 or newer** on Windows, macOS or Linux.
 
-```powershell
-npm install          # installs backend dependencies (Express, Playwright Core)
-npm start            # http://127.0.0.1:8080
-npm run dev          # same, restarting on file changes (node --watch)
+```sh
+npm install      # also installs the backend dev dependencies (playwright-core)
+npm start        # http://127.0.0.1:8080
 ```
 
-Open `http://127.0.0.1:8080/` in a browser. The API shares the same origin, so no separate frontend server is needed.
+`npm run dev` starts the server with `node --watch` for development.
 
-> On Windows machines where PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm`.
+| Environment variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `8080` | HTTP port |
+| `HOST` | `127.0.0.1` | Interface to bind |
+| `RITUALATLAS_PROGRESS_FILE` | `backend/storage/progress.json` | Progress snapshot store |
+| `RITUALATLAS_WEB_DIR` | `frontend/pwa` | Static web root |
+| `CHROME_PATH` | auto-detected | Browser used by E2E tests and screenshots |
 
-### Scripts
+## Scripts
 
-| Script | What it does |
-|---|---|
-| `npm start` | Start the Express API and web app host |
-| `npm run dev` | Start with auto-restart on file changes |
-| `npm test` | Run the 17 API and static-hosting tests (`node --test`) |
-| `npm run test:e2e` | Run the 7 Playwright browser tests (needs Chrome or Edge installed) |
-| `npm run screenshots` | Recapture the six screenshots in `assets/screenshots/` |
-| `npm run export-data` | Regenerate `backend/src/data/*.json` from `frontend/flutter/lib/data/*.dart` |
+| Command | What it does |
+| --- | --- |
+| `npm start` | Run the app at `http://127.0.0.1:8080` |
+| `npm run dev` | Same, restarting on server file changes |
+| `npm test` | Backend content + API tests (50 tests, no browser needed) |
+| `npm run test:e2e` | 13 end-to-end browser tests (Playwright driving system Chrome/Edge) |
+| `npm run screenshots` | Regenerate the 12 screenshots in `assets/screenshots/` |
+| `npm run icons` | Regenerate `icon-192.png` and `icon-512.png` |
 
-### Configuration
+`playwright-core` does not download a browser: the E2E and screenshot scripts look for an installed
+Chrome or Edge (set `CHROME_PATH` if yours is elsewhere).
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `PORT` | `8080` | Port the server listens on |
-| `HOST` | `127.0.0.1` | Interface to bind (use `0.0.0.0` to reach it from a phone on your network) |
-| `VIVAHA_WEB_DIR` | `frontend/pwa/` | Web app directory served at `/` |
-| `VIVAHA_FRONTEND_DIR` | — | Fallback web directory override (for example a Flutter web build) |
-| `VIVAHA_PROGRESS_FILE` | `backend/storage/progress.json` | Where saved quiz results are persisted (git-ignored) |
-| `CHROME_PATH` | auto-detected | Browser executable used by the test and screenshot scripts |
+## Project structure
+
+```
+RitualAtlas/
+├── package.json                 # root scripts (delegates to backend)
+├── assets/screenshots/          # 12 captured app screenshots
+├── backend/
+│   ├── src/
+│   │   ├── server.js            # entry point (PORT/HOST)
+│   │   ├── app.js               # createApp(): API routes + static file server
+│   │   ├── content.js           # loads and validates the data files
+│   │   ├── progress-store.js    # JSON file store for progress snapshots
+│   │   └── data/                # content: regions, categories, customs/, journeys,
+│   │                            #          glossary, etiquette
+│   ├── test/                    # node:test unit/API tests
+│   ├── e2e/app.test.mjs         # Playwright end-to-end tests
+│   └── scripts/                 # generate-icons.mjs, capture-screenshots.mjs
+└── frontend/pwa/
+    ├── index.html               # app shell, SVG icon sprite, theme bootstrapping
+    ├── styles.css               # design system, responsive + dark theme
+    ├── app.js                   # router, views, state, progress, sync, SW registration
+    ├── sw.js                    # service worker (shell + API cache)
+    ├── manifest.webmanifest
+    └── icons/
+```
+
+## How it works
+
+### Routes
+
+Hash-based client routes: `#/` (Home), `#/about`, `#/atlas`, `#/regions/:id`, `#/customs/:id`,
+`#/journeys`, `#/journeys/:id`, `#/practice`, `#/progress`. The navigation bar labels them Home,
+About, Categories, Quiz and Profile. Unknown routes show a friendly "off the map" screen.
+
+### Content
+
+All content lives in `backend/src/data/`: one JSON file per region under `customs/`, plus
+`regions.json`, `categories.json`, `journeys.json`, `glossary.json` and `etiquette.json`. The
+server loads the data once at startup, validates it (ids, references, journey steps, cross-links)
+and exposes it through the API. The frontend fetches `/api/atlas` and renders everything from that
+payload. Run `npm test` after editing content to catch broken references.
+
+### Local state
+
+| `localStorage` key | Contents |
+| --- | --- |
+| `ritualatlas.progress.v1` | theme, learned/bookmarked ids, practice cards, sessions, streak |
+| `ritualatlas.data.v1` | last atlas payload (offline/failure fallback) |
+| `ritualatlas.device.v1` | random device id used for server snapshots |
+
+Resetting progress from the Progress page clears local learning data (keeping the theme and device
+id), pushes a zeroed snapshot to the server and keeps the streak/cards consistent.
+
+### Offline and sync
+
+`sw.js` precaches the app shell (cache-first for static assets) and keeps the latest `/api/*`
+responses (network-first with cache fallback).
+The UI shows an **Offline** chip while disconnected. Learning actions are saved locally immediately;
+when online, the app debounces a snapshot to `POST /api/progress` and shows its sync state on the
+Progress page. Failed or offline posts are retried on reconnect. Nothing is posted while offline.
 
 ### API
 
-| Method | Path | Description |
-|---|---|---|
-| `GET` | `/api/health` | Service status and content counts |
-| `GET` | `/api/meta` | Regions, categories and counts per region |
-| `GET` | `/api/customs` | All 32 customs. Optional filters: `region`, `category`, `q` |
-| `GET` | `/api/customs/:id` | One custom with meaning, practice, etiquette and related ids (`404` if unknown) |
-| `GET` | `/api/quiz/bank` | The full question bank, used by the web app for offline caching |
-| `GET` | `/api/quiz/questions` | Up to 5 shuffled questions. Optional `region`, `count` (1–20) |
-| `GET` | `/api/progress/quiz-results` | `{ summary, results }`, newest first |
-| `POST` | `/api/progress/quiz-results` | Record `{ score, total, region? }`; returns `201` |
-| `DELETE` | `/api/progress/quiz-results` | Clear saved server-side results (`204`) |
+| Method | Route | Returns |
+| --- | --- | --- |
+| GET | `/api/health` | status + counts |
+| GET | `/api/meta` | name, counts, region/category summaries |
+| GET | `/api/atlas` | full atlas payload used by the frontend |
+| GET | `/api/regions` | all region summaries |
+| GET | `/api/regions/:id` | region detail (rituals, etiquette, journey, glossary) |
+| GET | `/api/customs?region=&category=&q=` | filtered ritual list |
+| GET | `/api/customs/:id` | ritual detail with related items |
+| GET | `/api/journeys` | journey list with step counts |
+| GET | `/api/journeys/:id` | journey with ordered steps |
+| GET | `/api/glossary?region=&q=` | filtered glossary terms |
+| GET | `/api/etiquette` | all guest etiquette guides |
+| GET | `/api/progress` | stored snapshots (all devices) |
+| POST | `/api/progress` | record a snapshot; body `{deviceId, learned, mastered, journeysCompleted, streak}` (counts, not arrays) |
+| DELETE | `/api/progress` | clear all stored snapshots |
 
-Errors are JSON: `{ "error": "..." }` with `400` for invalid input, `404` for unknown ids/routes and `413` for oversized bodies.
+Snapshots are validated (device id `^[A-Za-z0-9_-]{8,64}$`, counts within sensible bounds, 32 KB
+body limit) and written atomically to `backend/storage/progress.json` by default; the storage
+folder is gitignored. Responses are JSON; errors use `{ "error": "message" }` with 400, 404, 405
+or 413 statuses.
 
-```powershell
-Invoke-RestMethod http://127.0.0.1:8080/api/customs?region=Europe
-Invoke-RestMethod http://127.0.0.1:8080/api/quiz/questions?region=Pacific&count=2
-Invoke-RestMethod -Method Post http://127.0.0.1:8080/api/progress/quiz-results `
-  -ContentType 'application/json' -Body '{"score":4,"total":5,"region":"Europe"}'
+## Testing
+
+```sh
+npm test            # content validation + API/static server tests (50 tests)
+npm run test:e2e    # 13 browser tests: nav, views, filters, practice, sync, offline, mobile, errors
 ```
 
-### Static hosting and offline behaviour
+The E2E suite uses `node:test` + `playwright-core` against system Chrome/Edge. It covers the
+primary navigation and About page, the home page, atlas search/filter/lenses, ritual detail
+persistence across reloads, region pages, journey
+completion with server sync, keyboard-driven practice sessions and summaries, single-card practice,
+progress/theme/reset flows, service-worker offline support with reconnect sync, the mobile layout,
+deep links, and fatal-error retry with cached fallback. Set `CHROME_PATH` if no browser is found.
 
-- `frontend/pwa/` is served at `/`; extensionless GET requests accepting HTML fall back to `index.html` for client-side routes such as `/explore`, `/quiz` and `/customs/:id`.
-- Missing static assets return a real `404` instead of the app shell.
-- `frontend/pwa/sw.js` is served with `Cache-Control: no-cache` so updates roll out; the service worker precaches the shell and icons and caches API responses for offline use.
-- Progress is kept in `localStorage` under `vivaha.progress.v1`. Quiz results can also sync to the backend, with the server store acting as a mirror.
+## Screenshots
 
-### Source layout
+| | |
+| --- | --- |
+| ![Atlas](assets/screenshots/02-atlas.png) | ![Region](assets/screenshots/03-region.png) |
+| ![Ritual detail](assets/screenshots/04-ritual-detail.png) | ![Journeys](assets/screenshots/05-journeys.png) |
+| ![Journey detail](assets/screenshots/06-journey-detail.png) | ![Practice setup](assets/screenshots/07-practice.png) |
+| ![Practice card](assets/screenshots/08-practice-card.png) | ![Practice summary](assets/screenshots/09-practice-summary.png) |
+| ![Progress](assets/screenshots/10-progress.png) | ![Mobile home](assets/screenshots/11-mobile-home.png) |
+| ![Dark home](assets/screenshots/12-dark-home.png) | |
 
-```text
-frontend/
-  README.md               Frontend overview
-  pwa/                    Default web app
-    index.html            App shell, SVG icon sprite, inline theme bootstrap
-    styles.css            Responsive Material-inspired design system, light + dark
-    app.js                Router, views, state, progress store, API sync, service worker
-    sw.js                 Offline cache and navigation fallback
-    manifest.webmanifest  Installable PWA metadata and shortcuts
-    icons/                Favicon and 192/512 app icons
-  flutter/                Optional Flutter client
-    lib/, test/, web/, pubspec.yaml, README.md
+## Notes
 
-backend/
-  README.md               Backend overview
-  src/
-    server.js             Entry point: reads PORT/HOST, listens
-    app.js                createApp(): Express app factory (routes, static, errors)
-    catalog.js            Loads customs.json / quiz_questions.json, filtering helpers
-    quiz.js               Shuffled question picking
-    progress-store.js     ProgressStore: JSON file persistence and summary stats
-    routes/               customs.js, quiz.js, progress.js
-    data/                 Generated JSON content
-  test/api.test.js        17 node:test cases covering all routes and static hosting
-  e2e/app.test.mjs        7 Playwright flows across desktop, mobile and offline mode
-  scripts/
-    export-data.mjs       Dart content -> JSON exporter with integrity checks
-    capture-screenshots.mjs  Real browser captures for assets/screenshots/
-  storage/                Runtime quiz results (git-ignored)
-```
-
-### Content data
-
-`backend/src/data/*.json` and `frontend/flutter/lib/data/*.dart` hold the same material. `npm run export-data` regenerates the JSON from the Dart files and checks duplicate ids, option counts, `correctIndex` bounds and related-custom references before writing. The web app loads content from the API at runtime and caches it for offline use.
-
----
-
-## Flutter client
-
-`frontend/flutter/` contains a Material 3 Flutter implementation of the same app, with bundled content, `shared_preferences` persistence and widget/unit tests. It is an alternative native client and is not served by default.
-
-```powershell
-cd frontend/flutter
-flutter create . --platforms=android,web   # generates android/ once
-flutter pub get
-flutter run -d chrome --web-port=8080
-flutter analyze
-flutter test
-```
-
-See [`frontend/flutter/README.md`](frontend/flutter/README.md) for details. To host a compiled Flutter web build through the backend instead of `frontend/pwa/`, run `flutter build web` and set `VIVAHA_FRONTEND_DIR` to that build directory.
-
----
-
-## Verification status
-
-| Area | Status |
-|---|---|
-| API + static host | **17/17 tests pass** (`npm test`, Node v26.15.0); live smoke test returned `200` for `/` and `/sw.js` with health `{ status: "ok", customs: 32, quizQuestions: 26 }` |
-| Browser E2E | **7/7 tests pass** (`npm run test:e2e`): learn, explore, detail, quiz, progress, offline service worker, mobile layout |
-| Screenshots | 6 real browser captures in `assets/screenshots/` via `npm run screenshots` |
-| Flutter client | **Not verified**: no Flutter/Dart SDK on this machine, so `flutter analyze`, `flutter test` and release builds have not been run and `android/` is not generated |
+- RitualAtlas is an educational overview. Wedding traditions vary within every region, community
+  and family — treat the guides as a starting point for curiosity and respect, not a rulebook.
+- The server is designed for local/personal use (no accounts or auth); progress snapshots are
+  keyed by a random per-browser device id.

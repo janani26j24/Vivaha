@@ -1,0 +1,112 @@
+[
+  {
+    "id": "polterabend",
+    "name": "Polterabend",
+    "altName": "China Smashing Evening",
+    "region": "europe",
+    "origin": "Germany",
+    "category": "pre-wedding",
+    "summary": "A German pre-wedding party in which friends and neighbours smash crockery for good luck and the couple sweep up the pieces together.",
+    "what": "Polterabend (literally 'noisy evening') is a German custom held on the evening before or shortly before the wedding. Guests bring old ceramic dishes and smash them to bring luck to the couple.",
+    "how": "The couple arrives at a yard or hall where friends have broken plates, cups and tiles (never glass, which is considered unlucky). The couple must then clean up the shards together, sometimes while guests cheer or joke. Food and drinks are served afterward, and the couple may hand out a small gift to thank guests.",
+    "why": "The shards are said to bring good luck — 'Scherben bringen Glück' — and sweeping together symbolises the shared work of marriage. It is also a relaxed way for friends to celebrate before the formal day.",
+    "guestTip": "Bring old ceramic or porcelain to smash, never glass, and wear sturdy shoes; the shards are sharp.",
+    "dos": [
+      "Bring a box of old plates or cups to add to the pile.",
+      "Wear closed shoes and help keep the shard area clear for the couple."
+    ],
+    "donts": [
+      "Don't bring glass or anything sharp and dangerous.",
+      "Don't throw crockery at the couple — the point is the pile and the sweeping."
+    ],
+    "related": ["bread_and_salt", "stefana", "confetti_almonds"]
+  },
+  {
+    "id": "stefana",
+    "name": "Stefana",
+    "altName": "Wedding Crowns",
+    "region": "europe",
+    "origin": "Greece · Cyprus · Orthodox Christian tradition",
+    "category": "ceremony",
+    "summary": "Matching crowns joined by a ribbon, placed on the bride and groom's heads to bless and unite them.",
+    "what": "In Greek Orthodox weddings, the stefana are two crowns or wreaths — traditionally made of lemon blossom, orange blossom or olive leaves, or now in gold and silver — joined by a long white ribbon.",
+    "how": "During the ceremony the priest blesses the crowns and places them on the couple's heads while prayers are sung. The couple take three sips from a shared cup of wine and walk three times around the altar (the 'dance of Isaiah') wearing the crowns. The koumbaro or koumbara — the couple's sponsor — may exchange the crowns on their heads.",
+    "why": "The crowns make the couple kings and queens of a new kingdom — their home. The ribbon binds them together, and the common cup and circling the altar symbolise sharing life and faith. The crowns are often kept as family heirlooms.",
+    "guestTip": "Arrive early, dress modestly for the church, and don't throw rice or petals until after the ceremony, when it's a happy tradition.",
+    "dos": [
+      "Dress smartly and cover shoulders inside the church.",
+      "Join the throwing of rice or petals after the couple leaves the church."
+    ],
+    "donts": [
+      "Don't walk in front of the priest or the couple during the circling.",
+      "Don't touch the crowns or ribbon."
+    ],
+    "related": ["bread_and_salt", "polterabend", "handfasting"]
+  },
+  {
+    "id": "bread_and_salt",
+    "name": "Bread and Salt",
+    "altName": "Chleb i sól",
+    "region": "europe",
+    "origin": "Poland · Eastern Europe",
+    "category": "symbols",
+    "summary": "Parents welcome the newlyweds with bread, salt and wine, wishing them never to hunger, thirst or lack anything.",
+    "what": "In Polish weddings, the couple's parents greet them at the door after the ceremony with a tray of bread, salt and sometimes wine or vodka. The bread and salt are traditionally presented by the mothers.",
+    "how": "The parents hold the tray as the couple approach; the bride and groom each take a piece of bread, dip it in salt and eat, then the couple may share a glass of wine or vodka and break the bread. Guests often throw coins or rice as the couple enter the reception.",
+    "why": "Bread is the staff of life, salt is essential and precious, and wine is celebration. The welcome wishes the couple a home with food, flavour and joy, and that they never hunger or go without.",
+    "guestTip": "Wait for the couple to enter before approaching them; tossing a few coins or grains of rice after them is a welcome gesture.",
+    "dos": [
+      "Bring coins or rice to toss gently as the couple enters the reception.",
+      "Wait for the host to invite you to the table."
+    ],
+    "donts": [
+      "Don't grab the bread or salt tray — it is the parents' moment.",
+      "Don't throw coins at the couple; toss them lightly."
+    ],
+    "related": ["polterabend", "stefana", "confetti_almonds"]
+  },
+  {
+    "id": "confetti_almonds",
+    "name": "Confetti",
+    "altName": "Sugared Almonds",
+    "region": "europe",
+    "origin": "Italy",
+    "category": "feast-music",
+    "summary": "Crisp sugar-coated almonds given to guests in odd numbers — usually five — as sweet wishes for the couple.",
+    "what": "In Italy, 'confetti' are not paper dots but sugar-coated almonds (dragées). They are handed out at weddings in small bags, boxes or tulle bundles as favours for guests.",
+    "how": "Guests receive five almonds (or another odd number) at the end of the meal or as they leave. The almonds are traditionally white for a wedding, but more couples now choose colours matching the theme. Each almond is said to represent a wish: health, wealth, fertility, long life and happiness.",
+    "why": "Almonds symbolise the sweet and bitter sides of life, and sugar-coated almonds promise that the sweet will outweigh the bitter. The odd number is a wish for luck and fertility.",
+    "guestTip": "Accept your confetti with thanks — and if you're the one giving them, five is the traditional number.",
+    "dos": [
+      "Keep a few almonds to take home as a keepsake.",
+      "Thank the couple or the host who hands you the favours."
+    ],
+    "donts": [
+      "Don't refuse the favour outright; if you can't eat them, say thank you and share them.",
+      "Don't eat them all before the meal is over if they're placed as table favours."
+    ],
+    "related": ["bread_and_salt", "polterabend", "stefana"]
+  },
+  {
+    "id": "handfasting",
+    "name": "Handfasting",
+    "altName": "Tying the Knot",
+    "region": "europe",
+    "origin": "Celtic Britain · Ireland · Scotland",
+    "category": "ceremony",
+    "summary": "An old Celtic tradition of tying the couple's hands with cord or ribbon, now popular in modern and interfaith weddings.",
+    "what": "Handfasting is the tying together of a couple's hands or wrists with ribbon, cord or cloth. It was practiced in medieval and early modern Celtic and British communities as a betrothal or trial marriage, and has been revived by modern couples as a symbol-rich ceremony.",
+    "how": "During the ceremony, the officiant or the couple's parents handfast them — wrapping their joined hands with several cords, sometimes in colours chosen for their meanings. Vows may be exchanged while their hands are bound, and the cords are often kept as a keepsake. The phrase 'tying the knot' is often linked to this tradition.",
+    "why": "The tied cords make an invisible promise visible. Many couples choose colours to carry their own meanings: red for passion, gold for prosperity, blue for patience, green for growth, white for peace.",
+    "guestTip": "If the couple invites guests to place a ribbon or read a blessing, join in; otherwise watch quietly during this intimate moment.",
+    "dos": [
+      "Dress as the invitation suggests and watch quietly during the binding.",
+      "If asked to bring a ribbon, choose one that matches the couple's colours."
+    ],
+    "donts": [
+      "Don't untie or tug the cords during the ceremony.",
+      "Don't assume it replaces the legal wedding — it is usually an added symbolic rite."
+    ],
+    "related": ["stefana", "lei_exchange", "bread_and_salt"]
+  }
+]

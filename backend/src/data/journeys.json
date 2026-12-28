@@ -1,0 +1,58 @@
+[
+  {
+    "id": "south-asian-wedding",
+    "region": "south-asia",
+    "title": "A South Asian Wedding",
+    "blurb": "Follow a Hindu wedding from the henna night to the farewell: music, vows and family blessings.",
+    "steps": ["mehndi", "baraat", "saptapadi", "vidaai"]
+  },
+  {
+    "id": "east-asian-weddings",
+    "region": "east-asia",
+    "title": "Weddings of East Asia",
+    "blurb": "Four rituals from China, Japan and Korea, each centred on respect, harmony and family.",
+    "steps": ["door_games", "chinese_tea_ceremony", "san_san_kudo", "pyebaek"]
+  },
+  {
+    "id": "southeast-asian-wedding",
+    "region": "southeast-asia",
+    "title": "A Southeast Asian Wedding",
+    "blurb": "From a Filipino family visit to a Malay seated ceremony — four ways to make a marriage official and joyful.",
+    "steps": ["pamamanhikan", "betel_and_areca", "akad_nikah", "bersanding"]
+  },
+  {
+    "id": "mena-wedding",
+    "region": "middle-east-north-africa",
+    "title": "A Wedding Across the Middle East & North Africa",
+    "blurb": "Henna, a marriage contract, a symbolic spread and a loud procession: four traditions from Morocco to Iran.",
+    "steps": ["henna_night", "aqd_kitab", "sofreh_aghd", "zaffa"]
+  },
+  {
+    "id": "african-wedding",
+    "region": "africa",
+    "title": "Wedding Traditions of Africa",
+    "blurb": "A small taste of the continent's variety: a family introduction and respect in Nigeria, elders' blessings and Ethiopian coffee.",
+    "steps": ["knocking_ceremony", "dobale", "libation", "buna"]
+  },
+  {
+    "id": "european-wedding",
+    "region": "europe",
+    "title": "A European Wedding",
+    "blurb": "Crockery, crowns, bread and sugared almonds — four customs from Germany, Greece, Poland and Italy.",
+    "steps": ["polterabend", "stefana", "bread_and_salt", "confetti_almonds"]
+  },
+  {
+    "id": "americas-wedding",
+    "region": "americas-caribbean",
+    "title": "A Wedding in the Americas & Caribbean",
+    "blurb": "Coins and a lasso in Mexico, a broom in African American weddings, a dollar dance and Caribbean black cake.",
+    "steps": ["el_lazo", "las_arras", "jumping_the_broom", "dollar_dance", "black_cake"]
+  },
+  {
+    "id": "pacific-wedding",
+    "region": "pacific",
+    "title": "A Pacific Wedding",
+    "blurb": "Welcome, garlands, kava, treasured mats and food from the earth — five traditions across the Pacific.",
+    "steps": ["powhiri", "lei_exchange", "yaqona", "koloa", "earth_oven_feast"]
+  }
+]

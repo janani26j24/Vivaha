@@ -1,0 +1,114 @@
+[
+  {
+    "region": "south-asia",
+    "note": "Customs vary by religion, region and family. Follow the hosts' lead and ask when unsure.",
+    "dos": [
+      "Take your shoes off where required and follow elders' lead at religious rites.",
+      "Accept prasad, sweets and drinks with your right hand.",
+      "Offer gifts and cash with your right hand; amounts ending in 1 are considered auspicious by many families."
+    ],
+    "donts": [
+      "Don't wear all-white to a Hindu wedding, and don't copy the bride's red outfit.",
+      "Don't touch the sacred fire, the couple's offerings or a bride's henna while it dries.",
+      "Don't step in front of an elder or the priest during a ritual."
+    ]
+  },
+  {
+    "region": "east-asia",
+    "note": "Chinese, Japanese and Korean wedding customs differ widely; this is general guidance.",
+    "dos": [
+      "Give gifts in pairs and use red or gold wrapping; red envelopes (hongbao) are always welcome.",
+      "Receive tea, envelopes or toasts with both hands and a small bow of the head.",
+      "Dress smartly, and remove your shoes if you enter a home or a room with raised flooring."
+    ],
+    "donts": [
+      "Don't give clocks, umbrellas, sharp objects or white flowers — they carry unlucky associations.",
+      "Don't open a red envelope or gift in front of the giver.",
+      "Don't write names in red ink, and don't wear all-white or all-black to a Chinese wedding."
+    ]
+  },
+  {
+    "region": "southeast-asia",
+    "note": "The region is home to many faiths and ethnic groups; dress and behaviour follow the family's tradition.",
+    "dos": [
+      "Dress modestly for religious or Malay ceremonies; long trousers or skirts and covered shoulders are safest.",
+      "Accept trays, envelopes and food with both hands as a sign of respect.",
+      "Bring a small gift or red envelope for the couple; ask the family what is customary."
+    ],
+    "donts": [
+      "Don't step on thresholds or point your feet at people or shrines.",
+      "Don't touch someone's head or pass things over an elder's head.",
+      "Don't enter a mosque or prayer room without removing your shoes and following dress rules."
+    ]
+  },
+  {
+    "region": "middle-east-north-africa",
+    "note": "Practice varies between countries and families; religious weddings in particular have clear rules of dress and seating.",
+    "dos": [
+      "Dress modestly and follow any separate seating for men and women.",
+      "Bring a gift or envelope for the couple; gold or household items are traditional in many communities.",
+      "Join the ululations, songs and dancing when invited — enthusiasm is a compliment."
+    ],
+    "donts": [
+      "Don't photograph women or children without permission.",
+      "Don't interrupt prayers, the contract signing or the elders' blessings.",
+      "Don't bring or offer alcohol unless you know the family's practice."
+    ]
+  },
+  {
+    "region": "africa",
+    "note": "Africa is enormously diverse; these are broad courtesies for the traditions shown here. When in doubt, ask an elder or the family host.",
+    "dos": [
+      "Greet elders first, with a respectful title, and follow the seating your hosts show you.",
+      "Accept kola nuts, coffee or food when offered; accepting is a sign of respect.",
+      "Bring a gift or envelope for the couple and dress in your best, ideally in family colours or traditional cloth."
+    ],
+    "donts": [
+      "Don't rush the elders' prayers, blessings or negotiations — they matter more than the schedule.",
+      "Don't comment on bride price or family gifts; they are a private matter between families.",
+      "Don't refuse kola nuts or coffee outright; a small acceptance, or a polite explanation, is more respectful."
+    ]
+  },
+  {
+    "region": "europe",
+    "note": "European customs are regional and often family-specific; religious ceremonies have their own etiquette.",
+    "dos": [
+      "Dress formally or as the invitation suggests; church weddings usually mean covered shoulders.",
+      "Arrive early and stay for the meal and speeches — they are part of the celebration.",
+      "Bring a gift from the couple's registry or a card with cash for their home."
+    ],
+    "donts": [
+      "Don't take photos during a religious ceremony unless the couple has said it's allowed.",
+      "Don't refuse food or drinks offered as part of a ritual; a small taste is enough if you're unsure.",
+      "Don't throw anything at the couple other than the rice, petals or confetti provided."
+    ]
+  },
+  {
+    "region": "americas-caribbean",
+    "note": "From Mexico to Canada, wedding styles vary by community; the advice here fits the customs covered in the atlas.",
+    "dos": [
+      "Follow the dress code on the invitation; Caribbean and Latin American weddings often welcome bright, festive clothes.",
+      "Bring cash in small notes if you plan to join a dollar dance or money gift tradition.",
+      "Be on time; in many families the ceremony starts promptly even when the party runs late."
+    ],
+    "donts": [
+      "Don't skip the ceremony if you were invited to both it and the reception.",
+      "Don't post photos of the couple on social media before they do.",
+      "Don't make a speech or toast unless you have been asked in advance."
+    ]
+  },
+  {
+    "region": "pacific",
+    "note": "Pacific cultures have distinct protocols and languages; the guidance below is general, so follow your hosts and elders.",
+    "dos": [
+      "Wear modest, smart clothing; an aloha shirt or a formal outfit is welcome at most island weddings.",
+      "Follow the host's lead in ceremonies: sit quietly during speeches, and join when invited.",
+      "Accept leis, food and kava; a small sip or taste is respectful if you are unsure."
+    ],
+    "donts": [
+      "Don't step over food, mats, barkcloth or people sitting on the floor.",
+      "Don't touch koloa (fine mats and ngatu) or other ceremonial treasures without permission.",
+      "Don't rush away after the meal; staying for farewells and thanks is part of the courtesy."
+    ]
+  }
+]

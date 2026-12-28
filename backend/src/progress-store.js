@@ -1,69 +1,87 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
 
-const MAX_ENTRIES = 100;
+const MAX_SNAPSHOTS = 200;
+const SNAPSHOT_FIELDS = ['deviceId', 'learned', 'mastered', 'journeysCompleted', 'streak', 'updatedAt'];
+
+function isSnapshot(value) {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    typeof value.deviceId === 'string' &&
+    typeof value.updatedAt === 'string' &&
+    SNAPSHOT_FIELDS.every((field) => field in value)
+  );
+}
 
 export class ProgressStore {
-  constructor(filePath = null) {
-    this.filePath = filePath || null;
-    this.entries = this.#readFromDisk();
+  constructor(filePath) {
+    this.filePath = filePath;
+    this.snapshots = this.#load();
   }
 
-  add({ score, total, region, completedAt = new Date().toISOString() }) {
-    const entry = {
-      id: randomUUID(),
-      score,
-      total,
-      percent: Math.round((score / total) * 100),
-      region,
-      completedAt,
-    };
-    this.entries.unshift(entry);
-    if (this.entries.length > MAX_ENTRIES) {
-      this.entries.length = MAX_ENTRIES;
+  #load() {
+    let raw;
+    try {
+      raw = fs.readFileSync(this.filePath, 'utf8');
+    } catch (error) {
+      if (error?.code === 'ENOENT') return {};
+      throw error;
     }
-    this.#writeToDisk();
-    return entry;
+    try {
+      const parsed = JSON.parse(raw);
+      const snapshots = parsed?.snapshots;
+      if (!snapshots || typeof snapshots !== 'object' || Array.isArray(snapshots)) return {};
+      const clean = {};
+      for (const [deviceId, snapshot] of Object.entries(snapshots)) {
+        if (isSnapshot(snapshot)) clean[deviceId] = snapshot;
+      }
+      return clean;
+    } catch {
+      return {};
+    }
+  }
+
+  #save() {
+    fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
+    const tempFile = `${this.filePath}.${process.pid}.tmp`;
+    fs.writeFileSync(tempFile, JSON.stringify({ snapshots: this.snapshots }, null, 2));
+    try {
+      fs.renameSync(tempFile, this.filePath);
+    } catch (error) {
+      if (error?.code !== 'EPERM' && error?.code !== 'EEXIST') throw error;
+      fs.copyFileSync(tempFile, this.filePath);
+      fs.rmSync(tempFile, { force: true });
+    }
   }
 
   list() {
-    return this.entries.map((entry) => ({ ...entry }));
+    return Object.values(this.snapshots).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }
 
-  summary() {
-    if (this.entries.length === 0) {
-      return { attempts: 0, bestPercent: 0, averagePercent: 0 };
+  record(input, now = new Date()) {
+    const snapshot = {
+      deviceId: input.deviceId,
+      learned: input.learned,
+      mastered: input.mastered,
+      journeysCompleted: input.journeysCompleted,
+      streak: input.streak,
+      updatedAt: now.toISOString(),
+    };
+    this.snapshots[snapshot.deviceId] = snapshot;
+
+    const entries = Object.values(this.snapshots);
+    if (entries.length > MAX_SNAPSHOTS) {
+      entries.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+      this.snapshots = Object.fromEntries(entries.slice(0, MAX_SNAPSHOTS).map((item) => [item.deviceId, item]));
     }
-    const percents = this.entries.map((entry) => entry.percent);
-    const bestPercent = Math.max(...percents);
-    const averagePercent = Math.round(percents.reduce((sum, value) => sum + value, 0) / percents.length);
-    return { attempts: this.entries.length, bestPercent, averagePercent };
+
+    this.#save();
+    return snapshot;
   }
 
   clear() {
-    this.entries = [];
-    this.#writeToDisk();
-  }
-
-  #readFromDisk() {
-    if (!this.filePath || !fs.existsSync(this.filePath)) return [];
-    try {
-      const parsed = JSON.parse(fs.readFileSync(this.filePath, 'utf8'));
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter(
-        (entry) => entry !== null && typeof entry === 'object' && typeof entry.id === 'string',
-      );
-    } catch {
-      return [];
-    }
-  }
-
-  #writeToDisk() {
-    if (!this.filePath) return;
-    fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
-    const tempFile = `${this.filePath}.${process.pid}.tmp`;
-    fs.writeFileSync(tempFile, `${JSON.stringify(this.entries, null, 2)}\n`, 'utf8');
-    fs.renameSync(tempFile, this.filePath);
+    this.snapshots = {};
+    fs.rmSync(this.filePath, { force: true });
   }
 }

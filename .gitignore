@@ -3,3 +3,4 @@ backend/storage/
 *.log
 .env
 .DS_Store
+Thumbs.db
