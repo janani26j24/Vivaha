@@ -1908,5 +1908,285 @@
       "rukhsati-farewell",
       "sofreh-aghd"
     ]
+  },
+  {
+    "id": "tamil-oonjal",
+    "title": "Oonjal (Swing Ceremony)",
+    "origin": "Tamil Nadu, India",
+    "regionId": "south-asia",
+    "stageId": "ceremony",
+    "categoryId": "blessings-cleansing",
+    "pronunciation": "oon-jahl",
+    "literalMeaning": "Flower-decked wooden swing",
+    "duration": "15–20 minutes",
+    "summary": "Before stepping into the main vows, the bride and groom sit side by side on a gently swaying wooden swing strung with jasmine and marigolds as elders sing traditional laali songs.",
+    "meaning": "The rhythmic motion mirrors life’s ups and downs while reminding the couple to stay balanced, steady, and supportive of each other through every season.",
+    "familyRole": "Married female relatives walk gracefully around the swing holding lit lamps, colored rice balls (arathi), and fresh milk to bless the couple and deflect negativity.",
+    "steps": [
+      "The couple climbs onto a decorated swing facing the cheering gathering.",
+      "Elders sing soothing Tamil laali melodies while siblings push the swing gently.",
+      "Relatives circle small balls of red, yellow, and white cooked rice around the pair and discard them aside.",
+      "Mothers feed both partners sweet banana and milk for warmth and gentleness."
+    ],
+    "symbols": [
+      {
+        "item": "Swaying Swing",
+        "meaning": "Steadiness and grace amid life’s changing rhythms."
+      },
+      {
+        "item": "Colored Rice Balls (Arathi)",
+        "meaning": "Protection, gratitude, and wishing away negative energy."
+      },
+      {
+        "item": "Jasmine & Rose Strings",
+        "meaning": "Fragrance, calm, and joyful welcome."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Gather close when invited, clap softly to the traditional songs, and accept sweet snacks or thamboolam bags warmly."
+      ],
+      "avoid": [
+        "Avoid pushing the swing abruptly—the sway is meant to feel serene and regal."
+      ]
+    },
+    "nuance": "Right after Oonjal, Tamil weddings typically celebrate maalai maatral (playful triple garland exchange) followed by the auspicious thaali tying.",
+    "relatedIds": [
+      "jaimala-varmala",
+      "mangalsutra-sindoor",
+      "kerala-sadya-pudava"
+    ]
+  },
+  {
+    "id": "kerala-sadya-pudava",
+    "title": "Pudava Kodukkal & Wedding Sadya",
+    "origin": "Kerala, India",
+    "regionId": "south-asia",
+    "stageId": "feast-music",
+    "categoryId": "feasts-homecomings",
+    "pronunciation": "poo-duh-vuh koh-dook-kul / suhd-yuh",
+    "literalMeaning": "Presenting the silk drape & grand leaf feast",
+    "duration": "1–2 hours",
+    "summary": "In Kerala weddings, the groom gifts a gleaming ivory-and-gold kasavu silk saree (pudava) symbolizing care and partnership—followed by an exuberant 20+ dish vegetarian sadya feast served on green banana leaves.",
+    "meaning": "Gifting the pudava promises lifelong comfort and honor. Sharing the sadya side by side on long banana-leaf tables treats every guest equally as honored family.",
+    "familyRole": "Relatives guide guests down rows of gleaming plantain leaves while servers scoop curries, sambar, avial, papadam, and warm payasam seamlessly with smiles.",
+    "steps": [
+      "After garlands and the thaali blessing, the groom presents the folded kasavu saree to his partner.",
+      "Guests move directly to long banquet halls lined with fresh green banana leaves.",
+      "Servers place over 20 vegetarian dishes in traditional order from crispy chips and pickles to rich payasam.",
+      "After finishing, diners fold the banana leaf toward themselves to express heartfelt thanks."
+    ],
+    "symbols": [
+      {
+        "item": "Kasavu Silk Drape",
+        "meaning": "Purity, prosperity, warmth, and lifelong stewardship."
+      },
+      {
+        "item": "Fresh Banana Leaf",
+        "meaning": "Abundance, nature’s blessing, and egalitarian hospitality."
+      },
+      {
+        "item": "Sweet Payasam",
+        "meaning": "Wishes for sweetness and celebration at the close of the feast."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Use your right hand comfortably to mix rice and curries—and fold the leaf inward toward yourself when full (a warm compliment to the cooks!)."
+      ],
+      "avoid": [
+        "Avoid folding the banana leaf away from you, which traditionally signals a solemn occasion rather than joy."
+      ]
+    },
+    "nuance": "Kerala’s Christian, Muslim, and Hindu communities all cherish abundant hospitality, with Hindu and many Christian weddings featuring the crisp ivory-and-gold kasavu aesthetic.",
+    "relatedIds": [
+      "tamil-oonjal",
+      "walima-banquet",
+      "la-tornaboda"
+    ]
+  },
+  {
+    "id": "bengali-shubho-drishti",
+    "title": "Shubho Drishti (Auspicious First Glance)",
+    "origin": "West Bengal, India & Bangladesh",
+    "regionId": "south-asia",
+    "stageId": "ceremony",
+    "categoryId": "sacred-vows",
+    "pronunciation": "shoo-bhoh drish-tee",
+    "literalMeaning": "Auspicious first glance",
+    "duration": "10–15 minutes",
+    "summary": "Seated upon a painted wooden stool (pidi) lifted high by her brothers and friends, the bride gently shields her eyes with two fresh betel leaves, circles her groom seven times, and lowers them for a radiant first look.",
+    "meaning": "The rhythmic circling beneath rising conch shells (shankh) and joyous ululation (uludhwani) elevates the couple’s gaze into a sacred, unforgettable greeting of mutual devotion.",
+    "familyRole": "Brothers and cousins carry the pidi joyfully around the groom while women fill the air with piercing celebratory ululation and glowing earthen lamps.",
+    "steps": [
+      "The bride enters dressed in crimson-and-gold Banarasi silk and a delicate white sola-pith crown (mukut).",
+      "Holding fresh betel leaves over her eyes, she is lifted smoothly on the wooden pidi.",
+      "Her carriers walk seven circles around the smiling groom.",
+      "Amid blowing conch shells, she lowers the leaves slowly as the couple locks eyes and exchanges garlands (mala badal)."
+    ],
+    "symbols": [
+      {
+        "item": "Betel Leaves (Paan)",
+        "meaning": "Protection, modesty, anticipation, and auspicious charm."
+      },
+      {
+        "item": "Conch Shell (Shankh)",
+        "meaning": "Sacred sound announcing joyful beginnings."
+      },
+      {
+        "item": "Red & White Shankha Pola",
+        "meaning": "Traditional Bengali bridal bangles honoring harmony and prosperity."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Stand ready with warm applause and smiles when the conch shells rise—and expect lively, joyful ululation from elders!"
+      ],
+      "avoid": [
+        "Avoid stepping directly in front of the relatives carrying the wooden pidi."
+      ]
+    },
+    "nuance": "After the ceremony, Bengali families also host the joyful Bou Bhaat feast where the bride receives a saree and welcomes the extended family with warmth.",
+    "relatedIds": [
+      "jaimala-varmala",
+      "aarsi-mushaf",
+      "maharashtrian-antarpat"
+    ]
+  },
+  {
+    "id": "maharashtrian-antarpat",
+    "title": "Antarpat & Mangalashtak",
+    "origin": "Maharashtra, India",
+    "regionId": "south-asia",
+    "stageId": "ceremony",
+    "categoryId": "sacred-vows",
+    "pronunciation": "uhn-tur-puht / mun-guhl-ush-tuk",
+    "literalMeaning": "Separating silk veil & eight auspicious verses",
+    "duration": "15–20 minutes",
+    "summary": "As the couple stands on either side of a painted silk veil (antarpat) held by maternal uncles, guests toss tiny grains of turmeric-tinted rice while singing eight poetic blessings—dropping the veil on the final verse.",
+    "meaning": "The silk veil playfully honors the final moment of individuality before two souls unite; lifting it dissolves separation into shared purpose and community joy.",
+    "familyRole": "Maternal uncles (mamas) hold the embroidered cloth taut while relatives hold bright bowls of rice and petals, echoing “Shubh Mangal Savdhan!” at the end of every stanza.",
+    "steps": [
+      "The groom stands facing east wearing a traditional mundavalya pearl headband; the bride mirrors him in a vibrant nine-yard Nauvari saree.",
+      "Maternal uncles raise the silk antarpat veil cleanly between the two partners.",
+      "Guests join the priest in reciting eight lyrical mangalashtak verses blessing the union.",
+      "On the final “Savdhan!”, the veil drops away, drums burst forth, and everyone showers akshata rice."
+    ],
+    "symbols": [
+      {
+        "item": "Silk Antarpat Veil",
+        "meaning": "Crossing from separate paths into one shared partnership."
+      },
+      {
+        "item": "Mundavalya Pearl String",
+        "meaning": "Equality and harmony worn by both bride and groom in Maharashtra."
+      },
+      {
+        "item": "Akshata (Tinted Rice)",
+        "meaning": "Abundance and heartfelt collective blessings."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Accept a pinch of akshata rice from the tray passed around and toss it gently upward on the final verse!"
+      ],
+      "avoid": [
+        "Avoid throwing rice directly at the couple’s eyes—aim gently above their shoulders."
+      ]
+    },
+    "nuance": "A charming Maharashtrian detail is that both the bride and groom wear matching pearl headbands (mundavalya) and vibrant green glass bangles honor fertility and new life.",
+    "relatedIds": [
+      "bengali-shubho-drishti",
+      "jaimala-varmala",
+      "saptapadi"
+    ]
+  },
+  {
+    "id": "punjabi-chooda-kaleere",
+    "title": "Chooda & Kaleere Blessing",
+    "origin": "Punjab, India & diaspora communities",
+    "regionId": "south-asia",
+    "stageId": "attire-symbols",
+    "categoryId": "attire-heirlooms",
+    "pronunciation": "choo-dah / kuh-lee-ray",
+    "literalMeaning": "Red-ivory bridal bangles & golden umbrella charms",
+    "duration": "30–45 minutes",
+    "summary": "On the wedding morning, maternal uncles present the bride with a gleaming set of red-and-white bangles (chooda) purified in milk and rose petals, while sisters tie shimmering golden kaleere tassels that she playfully shakes over unmarried friends.",
+    "meaning": "The chooda celebrates warmth, vitality, and maternal family love; the dangling kaleere wish the couple steady prosperity—and playfully pass good fortune to laughing friends.",
+    "familyRole": "The maternal uncle (mama) places the bangles carefully while cousins, sisters, and friends hold dainty coconut-and-gold umbrella drops and line up beneath them.",
+    "steps": [
+      "A tray of 21 (or traditional odd-numbered) red and ivory bangles is dipped gently in milk and rose petals.",
+      "The bride keeps her eyes softly closed until her maternal uncle slips the final bangle on.",
+      "Sisters and friends fasten delicate golden kaleere chimes to the bridal bangles.",
+      "Smiling broadly, the bride shakes her kaleere playfully overhead above seated cousins and friends."
+    ],
+    "symbols": [
+      {
+        "item": "Crimson & Ivory Bangles",
+        "meaning": "Vitality, love, protection, and maternal blessings."
+      },
+      {
+        "item": "Golden Kaleere Drops",
+        "meaning": "Abundance, happiness, and sharing luck with loved ones."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Join the laughter when invited to sit beneath the kaleere—it makes for unforgettable photos and warm bonding!"
+      ],
+      "avoid": [
+        "Avoid pulling hard on delicate kaleere chains when hugging the bride."
+      ]
+    },
+    "nuance": "Many Sikh and Hindu Punjabi families celebrate Chooda and Kaleere together before moving into vibrant Anand Karaj or pheras ceremonies.",
+    "relatedIds": [
+      "mangalsutra-sindoor",
+      "red-silk-attire",
+      "something-old-new-borrowed-blue"
+    ]
+  },
+  {
+    "id": "gujarati-ponkvu",
+    "title": "Ponkvu (Playful Welcome)",
+    "origin": "Gujarat, India",
+    "regionId": "south-asia",
+    "stageId": "pre-wedding",
+    "categoryId": "family-elders",
+    "pronunciation": "pohnk-voo",
+    "literalMeaning": "Warm welcome (with playful nose tug)",
+    "duration": "10–15 minutes",
+    "summary": "As the groom arrives at the wedding venue, the bride’s mother greets him with a glowing aarti lamp, sweets, and a playful gentle tug on his nose—a cherished Gujarati moment full of smiles and warmth.",
+    "meaning": "Beneath the lighthearted joke sits affectionate wisdom: reminding the groom gently to stay humble, grounded, and loving as he joins the bride’s family.",
+    "familyRole": "The bride’s mother leads the welcome, while the groom’s friends try to shield his nose or distract her with laughter until he bows playfully and accepts the tug.",
+    "steps": [
+      "A glowing brass tray holds a diya lamp, vermilion kumkum, rice grains, and sweet kansar.",
+      "The bride’s mother circles the aarti warmly before the groom and places a bright tilak on his forehead.",
+      "She playfully reaches out to tug his nose softly while both families roar with laughter.",
+      "Often the groom steps gently onto a pair of stacked clay pots (samput), crushing them to wish strength against obstacles."
+    ],
+    "symbols": [
+      {
+        "item": "Playful Nose Tug",
+        "meaning": "Humility, humor, and affectionate closeness between in-laws."
+      },
+      {
+        "item": "Stacked Clay Pots (Samput)",
+        "meaning": "Overcoming life’s hurdles together with courage."
+      }
+    ],
+    "etiquette": {
+      "do": [
+        "Stand close near the entrance doorway to cheer and laugh along—Gujarati welcomes thrive on joyful warmth!"
+      ],
+      "avoid": [
+        "Avoid blocking the bride’s mother or the groom’s parents from reaching the welcome tray."
+      ]
+    },
+    "nuance": "Inside the mandap, Gujarati weddings also feature Madhuparka (sweet honey-and-milk welcome) and lively garba nights filling the week with swirling color.",
+    "relatedIds": [
+      "baraat-procession",
+      "knocking-on-door",
+      "ganesh-puja"
+    ]
   }
 ]

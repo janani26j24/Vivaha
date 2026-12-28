@@ -262,5 +262,29 @@
         "feedback": "Always remove shoes before stepping onto mosque prayer carpets and keep quiet during prayers."
       }
     ]
+  },
+  {
+    "id": "sc-kerala-sadya",
+    "traditionId": "kerala-sadya-pudava",
+    "regionId": "south-asia",
+    "title": "Dining at a Kerala Banana-Leaf Sadya",
+    "prompt": "You’ve just finished a delicious 22-dish Kerala wedding sadya served on a fresh green banana leaf and notice everyone wrapping up.",
+    "options": [
+      {
+        "label": "Fold the banana leaf inward toward yourself as a warm sign of gratitude to the hosts and cooks.",
+        "verdict": "best",
+        "feedback": "Spot-on! Folding the leaf inward toward yourself honors a joyful feast and delights local hosts."
+      },
+      {
+        "label": "Fold the banana leaf outward away from yourself across the table.",
+        "verdict": "tricky",
+        "feedback": "In Kerala custom, folding the leaf away from you is reserved for somber occasions—always fold it inward at a wedding!"
+      },
+      {
+        "label": "Ask for a plastic plate because you don’t want to eat off a leaf.",
+        "verdict": "tricky",
+        "feedback": "Eating from the fresh banana leaf is part of the feast’s charm (and eco-friendly tradition)—just ask politely for a spoon if you prefer one!"
+      }
+    ]
   }
 ]

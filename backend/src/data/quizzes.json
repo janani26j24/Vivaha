@@ -376,5 +376,47 @@
     ],
     "answerIndex": 0,
     "explanation": "The groom’s family hosts the walima as a generous banquet welcoming relatives, neighbors, and guests to celebrate the new marriage."
+  },
+  {
+    "id": "q-bengali-shubho",
+    "regionId": "south-asia",
+    "traditionId": "bengali-shubho-drishti",
+    "question": "In a Bengali Shubho Drishti ceremony, what does the bride hold over her eyes before her first auspicious glance?",
+    "options": [
+      "A folded white silk handkerchief",
+      "Two fresh betel leaves (paan)",
+      "A pair of marigold garlands",
+      "A painted wooden fan"
+    ],
+    "answerIndex": 1,
+    "explanation": "Seated on a lifted wooden pidi, the bride shields her gaze with fresh betel leaves while circling seven times before lowering them amid blowing conch shells."
+  },
+  {
+    "id": "q-kerala-leaf",
+    "regionId": "south-asia",
+    "traditionId": "kerala-sadya-pudava",
+    "question": "After finishing a joyful Kerala wedding sadya feast, how do guests politely fold their banana leaf to show appreciation?",
+    "options": [
+      "Inward toward themselves",
+      "Completely rolled into a tight tube",
+      "Outward away from themselves",
+      "Torn gently down the center"
+    ],
+    "answerIndex": 0,
+    "explanation": "Folding the banana leaf inward toward yourself warmly thanks the hosts and cooks for a delicious celebratory meal."
+  },
+  {
+    "id": "q-gujarati-ponkvu",
+    "regionId": "south-asia",
+    "traditionId": "gujarati-ponkvu",
+    "question": "What affectionate, playful gesture does the bride’s mother famously perform during a Gujarati Ponkvu welcome?",
+    "options": [
+      "Hides the groom’s watch in a rice bowl",
+      "Gently tugs the groom’s nose to remind him to stay humble and loving",
+      "Asks the groom to sing an opera aria",
+      "Pins a silver coin to his collar"
+    ],
+    "answerIndex": 1,
+    "explanation": "The playful nose tug melts nerves and warmly reminds the groom to remain humble and cherishing in his new family."
   }
 ]

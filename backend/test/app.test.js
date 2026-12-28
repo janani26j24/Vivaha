@@ -34,17 +34,17 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(health.counts.regions, 6);
     assert.equal(health.counts.stages, 5);
     assert.equal(health.counts.categories, 6);
-    assert.equal(health.counts.traditions, 42);
-    assert.equal(health.counts.quizzes, 27);
-    assert.equal(health.counts.scenarios, 11);
+    assert.equal(health.counts.traditions, 48);
+    assert.equal(health.counts.quizzes, 30);
+    assert.equal(health.counts.scenarios, 12);
 
     const bundleRes = await fetch(`${ctx.baseUrl}/api/bundle`);
     assert.equal(bundleRes.status, 200);
     const bundle = await bundleRes.json();
-    assert.equal(bundle.traditions.length, 42);
-    assert.equal(bundle.regions.reduce((sum, r) => sum + r.count, 0), 42);
-    assert.equal(bundle.stages.reduce((sum, s) => sum + s.count, 0), 42);
-    assert.equal(bundle.categories.reduce((sum, c) => sum + c.count, 0), 42);
+    assert.equal(bundle.traditions.length, 48);
+    assert.equal(bundle.regions.reduce((sum, r) => sum + r.count, 0), 48);
+    assert.equal(bundle.stages.reduce((sum, s) => sum + s.count, 0), 48);
+    assert.equal(bundle.categories.reduce((sum, c) => sum + c.count, 0), 48);
   } finally {
     await ctx.close();
   }
@@ -72,7 +72,7 @@ test('traditions endpoint filters by region, stage, and search query', async () 
     const byCatRes = await fetch(`${ctx.baseUrl}/api/traditions?category=sacred-vows`);
     const byCatBody = await byCatRes.json();
     assert.equal(byCatRes.status, 200);
-    assert.equal(byCatBody.count, 10);
+    assert.equal(byCatBody.count, 12);
     assert.ok(byCatBody.traditions.every((t) => t.categoryId === 'sacred-vows'));
 
     const qRes = await fetch(`${ctx.baseUrl}/api/traditions?q=turmeric`);
@@ -132,7 +132,7 @@ test('quizzes and scenarios endpoints return valid educational content', async (
     const scRes = await fetch(`${ctx.baseUrl}/api/scenarios`);
     const scBody = await scRes.json();
     assert.equal(scRes.status, 200);
-    assert.equal(scBody.count, 11);
+    assert.equal(scBody.count, 12);
     for (const sc of scBody.scenarios) {
       assert.equal(sc.options.filter((o) => o.verdict === 'best').length, 1);
     }
