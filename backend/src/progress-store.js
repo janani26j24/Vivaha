@@ -1,87 +1,111 @@
-import fs from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const MAX_SNAPSHOTS = 200;
-const SNAPSHOT_FIELDS = ['deviceId', 'learned', 'mastered', 'journeysCompleted', 'streak', 'updatedAt'];
+const DEFAULT_FILE = fileURLToPath(new URL('../storage/progress.json', import.meta.url));
 
-function isSnapshot(value) {
-  return (
-    value !== null &&
-    typeof value === 'object' &&
-    typeof value.deviceId === 'string' &&
-    typeof value.updatedAt === 'string' &&
-    SNAPSHOT_FIELDS.every((field) => field in value)
-  );
+export const SNAPSHOT_LIMITS = {
+  learned: 1000,
+  bookmarked: 1000,
+  journeysCompleted: 1000,
+  quizzesTaken: 10000,
+  streak: 3650,
+};
+
+export function emptyStore() {
+  return { version: 1, snapshots: {} };
+}
+
+export function validateSnapshotPayload(payload) {
+  const errors = [];
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return { errors: ['Request body must be a JSON object.'], value: null };
+  }
+  const deviceId = payload.deviceId;
+  if (typeof deviceId !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(deviceId)) {
+    errors.push('deviceId must be 8-64 characters using letters, numbers, hyphens or underscores.');
+  }
+  const value = { deviceId };
+  for (const [key, max] of Object.entries(SNAPSHOT_LIMITS)) {
+    const raw = payload[key] ?? 0;
+    if (!Number.isInteger(raw) || raw < 0 || raw > max) {
+      errors.push(`${key} must be an integer between 0 and ${max}.`);
+    } else {
+      value[key] = raw;
+    }
+  }
+  const bestScore = payload.bestScore ?? 0;
+  if (!Number.isInteger(bestScore) || bestScore < 0 || bestScore > 100) {
+    errors.push('bestScore must be an integer between 0 and 100.');
+  } else {
+    value.bestScore = bestScore;
+  }
+  return { errors, value: errors.length ? null : value };
 }
 
 export class ProgressStore {
-  constructor(filePath) {
-    this.filePath = filePath;
-    this.snapshots = this.#load();
+  constructor({ file = DEFAULT_FILE } = {}) {
+    this.file = file;
+    this.ensureDir();
   }
 
-  #load() {
-    let raw;
+  ensureDir() {
+    const dir = path.dirname(this.file);
+    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  }
+
+  read() {
     try {
-      raw = fs.readFileSync(this.filePath, 'utf8');
-    } catch (error) {
-      if (error?.code === 'ENOENT') return {};
-      throw error;
-    }
-    try {
-      const parsed = JSON.parse(raw);
-      const snapshots = parsed?.snapshots;
-      if (!snapshots || typeof snapshots !== 'object' || Array.isArray(snapshots)) return {};
-      const clean = {};
-      for (const [deviceId, snapshot] of Object.entries(snapshots)) {
-        if (isSnapshot(snapshot)) clean[deviceId] = snapshot;
+      if (!existsSync(this.file)) return emptyStore();
+      const parsed = JSON.parse(readFileSync(this.file, 'utf8'));
+      if (!parsed || typeof parsed !== 'object' || typeof parsed.snapshots !== 'object' || parsed.snapshots === null) {
+        return emptyStore();
       }
-      return clean;
+      return { version: 1, snapshots: { ...parsed.snapshots } };
     } catch {
-      return {};
+      return emptyStore();
     }
   }
 
-  #save() {
-    fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
-    const tempFile = `${this.filePath}.${process.pid}.tmp`;
-    fs.writeFileSync(tempFile, JSON.stringify({ snapshots: this.snapshots }, null, 2));
-    try {
-      fs.renameSync(tempFile, this.filePath);
-    } catch (error) {
-      if (error?.code !== 'EPERM' && error?.code !== 'EEXIST') throw error;
-      fs.copyFileSync(tempFile, this.filePath);
-      fs.rmSync(tempFile, { force: true });
-    }
+  write(store) {
+    this.ensureDir();
+    const temp = `${this.file}.${process.pid}.${Date.now()}.tmp`;
+    writeFileSync(temp, `${JSON.stringify(store, null, 2)}\n`, 'utf8');
+    renameSync(temp, this.file);
   }
 
   list() {
-    return Object.values(this.snapshots).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const store = this.read();
+    return Object.values(store.snapshots).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   }
 
-  record(input, now = new Date()) {
+  save(value) {
+    const store = this.read();
+    const previous = store.snapshots[value.deviceId];
     const snapshot = {
-      deviceId: input.deviceId,
-      learned: input.learned,
-      mastered: input.mastered,
-      journeysCompleted: input.journeysCompleted,
-      streak: input.streak,
-      updatedAt: now.toISOString(),
+      ...value,
+      createdAt: previous?.createdAt ?? new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
-    this.snapshots[snapshot.deviceId] = snapshot;
-
-    const entries = Object.values(this.snapshots);
-    if (entries.length > MAX_SNAPSHOTS) {
-      entries.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-      this.snapshots = Object.fromEntries(entries.slice(0, MAX_SNAPSHOTS).map((item) => [item.deviceId, item]));
-    }
-
-    this.#save();
+    store.snapshots[value.deviceId] = snapshot;
+    this.write(store);
     return snapshot;
   }
 
   clear() {
-    this.snapshots = {};
-    fs.rmSync(this.filePath, { force: true });
+    this.write(emptyStore());
+  }
+
+  summary() {
+    const snapshots = this.list();
+    return {
+      devices: snapshots.length,
+      totalLearned: snapshots.reduce((sum, item) => sum + (item.learned ?? 0), 0),
+      journeysCompleted: snapshots.reduce((sum, item) => sum + (item.journeysCompleted ?? 0), 0),
+      quizzesTaken: snapshots.reduce((sum, item) => sum + (item.quizzesTaken ?? 0), 0),
+      bestScore: snapshots.reduce((best, item) => Math.max(best, item.bestScore ?? 0), 0),
+    };
   }
 }
+
+export default ProgressStore;

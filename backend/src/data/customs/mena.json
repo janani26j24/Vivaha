@@ -1,0 +1,209 @@
+[
+  {
+    "id": "nikah",
+    "name": "Nikah",
+    "pronunciation": "nee-KAH",
+    "translation": "Marriage contract",
+    "regionId": "mena",
+    "countries": ["Egypt", "Saudi Arabia", "Morocco", "Turkey", "Iran", "Pakistan", "Indonesia", "Worldwide"],
+    "culture": "Muslim",
+    "stage": "ceremony",
+    "themes": ["Union", "Family", "Blessing"],
+    "glyph": "moon-star",
+    "featured": true,
+    "summary": "A sacred contract made by consent before God and witnesses — the nikah is the heart of a Muslim marriage.",
+    "meaning": "Nikah is the Islamic marriage contract. It is a legal and spiritual covenant in which a woman and a man freely consent to marry, witnessed by others and usually solemnized by an imam or qadi. The ceremony is simple and profound: an offer and acceptance, prayers, a sermon (khutbah), and the recording of the agreement.\n\nThe bride's consent is essential. In many traditions her wali (guardian) represents her in the ceremony, but her agreement is asked for and cannot be forced. A mahr — a gift or sum promised by the groom to the bride — is stated in the contract. It belongs to the bride herself, not to her family, and she may choose to waive it or set its terms.\n\nMuslim weddings around the world add their own flavors: mehndi and baraat in South Asia, zaffa and belly dancing in Egypt, henna nights in North Africa, and walima feasts everywhere. The nikah itself is often quiet and intimate, sometimes held in a mosque and sometimes at home, followed by a larger celebration. Guests should dress modestly, respect any gender seating, and avoid alcohol unless the hosts make clear it is a secular part of the event.",
+    "how": [
+      "The bride's consent is confirmed; she may be asked directly or through her wali, depending on the tradition.",
+      "The imam or officiant delivers a khutbah and recites prayers and Qur'anic verses.",
+      "The offer and acceptance (ijab and qabul) are spoken, and the mahr is stated and agreed.",
+      "Witnesses sign the marriage contract, and the couple and families make du'a for blessing.",
+      "A walima feast and cultural celebrations follow, often with music, food and photographs."
+    ],
+    "symbols": [
+      { "name": "The contract", "meaning": "Consent made explicit and witnessed — marriage as a serious, mutual covenant." },
+      { "name": "Mahr", "meaning": "A gift promised to the bride herself, honoring her security and independence." },
+      { "name": "Du'a", "meaning": "Prayers asking God to bless the couple with love, mercy and tranquility." }
+    ],
+    "dos": [
+      "Dress modestly and follow the family's guidance on gender seating.",
+      "Offer congratulations such as 'Mabrook' or 'Barakallahu lakuma'.",
+      "Ask before photographing, especially during prayers or contract signing.",
+      "Accept food and sweets; they are part of the walima hospitality."
+    ],
+    "donts": [
+      "Avoid alcohol and pork at the event unless the hosts explicitly say otherwise.",
+      "Do not touch guests of the opposite gender if physical contact is not customary.",
+      "Avoid making jokes about the mahr or suggesting the bride was 'sold'.",
+      "Do not assume the bride did not consent — her free agreement is a condition of the nikah."
+    ],
+    "phrase": { "text": "Mabrook", "language": "Arabic", "meaning": "Congratulations — a warm blessing for a new couple." },
+    "funFact": "The mahr is often misunderstood as a 'bride price'. In Islamic law it is a gift from the groom to the bride that becomes her own property — she can spend, save or waive it as she chooses.",
+    "related": ["sofreh-aghd", "henna-night", "jing-cha"]
+  },
+  {
+    "id": "sofreh-aghd",
+    "name": "Sofreh Aghd",
+    "pronunciation": "sof-REH ahgd",
+    "translation": "The wedding spread",
+    "regionId": "mena",
+    "countries": ["Iran", "United States", "Canada", "United Kingdom", "Germany"],
+    "culture": "Persian",
+    "stage": "ceremony",
+    "themes": ["Blessing", "Union", "Prosperity"],
+    "glyph": "mirror",
+    "featured": true,
+    "summary": "A mirror, candles, honey and a sewn cloth: the Persian wedding spread turns every object into a wish for the couple's future.",
+    "meaning": "Sofreh Aghd is the ceremonial spread laid out for a Persian wedding, traditionally on the floor facing the direction of the rising sun. It is both an art installation and a prayer: nearly every item on it carries a wish for the couple.\n\nThe centerpiece is a mirror, representing light and a bright future. Two candelabras stand on either side, and when the couple sit before the mirror, the groom sees the bride's reflection. A cloth sewn together from two pieces of fabric symbolizes two families becoming one. Honey is shared so life will be sweet; eggs, apples, pomegranates, rice, coins, rose water and greens carry wishes for fertility, health, abundance and freshness. A Qur'an or a book of Persian poetry may be placed on the spread, and a cup of honey is offered to the couple.\n\nDuring the ceremony, the bride is often veiled, and female relatives hold a piece of fabric over the couple's heads while two sugar cones are rubbed together and sprinkled over them — a wish for sweetness. The ritual is joyful and full of poetry, with the mirror as its quiet, luminous center.",
+    "how": [
+      "The sofreh is arranged on an embroidered cloth with the mirror, candles, honey, fruit, coins, greens and other symbolic items.",
+      "The couple sit before the mirror, often with the bride veiled and the groom seeing her reflection for the first time.",
+      "An elder or officiant offers prayers and blessings; the couple may share a spoonful of honey.",
+      "Female relatives rub sugar cones together over a cloth above the couple's heads, showering them with sweetness.",
+      "The veil may be lifted, gifts are exchanged, and the celebration continues with music, dancing and food."
+    ],
+    "symbols": [
+      { "name": "Mirror", "meaning": "Light, clarity and a bright future reflected back to the couple." },
+      { "name": "Honey", "meaning": "A sweet life, shared deliberately in the first moments of the ceremony." },
+      { "name": "Sewn cloth", "meaning": "Two pieces joined into one — two families becoming one." }
+    ],
+    "dos": [
+      "Remove your shoes if the ceremony is in a home and shoes are left at the door.",
+      "Admire the sofreh from a respectful distance and ask before touching any item.",
+      "Accept sweets, tea or sharbat when offered.",
+      "Join the applause and cheers after the ceremony; it is a happy, communal moment."
+    ],
+    "donts": [
+      "Do not step over or reach across the sofreh.",
+      "Avoid touching the candles, mirror, eggs or sewn cloth.",
+      "Do not film over the shoulders of the couple during the mirror moment.",
+      "Avoid alcohol at the ceremony if the family is Muslim or has asked for a halal event."
+    ],
+    "phrase": { "text": "Mobarak basheh", "language": "Persian", "meaning": "May you be blessed — a warm congratulations to the couple." },
+    "funFact": "The sofreh is often kept as a family heirloom: the embroidered cloth, mirror and candelabras may be passed down and reused at the weddings of the next generation.",
+    "related": ["nikah", "henna-night", "bread-salt-wine"]
+  },
+  {
+    "id": "henna-night",
+    "name": "Henna Night",
+    "pronunciation": "LAY-lat al-HIN-nah",
+    "translation": "Night of henna",
+    "regionId": "mena",
+    "countries": ["Morocco", "Algeria", "Tunisia", "Libya", "Egypt"],
+    "culture": "North African · Amazigh & Arab",
+    "stage": "pre",
+    "themes": ["Joy", "Blessing", "Roots"],
+    "glyph": "hand",
+    "summary": "The night before the wedding, a North African bride is painted with henna, dressed in gold and celebrated by the women of both families.",
+    "meaning": "Laylat al-Hinna, the henna night, is one of the most beloved pre-wedding rituals in Morocco and across North Africa. The bride's hands and feet are painted with intricate henna designs by a negafa or henna artist, often while women sing, play frame drums and celebrate around her. The henna is baraka — blessing — and is traditionally believed to protect the bride from the evil eye and bring good fortune.\n\nIn many Moroccan families, the henna itself arrives in a procession from the groom's family, carried on a decorated tray with candles, sweets, clothes and jewelry. The bride changes into a beautiful embroidered kaftan or takchita, and her hands are wrapped in decorative fabric or gloves so the henna can set. Gold jewelry is draped on her as a sign of love and prosperity.\n\nFood and hospitality are central: trays of sweets, mint tea, and sometimes a full dinner are served to guests. Music ranges from traditional Andalusian and Amazigh songs to modern DJs, depending on the family. In Algeria, Tunisia and Libya, similar henna nights take place with their own songs, colors and customs.",
+    "how": [
+      "The bride's henna is prepared and blessed; in some families it is delivered from the groom's home in a musical procession.",
+      "The henna artist paints elaborate designs on the bride's hands and feet, often with the help of female relatives.",
+      "The bride changes into a traditional kaftan or takchita and is adorned with gold jewelry.",
+      "Her henna is wrapped or covered, and guests enjoy music, sweets and mint tea around her.",
+      "The women sing and dance late into the night, celebrating the bride's last night before the wedding."
+    ],
+    "symbols": [
+      { "name": "Henna", "meaning": "Baraka (blessing), protection and good fortune for the bride." },
+      { "name": "Gold jewelry", "meaning": "Prosperity, family pride and the groom's affection." },
+      { "name": "Candles & trays", "meaning": "Light, celebration and the formal presentation of gifts." }
+    ],
+    "dos": [
+      "Wear something festive and modest; traditional kaftans or smart outfits fit well.",
+      "Admire the bride's henna and gold, and offer warm wishes.",
+      "Accept mint tea and sweets when they are passed around.",
+      "Ask before taking close-up photographs of the bride or henna artist."
+    ],
+    "donts": [
+      "Do not touch the bride's wet henna or gold jewelry.",
+      "Avoid pointing at the bride's hands or taking photos without permission.",
+      "Do not comment on the bride's appearance in a critical or envious way; the night is about blessings.",
+      "Avoid refusing hospitality without a kind explanation."
+    ],
+    "phrase": { "text": "Mabrouk", "language": "Moroccan Arabic", "meaning": "Congratulations — blessed and joyful." },
+    "funFact": "In some Moroccan families, the henna night is hosted by the groom's family and the bride's family separately, each with its own songs and celebrations.",
+    "related": ["mehndi", "sofreh-aghd", "nikah"]
+  },
+  {
+    "id": "breaking-the-glass",
+    "name": "Breaking the Glass",
+    "pronunciation": "brek-ing thuh glas",
+    "translation": "Shevirat ha-kos",
+    "regionId": "mena",
+    "countries": ["Israel", "United States", "United Kingdom", "Canada", "France", "Argentina"],
+    "culture": "Jewish",
+    "stage": "ceremony",
+    "themes": ["Roots", "Blessing", "Union"],
+    "glyph": "glass",
+    "summary": "A glass is wrapped, placed underfoot and broken — and a room erupts in 'Mazel tov!' A Jewish wedding remembers sorrow even in its greatest joy.",
+    "meaning": "At the climax of a Jewish wedding ceremony, a glass is wrapped in cloth and placed on the ground. The groom — or, in many contemporary weddings, both partners — steps on it and breaks it. The room shouts 'Mazel tov!' and the celebration begins in earnest.\n\nThe breaking of the glass carries layers of meaning. The most cited is a reminder of the destruction of the Temple in Jerusalem: even at the peak of personal joy, we remember the brokenness of the world and commit to helping repair it. Other interpretations see the glass as fragile as life and love, and the breaking as a prayer that the couple's joy should be as overflowing as the shattered pieces.\n\nThe ceremony takes place under a chuppah, a wedding canopy open on all sides to symbolize hospitality and the tent of Abraham and Sarah. The couple sign a ketubah (marriage contract), share wine, and hear the Sheva Brachot — seven blessings. Customs vary across Ashkenazi, Sephardi, Mizrahi, Reform, Conservative and Orthodox communities. After the glass breaks, guests often dance the hora, lift the couple on chairs and celebrate with food and music.",
+    "how": [
+      "The couple sign the ketubah and gather under the chuppah with both families.",
+      "Blessings are said over wine, and the couple share a cup.",
+      "The Sheva Brachot, seven blessings, are recited; the bride may circle the groom seven times in some traditions.",
+      "A glass wrapped in cloth is placed under the groom's foot and broken.",
+      "Everyone shouts 'Mazel tov!' and the reception begins, often with the hora and celebratory dancing."
+    ],
+    "symbols": [
+      { "name": "The broken glass", "meaning": "A memory of the Temple's destruction and a commitment to repair a broken world." },
+      { "name": "Chuppah", "meaning": "An open-sided canopy that welcomes guests and mirrors the couple's first home." },
+      { "name": "Ketubah", "meaning": "The marriage contract that spells out the couple's mutual obligations." }
+    ],
+    "dos": [
+      "Shout 'Mazel tov!' when the glass breaks — that is your cue.",
+      "Dress according to the family's level of observance; modest, smart clothing is safe.",
+      "Join the hora if you are comfortable, and follow the circle's lead.",
+      "Respect Shabbat rules if the wedding is Orthodox — no phones or photos."
+    ],
+    "donts": [
+      "Do not touch the chuppah, wine cups or the glass before the ceremony.",
+      "Do not photograph during Shabbat or prayers if the family has asked you not to.",
+      "Avoid jokes or stereotypes about Jewish customs or money.",
+      "Do not step on the glass after the groom; leave the pieces for the family."
+    ],
+    "phrase": { "text": "Mazel tov", "language": "Hebrew & Yiddish", "meaning": "Good luck and congratulations — shouted when the glass breaks." },
+    "funFact": "Some couples keep the shards of their broken glass and turn them into a mezuzah, a piece of jewelry or a small keepsake for their home.",
+    "related": ["handfasting", "stefana", "saptapadi"]
+  },
+  {
+    "id": "zaffa",
+    "name": "Zaffa",
+    "pronunciation": "ZAH-fah",
+    "translation": "Wedding procession",
+    "regionId": "mena",
+    "countries": ["Egypt", "Sudan", "Jordan", "Lebanon", "United Arab Emirates"],
+    "culture": "Egyptian & wider Arab",
+    "stage": "festivity",
+    "themes": ["Joy", "Family", "Welcome"],
+    "glyph": "drum",
+    "summary": "Drums, candles and dancing: the zaffa is a joyous procession that escorts the couple into their celebration.",
+    "meaning": "Zaffa means 'procession', and in Egypt and across the Arab world it is the festive march that brings the couple into their wedding celebration. A troupe of musicians plays the tabla, mizmar and duff, while dancers spin candles or swords and the family claps and sings. The couple walk, dance or are carried along in the middle of the joyful crowd.\n\nThe zaffa may begin outside the bride's home or at the entrance to the venue, announcing to the whole neighborhood that a wedding is happening. In Egypt, a zaffa for the bride and a zaffa for the couple are both common. Today DJs, laser lights and even drone footage appear alongside the traditional band, but the structure is old: music leads, family follows, the couple is celebrated.\n\nThe atmosphere is loud and full of love. As a guest, clap along, keep the aisle clear so the dancers can move, and let the family have the first moments with the couple. It is perfectly fine to take photos from the side; just do not step into the procession or block the musicians.",
+    "how": [
+      "A band and dancers gather outside the venue or at the entrance, warming up the crowd with drums and songs.",
+      "The couple arrive, often in a decorated car, and are greeted with ululations and applause.",
+      "The zaffa moves into the venue with musicians and dancers leading the couple through the crowd.",
+      "Guests clap, sing and dance in place as the couple passes, with photos taken from the sides.",
+      "The couple reach the stage or head table, and the party continues with food, music and dancing."
+    ],
+    "symbols": [
+      { "name": "Tabla & mizmar", "meaning": "The drum and reed flute that set the celebratory rhythm." },
+      { "name": "Candle dancers", "meaning": "Candelabra balanced in dance — a spectacular sign of light and joy." },
+      { "name": "Ululation (zaghrouta)", "meaning": "A high-pitched cry of joy used to celebrate the couple's arrival." }
+    ],
+    "dos": [
+      "Clap and sway with the music; it is fine to join in from your seat.",
+      "Keep the center aisle clear for the band, dancers and couple.",
+      "Take photos from the side, and ask before filming individuals close up.",
+      "Accept sweets, tea or coffee when offered."
+    ],
+    "donts": [
+      "Do not walk into or across the procession.",
+      "Avoid touching candles or dancers' props.",
+      "Do not play loud music over the band or start a competing chant.",
+      "Avoid alcohol if the family is Muslim, unless the hosts make clear it is a secular event."
+    ],
+    "phrase": { "text": "Zaffa", "language": "Egyptian Arabic", "meaning": "A wedding procession with music, dancing and celebration." },
+    "funFact": "Some zaffa troupes include tanoura dancers, whose spinning robes create a kaleidoscope of color — a modern extension of an old Egyptian tradition.",
+    "related": ["baraat", "second-line", "bersanding"]
+  }
+]

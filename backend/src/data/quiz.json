@@ -1,0 +1,362 @@
+[
+  {
+    "id": "q01",
+    "customId": "saptapadi",
+    "regionId": "south-asia",
+    "question": "What does 'Saptapadi' mean?",
+    "options": ["Seven steps", "Seven blessings", "Seven days", "Seven knots"],
+    "correctIndex": 0,
+    "explanation": "Saptapadi means 'seven steps'. Each step around the sacred fire accompanies a promise about the couple's life together."
+  },
+  {
+    "id": "q02",
+    "customId": "mehndi",
+    "regionId": "south-asia",
+    "question": "What is mehndi paste made from?",
+    "options": ["Crushed henna leaves", "Sandalwood and turmeric", "Crushed marigold petals", "Rice flour and lime"],
+    "correctIndex": 0,
+    "explanation": "Mehndi is made from crushed henna leaves. The natural dye stains skin a deep reddish-brown and also has a cooling effect."
+  },
+  {
+    "id": "q03",
+    "customId": "anand-karaj",
+    "regionId": "south-asia",
+    "question": "How many rounds does a couple make around the Guru Granth Sahib during Anand Karaj?",
+    "options": ["Two", "Three", "Four", "Seven"],
+    "correctIndex": 2,
+    "explanation": "The couple makes four rounds, one for each of the four Laavan hymns that describe stages of love and spiritual union."
+  },
+  {
+    "id": "q04",
+    "customId": "baraat",
+    "regionId": "south-asia",
+    "question": "What is a baraat?",
+    "options": ["The bride's farewell", "The groom's wedding procession", "A henna night", "A gift of sweets"],
+    "correctIndex": 1,
+    "explanation": "A baraat is the groom's joyful procession to the wedding venue, with drums, dancing and well-wishers."
+  },
+  {
+    "id": "q05",
+    "customId": "vidaai",
+    "regionId": "south-asia",
+    "question": "In vidaai, what does the bride traditionally throw backward over her head?",
+    "options": ["Flowers and water", "Rice and coins", "Wheat and salt", "Sugar and petals"],
+    "correctIndex": 1,
+    "explanation": "The bride throws rice and coins backward into a cloth held by her mother or another elder, without looking back."
+  },
+  {
+    "id": "q06",
+    "customId": "san-san-kudo",
+    "regionId": "east-asia",
+    "question": "How many total sips does each person take in san-san-kudo?",
+    "options": ["Three", "Six", "Nine", "Twelve"],
+    "correctIndex": 2,
+    "explanation": "Each person takes three sips from each of three cups, for nine sips in total — the 'three-three-nine' that gives the ritual its name."
+  },
+  {
+    "id": "q07",
+    "customId": "jing-cha",
+    "regionId": "east-asia",
+    "question": "In a traditional Chinese wedding tea ceremony, which side is usually served first?",
+    "options": ["The bride's friends", "The groom's family, beginning with the eldest", "The couple themselves", "The youngest children"],
+    "correctIndex": 1,
+    "explanation": "Traditionally the groom's family is served first, beginning with the eldest, followed by the bride's family. Many modern families adapt the order."
+  },
+  {
+    "id": "q08",
+    "customId": "paebaek",
+    "regionId": "east-asia",
+    "question": "What is tossed toward the bride during paebaek?",
+    "options": ["Rice and coins", "Dates and chestnuts", "Flower petals", "Tea leaves"],
+    "correctIndex": 1,
+    "explanation": "Elders toss jujubes (dates) and chestnuts toward the bride, who tries to catch them in her hanbok skirt. The number caught is said to foretell children."
+  },
+  {
+    "id": "q09",
+    "customId": "trau-cau",
+    "regionId": "east-asia",
+    "question": "What do betel leaf and areca nut symbolize in Vietnamese wedding tradition?",
+    "options": ["Wealth and land", "Loyalty and togetherness", "Fertility and rain", "Wisdom and old age"],
+    "correctIndex": 1,
+    "explanation": "The betel vine wraps around the areca palm, so the two are inseparable — a symbol of loyalty, love and togetherness."
+  },
+  {
+    "id": "q10",
+    "customId": "double-happiness",
+    "regionId": "east-asia",
+    "question": "What does the character 囍 mean?",
+    "options": ["Double luck", "Double happiness", "Forever love", "Family blessing"],
+    "correctIndex": 1,
+    "explanation": "囍 is made of two 'joy' characters placed side by side and is read as 'double happiness', the emblem of a Chinese wedding."
+  },
+  {
+    "id": "q11",
+    "customId": "seserahan",
+    "regionId": "southeast-asia",
+    "question": "Who sends the seserahan trays, and to whom?",
+    "options": ["The bride's family to the groom's family", "The groom's family to the bride's family", "The couple to their guests", "The guests to the couple"],
+    "correctIndex": 1,
+    "explanation": "The groom's family sends decorated trays of gifts to the bride's family before the wedding, showing care and readiness to provide."
+  },
+  {
+    "id": "q12",
+    "customId": "rod-nam-sang",
+    "regionId": "southeast-asia",
+    "question": "What do elders pour over the couple's hands in Rod Nam Sang?",
+    "options": ["Rose petals and rice", "Blessed water from a conch shell", "Coconut milk", "Sandalwood oil"],
+    "correctIndex": 1,
+    "explanation": "Elders pour lustral water from a conch shell over the couple's hands while offering blessings — the 'pouring water for the marriage' ceremony."
+  },
+  {
+    "id": "q13",
+    "customId": "bersanding",
+    "regionId": "southeast-asia",
+    "question": "What does the Malay phrase 'raja sehari' mean?",
+    "options": ["King and queen for a day", "A feast for a thousand guests", "Two families become one", "Blessing of the elders"],
+    "correctIndex": 0,
+    "explanation": "At bersanding, the couple sit on a decorated dais and are affectionately called 'raja sehari' — king and queen for a day."
+  },
+  {
+    "id": "q14",
+    "customId": "cord-veil-coins",
+    "regionId": "southeast-asia",
+    "question": "How many coins are traditionally used in the Filipino arras?",
+    "options": ["Seven", "Ten", "Thirteen", "Twenty-one"],
+    "correctIndex": 2,
+    "explanation": "The arras are thirteen blessed coins, often linked to the thirteen months of the year, given by the groom to the bride as a pledge of provision."
+  },
+  {
+    "id": "q15",
+    "customId": "kat-sork",
+    "regionId": "southeast-asia",
+    "question": "What does the Khmer hair-cutting ceremony, Kat Sork, symbolize?",
+    "options": ["Beauty and wealth", "Cutting away past troubles for a fresh start", "Fertility and children", "Respect for the ancestors only"],
+    "correctIndex": 1,
+    "explanation": "The symbolic trims 'cut away' past misfortunes and imperfections, letting the couple begin married life with hope and good fortune."
+  },
+  {
+    "id": "q16",
+    "customId": "nikah",
+    "regionId": "mena",
+    "question": "In a nikah, who does the mahr belong to?",
+    "options": ["The bride's father", "The groom's family", "The bride herself", "The mosque"],
+    "correctIndex": 2,
+    "explanation": "The mahr is a gift promised to the bride herself. It becomes her own property, and she may set its terms, spend it or waive it."
+  },
+  {
+    "id": "q17",
+    "customId": "sofreh-aghd",
+    "regionId": "mena",
+    "question": "What does the mirror on a Persian sofreh aghd represent?",
+    "options": ["Vanity and beauty", "Light and a bright future", "The bride's ancestors", "Fertility and children"],
+    "correctIndex": 1,
+    "explanation": "The mirror represents light and a bright future. The groom sees the bride's reflection in it during the ceremony."
+  },
+  {
+    "id": "q18",
+    "customId": "henna-night",
+    "regionId": "mena",
+    "question": "When is the North African henna night usually held?",
+    "options": ["A month before the wedding", "The night before the wedding", "After the honeymoon", "On the couple's first anniversary"],
+    "correctIndex": 1,
+    "explanation": "Laylat al-Hinna is held the night before the wedding, when the bride's hands and feet are painted with henna and the women celebrate."
+  },
+  {
+    "id": "q19",
+    "customId": "breaking-the-glass",
+    "regionId": "mena",
+    "question": "What is one widely cited meaning of breaking the glass at a Jewish wedding?",
+    "options": ["Warding off envy", "Remembering the destruction of the Temple even in joy", "Sealing the ketubah", "Welcoming the prophet Elijah"],
+    "correctIndex": 1,
+    "explanation": "The most cited meaning is a reminder of the Temple's destruction: even at the height of joy, the couple remembers a broken world and commits to repair."
+  },
+  {
+    "id": "q20",
+    "customId": "zaffa",
+    "regionId": "mena",
+    "question": "What is a zaffa?",
+    "options": ["A bridal gift", "A musical wedding procession", "A henna design", "A marriage contract"],
+    "correctIndex": 1,
+    "explanation": "Zaffa means 'procession': a band, dancers and family escort the couple into their celebration with drums, flutes and singing."
+  },
+  {
+    "id": "q21",
+    "customId": "handfasting",
+    "regionId": "europe",
+    "question": "Which everyday phrase likely comes from the custom of handfasting?",
+    "options": ["Jumping the broom", "Tying the knot", "Something blue", "Breaking the glass"],
+    "correctIndex": 1,
+    "explanation": "Handfasting bound a couple's hands with cord — literally 'tying the knot' — and the phrase has outlived the old betrothal custom."
+  },
+  {
+    "id": "q22",
+    "customId": "stefana",
+    "regionId": "europe",
+    "question": "What joins the two stefana crowns in a Greek Orthodox wedding?",
+    "options": ["A ribbon", "A chain of olive leaves", "A gold coin", "A white cord"],
+    "correctIndex": 0,
+    "explanation": "A ribbon links the two crowns, and the koumbaros swaps them three times as a sign of the couple's unity and equality."
+  },
+  {
+    "id": "q23",
+    "customId": "oczepiny",
+    "regionId": "europe",
+    "question": "What happens to the bride at oczepiny?",
+    "options": ["She receives thirteen coins", "Her veil is removed and a lace cap is placed on her head", "She breaks a glass with her foot", "She jumps over a broom"],
+    "correctIndex": 1,
+    "explanation": "At midnight her veil is removed, her braids are undone and a married woman places a lace czepiec on her head, welcoming her into married life."
+  },
+  {
+    "id": "q24",
+    "customId": "bread-salt-wine",
+    "regionId": "europe",
+    "question": "In the bread, salt and wine welcome, what does salt represent?",
+    "options": ["Abundance and plenty", "Flavor, preservation and protection", "Sweetness and romance", "Fertility and children"],
+    "correctIndex": 1,
+    "explanation": "Bread stands for abundance, wine for joy, and salt for flavor, preservation and protection from harm."
+  },
+  {
+    "id": "q25",
+    "customId": "something-four",
+    "regionId": "europe",
+    "question": "In 'something old, something new, something borrowed, something blue', which item stands for continuity with the past?",
+    "options": ["Something old", "Something new", "Something borrowed", "Something blue"],
+    "correctIndex": 0,
+    "explanation": "'Something old' links the bride to family history and the generations before her; 'something new' stands for optimism about the future."
+  },
+  {
+    "id": "q26",
+    "customId": "kola-nut",
+    "regionId": "africa",
+    "question": "What does the Igbo proverb 'He who brings kola brings life' emphasize?",
+    "options": ["Kola is a valuable cash crop", "Kola is a sacred gift of hospitality and life", "Kola must be eaten before meat", "Kola is only for elders"],
+    "correctIndex": 1,
+    "explanation": "Kola nut is a sacred symbol of life and welcome among the Igbo; sharing it creates a bond between host and guest, and between families."
+  },
+  {
+    "id": "q27",
+    "customId": "four-elements",
+    "regionId": "africa",
+    "question": "In Tasting the Four Elements, which flavor represents sweetness and joy?",
+    "options": ["Cayenne", "Vinegar", "Lemon", "Honey"],
+    "correctIndex": 3,
+    "explanation": "Honey is the final, sweet taste, standing for joy and tenderness after the sour, bitter and hot seasons of marriage."
+  },
+  {
+    "id": "q28",
+    "customId": "tej-gursha",
+    "regionId": "africa",
+    "question": "What is gursha in an Ethiopian celebration?",
+    "options": ["A honey wine flask", "A hand-fed mouthful of food given as a sign of love", "A shoulder dance", "A coffee ceremony prayer"],
+    "correctIndex": 1,
+    "explanation": "Gursha is a mouthful of food — often injera wrapped around stew — placed gently into someone's mouth as a sign of affection and respect."
+  },
+  {
+    "id": "q29",
+    "customId": "adinkra-kente",
+    "regionId": "africa",
+    "question": "Which Adinkra symbol means 'go back and get it' — learn from the past?",
+    "options": ["Gye Nyame", "Sankofa", "Dwennimmen", "Funtunfunefu"],
+    "correctIndex": 1,
+    "explanation": "Sankofa, often shown as a bird reaching backward, teaches that it is not wrong to return for what you have forgotten."
+  },
+  {
+    "id": "q30",
+    "customId": "ruracio",
+    "regionId": "africa",
+    "question": "During Kikuyu ruracio negotiations, who is traditionally expected to remain silent?",
+    "options": ["The bride", "The groom", "The bride's mother", "The spokesman"],
+    "correctIndex": 1,
+    "explanation": "The groom traditionally stays silent while elders negotiate; a chosen spokesman speaks on his behalf."
+  },
+  {
+    "id": "q31",
+    "customId": "el-lazo",
+    "regionId": "americas",
+    "question": "What shape is the lasso arranged in around the couple?",
+    "options": ["A circle", "A triangle", "A figure eight", "A heart"],
+    "correctIndex": 2,
+    "explanation": "The lasso is looped in a figure eight, echoing infinity and the union of two lives."
+  },
+  {
+    "id": "q32",
+    "customId": "jumping-broom",
+    "regionId": "americas",
+    "question": "When does jumping the broom traditionally take place?",
+    "options": ["Before the ceremony, as a pre-wedding game", "At the end of the ceremony, to mark a new household", "During the first dance", "After the cake is cut"],
+    "correctIndex": 1,
+    "explanation": "Near the end of the ceremony, the couple join hands and jump over a decorated broom, sweeping away the past and stepping into a shared life."
+  },
+  {
+    "id": "q33",
+    "customId": "second-line",
+    "regionId": "americas",
+    "question": "In a New Orleans second line, who makes up the 'second line'?",
+    "options": ["The brass band", "The bride and groom", "The guests and community dancing behind the band and couple", "The wedding party only"],
+    "correctIndex": 2,
+    "explanation": "The band and couple lead as the 'first line'; guests and neighbors who dance behind them are the 'second line'."
+  },
+  {
+    "id": "q34",
+    "customId": "black-cake",
+    "regionId": "americas",
+    "question": "Why is Caribbean black cake so dark and rich?",
+    "options": ["It is baked with cocoa powder only", "Dried fruit is soaked in rum and port, with spices and browning", "It is glazed with molasses after baking", "It contains roasted coffee beans"],
+    "correctIndex": 1,
+    "explanation": "Dried fruit soaked for weeks or months in rum and port, plus spices and caramel 'browning', gives black cake its dark color and deep flavor."
+  },
+  {
+    "id": "q35",
+    "customId": "padrinos",
+    "regionId": "americas",
+    "question": "What is compadrazgo?",
+    "options": ["The wedding feast", "The lasting bond between families created by godparent or sponsor roles", "The groom's gift to the bride", "The first dance"],
+    "correctIndex": 1,
+    "explanation": "Compadrazgo is the relationship created when padrinos and madrinas take on sponsor roles — a bond that lasts long after the wedding."
+  },
+  {
+    "id": "q36",
+    "customId": "kava-ceremony",
+    "regionId": "pacific",
+    "question": "What is kava made from?",
+    "options": ["Fermented honey", "The pounded root of a pepper plant", "Coconut milk and ginger", "Steeped tea leaves"],
+    "correctIndex": 1,
+    "explanation": "Kava is made from the pounded root of Piper methysticum, a pepper-family plant grown across the Pacific."
+  },
+  {
+    "id": "q37",
+    "customId": "ie-toga",
+    "regionId": "pacific",
+    "question": "What are 'ie tōga?",
+    "options": ["Samoan fine mats woven from pandanus leaves", "Fijian kava bowls", "Hawaiian flower garlands", "Māori woven cloaks"],
+    "correctIndex": 0,
+    "explanation": "'Ie tōga are Samoan fine mats, hand-woven from pandanus and treasured as living heirlooms exchanged at weddings and funerals."
+  },
+  {
+    "id": "q38",
+    "customId": "lei-exchange",
+    "regionId": "pacific",
+    "question": "In a Hawaiian lei exchange, what do couples often do?",
+    "options": ["Throw their lei into the ocean", "Place garlands over each other's heads and seal it with a kiss", "Exchange lei with the wedding band", "Lay lei at the altar only"],
+    "correctIndex": 1,
+    "explanation": "The couple place lei over each other's heads and seal the exchange with a kiss — a fragrant, visible sign of love and aloha."
+  },
+  {
+    "id": "q39",
+    "customId": "hongi",
+    "regionId": "pacific",
+    "question": "What is a hongi?",
+    "options": ["A Māori kiss", "Pressing noses and foreheads together to share breath", "A traditional cloak", "A gift of greenstone"],
+    "correctIndex": 1,
+    "explanation": "The hongi is a greeting in which two people press noses and foreheads together, sharing the breath of life. It is not a kiss."
+  },
+  {
+    "id": "q40",
+    "customId": "smoking-ceremony",
+    "regionId": "pacific",
+    "question": "Who should lead an Aboriginal smoking ceremony at a wedding?",
+    "options": ["Any wedding planner", "The couple themselves", "A Traditional Owner or Elder with authority for that Country", "The DJ or MC"],
+    "correctIndex": 2,
+    "explanation": "A smoking ceremony should be led by a Traditional Owner, Elder or Aboriginal person with the authority to perform it for that Country."
+  }
+]

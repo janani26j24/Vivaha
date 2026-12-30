@@ -1,0 +1,208 @@
+[
+  {
+    "id": "el-lazo",
+    "name": "El Lazo",
+    "pronunciation": "el LAH-soh",
+    "translation": "The lasso",
+    "regionId": "americas",
+    "countries": ["Mexico", "Cuba", "Colombia", "Venezuela", "Spain", "United States"],
+    "culture": "Mexican & Latin American · Catholic",
+    "stage": "ceremony",
+    "themes": ["Union", "Blessing", "Roots"],
+    "glyph": "rope",
+    "summary": "A rosary or cord looped in a figure eight around the couple: the lasso is a prayer that two lives will stay bound in love.",
+    "meaning": "El Lazo — the lasso — is a wedding ritual popular in Mexico, Cuba, Colombia, Venezuela, Spain and Latino communities in the United States. During the ceremony, a decorative cord or a rosary is draped around the couple's shoulders in a figure-eight shape. It may be placed while they kneel, and it stays there while prayers are said over them.\n\nThe figure eight echoes the infinity symbol: two lives joined as one, with God at the center. The lasso is often made of white cord, flowers or a large rosary, and it may be borrowed from a family or given as a gift. In some Mexican weddings, padrinos (sponsors) are asked to provide the lasso, the arras coins or the veil and to place them during the ceremony.\n\nThe ritual is quiet and prayerful. Guests should stay seated, avoid flash photography, and let the moment breathe. After the blessing, the lasso is removed and often kept as a family keepsake. At the reception, the same families who sponsored the lasso are likely to be the first on the dance floor.",
+    "how": [
+      "After the vows, the couple may kneel or stand before the altar.",
+      "The padrinos or a family member bring forward the lasso — a decorative cord, flower garland or rosary.",
+      "The lasso is looped over the couple's shoulders in a figure eight while prayers are said.",
+      "The couple remain under the lasso for a blessing, often kneeling side by side.",
+      "The lasso is removed and kept, and the Mass or ceremony continues."
+    ],
+    "symbols": [
+      { "name": "Figure-eight loop", "meaning": "Infinity and unity: two lives joined without end." },
+      { "name": "Rosary", "meaning": "Prayer and faith as the foundation of the home." },
+      { "name": "Padrinos", "meaning": "The community that supports and witnesses the marriage." }
+    ],
+    "dos": [
+      "Stay seated and quiet while the lasso and prayers are in progress.",
+      "Dress modestly for the church ceremony.",
+      "Compliment the lasso after the ceremony if you are close to the family.",
+      "Join the reception dancing and congratulate the padrinos."
+    ],
+    "donts": [
+      "Avoid using flash during the blessing.",
+      "Do not step into the aisle or in front of the altar.",
+      "Do not touch or lift the lasso while the couple are under it.",
+      "Avoid jokes about being 'tied down' during the ceremony."
+    ],
+    "phrase": { "text": "¡Felicidades!", "language": "Spanish", "meaning": "Congratulations!" },
+    "funFact": "The lasso is often made by a family member and can be reused at the weddings of cousins and friends; some families use a large rosary that has been in the family for generations.",
+    "related": ["cord-veil-coins", "padrinos", "handfasting"]
+  },
+  {
+    "id": "jumping-broom",
+    "name": "Jumping the Broom",
+    "pronunciation": "JUMP-ing thuh broom",
+    "translation": "A leap into a new household",
+    "regionId": "americas",
+    "countries": ["United States", "Canada", "United Kingdom", "Caribbean"],
+    "culture": "African American & Black diaspora",
+    "stage": "ceremony",
+    "themes": ["Roots", "Union", "Blessing"],
+    "glyph": "broom",
+    "featured": true,
+    "summary": "Hand in hand, the couple leap over a decorated broom — sweeping away an old life and stepping into a shared one.",
+    "meaning": "Jumping the broom is a beloved African American wedding tradition. At the end of the ceremony, a broom decorated with ribbons, flowers or cowrie shells is laid on the floor, and the couple join hands and jump over it together. The act symbolizes sweeping away the past and beginning a new household as partners.\n\nIts history is layered. Broom jumping appears in wedding customs in West Africa and in the British Isles, and in African American communities it became a way for enslaved people to mark a marriage when legal wedlock was denied them. In the 20th century it was largely set aside, then revived during the Black cultural movements of the 1960s and 1970s as a joyful, visible link to ancestors. Today it is a staple of many Black weddings, and the broom is often kept as an heirloom.\n\nThe ritual is usually explained by the officiant before the leap, because its meaning matters. It is not a game or a prop; it is a statement of resilience, love and family. Guests usually cheer and often join in a second, smaller broom-jumping line afterward. If you are close to the couple, you may be asked to decorate the broom — a sweet and meaningful job.",
+    "how": [
+      "The couple or a family member decorates a broom with ribbons, flowers, fabric or cowrie shells.",
+      "Near the end of the ceremony, the officiant explains the custom and its history.",
+      "The broom is placed on the floor in front of the couple, often between them and the exit.",
+      "Joining hands, the couple jump over the broom together while guests cheer.",
+      "The broom is picked up and often displayed at the reception or kept as a family keepsake."
+    ],
+    "symbols": [
+      { "name": "The broom", "meaning": "A new household and the sweeping away of the past." },
+      { "name": "Cowrie shells & ribbons", "meaning": "Beauty, blessing and African heritage." },
+      { "name": "The joint leap", "meaning": "Two people moving forward as one — no one jumps alone." }
+    ],
+    "dos": [
+      "Cheer loudly when the couple jumps.",
+      "Listen to the officiant's explanation of the history.",
+      "Ask before touching or photographing the broom after the ceremony.",
+      "If asked to decorate, bring ribbons, flowers or fabric in the couple's colors."
+    ],
+    "donts": [
+      "Do not treat the broom as a joke or a photo prop during the ceremony.",
+      "Avoid stepping over the broom before the couple does.",
+      "Do not call the tradition 'just for fun' or ignore its history.",
+      "Do not grab the broom for a selfie without asking."
+    ],
+    "phrase": { "text": "Jumping the broom", "language": "English", "meaning": "A ceremonial leap over a decorated broom at the end of a wedding." },
+    "funFact": "The broom is often decorated by a family member and may include cowrie shells, kente ribbon or flowers; many couples display it in their home after the wedding.",
+    "related": ["four-elements", "adinkra-kente", "second-line"]
+  },
+  {
+    "id": "second-line",
+    "name": "Second Line",
+    "pronunciation": "SEK-und lyn",
+    "translation": "The parade behind the band",
+    "regionId": "americas",
+    "countries": ["United States"],
+    "culture": "New Orleans · African American & Creole",
+    "stage": "festivity",
+    "themes": ["Joy", "Roots", "Welcome"],
+    "glyph": "parasol",
+    "summary": "A brass band strikes up, the couple leads the way, and the whole wedding dances out the door and down the street.",
+    "meaning": "A second line is a New Orleans wedding tradition that turns the walk from ceremony to reception into a joyful street parade. A brass band starts to play, the couple leads the way — often waving handkerchiefs or carrying decorated parasols — and guests fall in behind them, dancing as they go. The band and the couple are the 'first line'; everyone who joins the parade is the 'second line'.\n\nThe tradition grows out of Black New Orleans culture: social aid and pleasure clubs, jazz funerals and neighborhood parades. At weddings, the second line is pure celebration. The couple may stop to dance with grandparents, the band might play a few bars of a favorite song, and neighbors come out onto their porches to cheer. Decorated parasols and handkerchiefs are waved in the air, and the route is often short but unforgettable.\n\nIf you are invited to a second line, join in! You do not need to know how to dance; follow the person in front of you and keep moving. Be mindful of traffic if the parade goes into the street, and tip or thank the band if the family has not arranged that already. The point is shared joy — the whole community literally backing the couple as they start their life together.",
+    "how": [
+      "After the ceremony, a brass band begins to play and the couple step out to lead the parade.",
+      "Guests are invited to fall in behind them; handkerchiefs and parasols are handed out.",
+      "The second line dances along the route, often circling the couple and stopping for photos.",
+      "Passersby and neighbors may join; the band keeps the energy up with jazz and R&B.",
+      "The parade arrives at the reception and gives way to food, toasts and dancing."
+    ],
+    "symbols": [
+      { "name": "Brass band", "meaning": "The heartbeat of New Orleans celebration, leading the couple forward." },
+      { "name": "Parasols", "meaning": "Decorated umbrellas twirled in the air — a signature of the second line." },
+      { "name": "Handkerchiefs", "meaning": "Waved in the air as guests dance behind the couple." }
+    ],
+    "dos": [
+      "Join the line and dance — the more, the merrier.",
+      "Wear shoes you can walk and dance in.",
+      "Wave a handkerchief or twirl a parasol if one is offered.",
+      "Keep an eye on traffic and stay close to the band."
+    ],
+    "donts": [
+      "Do not step in front of the band or the couple to film.",
+      "Avoid stopping in the middle of the route to pose for photos; keep the line moving.",
+      "Do not bring glass bottles or open drinks into the parade.",
+      "Do not treat the second line as a performance for tourists; it is a living community ritual."
+    ],
+    "phrase": { "text": "Let the good times roll", "language": "New Orleans English", "meaning": "Laissez les bons temps rouler — the city's joyful motto." },
+    "funFact": "Second lines are also held for birthdays, anniversaries and community events; a wedding second line is simply the tradition at its most romantic.",
+    "related": ["zaffa", "baraat", "black-cake"]
+  },
+  {
+    "id": "black-cake",
+    "name": "Black Cake",
+    "pronunciation": "blak kayk",
+    "translation": "Caribbean rum fruitcake",
+    "regionId": "americas",
+    "countries": ["Jamaica", "Trinidad & Tobago", "Barbados", "Guyana", "United Kingdom", "United States"],
+    "culture": "Caribbean",
+    "stage": "festivity",
+    "themes": ["Roots", "Prosperity", "Family"],
+    "glyph": "cake",
+    "summary": "Fruit soaked for months in rum and port, baked dark and rich: Caribbean black cake is a wedding slice with history in every bite.",
+    "meaning": "Black cake — also called fruit cake or wedding cake — is the Caribbean's most celebrated dessert. Dried fruits like raisins, currants, prunes, cherries and citrus peel are soaked in rum and port for weeks or even months. The mixture is blended, combined with brown sugar, spices and 'browning' (a dark caramel syrup), and baked slowly into a dense, moist cake.\n\nIn Jamaica, Trinidad, Barbados, Guyana and across the diaspora, black cake is served at Christmas and at weddings. Some families begin soaking the fruit when a child is born, adding rum each year until the child's wedding. After baking, the cake is often 'fed' with more rum or wine and wrapped in cloth to age. It may be baked in tiers, iced, and decorated with flowers or the couple's initials; the top tier is sometimes saved for a first anniversary or a child's christening.\n\nA slice of black cake is powerful — rich, boozy and not too sweet. Accept a piece if you can; if you are avoiding alcohol, it is fine to say so and enjoy the tradition in spirit. The cake is usually served with sorrel, rum punch or coffee, and guests often take a wrapped slice home as a favor.",
+    "how": [
+      "Dried fruit is soaked in rum and port for weeks or months before the wedding.",
+      "The fruit is blended with spices, browning, butter, eggs and flour into a dark, rich batter.",
+      "The cake is baked slowly, often in tiers, then 'fed' with more rum or wine and aged.",
+      "The couple cut the cake at the reception, sometimes saving the top tier for an anniversary.",
+      "Slices are served to guests, often with sorrel or coffee, and wrapped pieces are given as favors."
+    ],
+    "symbols": [
+      { "name": "Soaked fruit", "meaning": "Patience and preparation — the marriage equivalent of starting early." },
+      { "name": "Rum & port", "meaning": "Celebration, preservation and the richness of shared life." },
+      { "name": "Top tier", "meaning": "A promise to celebrate again — often saved for an anniversary." }
+    ],
+    "dos": [
+      "Accept a small slice; it is dense and rich, so a little goes a long way.",
+      "Try it with sorrel, coffee or rum punch if offered.",
+      "Compliment the baker and ask how long the fruit was soaked.",
+      "Take a wrapped slice home if it is offered as a favor."
+    ],
+    "donts": [
+      "Do not call it 'just fruitcake' — it is a point of deep pride.",
+      "Do not pressure anyone to eat or drink alcohol they are avoiding.",
+      "Avoid taking a huge slice and leaving it; start small.",
+      "Do not touch or cut the top tier without the couple's permission."
+    ],
+    "phrase": { "text": "Black cake", "language": "Caribbean English", "meaning": "The dark, rum-soaked fruitcake served at weddings and Christmas." },
+    "funFact": "In some Caribbean families, the fruit for a daughter's wedding cake is soaked years in advance, and a jar of rum-soaked fruit is started when a baby girl is born.",
+    "related": ["bread-salt-wine", "tej-gursha", "second-line"]
+  },
+  {
+    "id": "padrinos",
+    "name": "Padrinos & Madrinas",
+    "pronunciation": "pah-DREE-nohs & mah-DREE-nahs",
+    "translation": "Godparents & sponsors",
+    "regionId": "americas",
+    "countries": ["Mexico", "Guatemala", "Colombia", "Puerto Rico", "Cuba", "United States"],
+    "culture": "Latin American · Catholic",
+    "stage": "pre",
+    "themes": ["Family", "Roots", "Welcome"],
+    "glyph": "people",
+    "summary": "In Latin American weddings, padrinos and madrinas step forward to carry the couple — and often the cake, the music and the bouquet.",
+    "meaning": "Padrinos and madrinas are godparents or sponsors who take on a special role in a Latin American wedding. They are chosen from close family or trusted friends, and their support can be spiritual, practical or both. One pair may serve as padrinos de honor, standing with the couple; others may sponsor the rings, the arras coins, the lasso, the bouquet, the cake, the music or even the couple's outfits.\n\nThe relationship is called compadrazgo, a bond between families that lasts long after the wedding. Padrinos may help the couple prepare for marriage, offer advice, contribute financially and celebrate at every milestone. In the ceremony, they may dress the couple, carry gifts in procession, place the lasso and veil, or bring the arras to the altar. At the reception, they are honored with a dance, a toast or a special seat.\n\nCustoms differ across Mexico, Central America, South America and the Caribbean. Some couples list every sponsor and their role in the wedding program; others keep it simple. If a couple asks you to be a padrino or madrina, they are inviting you into their family — accept thoughtfully, ask what is expected and take the role seriously.",
+    "how": [
+      "The couple choose their padrinos and madrinas and agree on each person's role.",
+      "Padrinos may help with practical preparations and are listed in the ceremony program.",
+      "At the ceremony, they may carry rings, arras or the lasso, or stand with the couple as witnesses.",
+      "Some padrinos help dress the couple or host a pre-wedding dinner.",
+      "At the reception, they are honored with a dance, a toast or a place of pride."
+    ],
+    "symbols": [
+      { "name": "Sponsor role", "meaning": "A public promise to support the couple and their new family." },
+      { "name": "Compadrazgo", "meaning": "A lasting bond between families, created by shared responsibility." },
+      { "name": "Gifts in procession", "meaning": "Visible signs of the community's generosity and blessing." }
+    ],
+    "dos": [
+      "If asked to be a padrino or madrina, ask what role and contribution are expected.",
+      "Dress for the role and arrive early for photos and processions.",
+      "Thank the sponsors publicly if you are the couple, or appreciate them if you are a guest.",
+      "Follow the family's customs; roles vary by country and region."
+    ],
+    "donts": [
+      "Do not accept a sponsor role and then skip the ceremony or the contribution.",
+      "Avoid making assumptions about cost; ask privately and kindly.",
+      "Do not treat padrinos as simply 'wedding ATMs'; the role is relational.",
+      "Avoid ignoring local customs — some families have very specific traditions."
+    ],
+    "phrase": { "text": "Padrino", "language": "Spanish", "meaning": "Godfather or sponsor; madrina is the feminine form." },
+    "funFact": "In some Mexican weddings, the padrinos de ramos carry large flower arrangements or gift baskets in the entrance procession, and each group is announced by name.",
+    "related": ["cord-veil-coins", "el-lazo", "ruracio"]
+  }
+]

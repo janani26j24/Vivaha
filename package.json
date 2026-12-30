@@ -1,16 +1,21 @@
 {
-  "name": "ritual-atlas",
+  "name": "aisle-academy",
   "version": "1.0.0",
   "private": true,
-  "description": "RitualAtlas — an offline-first learning app for wedding customs, symbols and guest etiquette around the world.",
+  "description": "Aisle Academy — an offline-first wedding customs field guide with a zero-dependency Node API.",
+  "type": "module",
   "scripts": {
-    "postinstall": "npm --prefix backend install",
+    "postinstall": "node -e \"const{existsSync,readdirSync}=require('node:fs');if(!existsSync('backend/node_modules'))require('node:child_process').execSync('npm install --prefix backend',{stdio:'inherit'})\"",
     "start": "node backend/src/server.js",
     "dev": "node --watch backend/src/server.js",
     "test": "npm --prefix backend test",
+    "test:api": "npm --prefix backend test",
     "test:e2e": "npm --prefix backend run test:e2e",
+    "test:all": "npm --prefix backend run test:all",
+    "test:coverage": "npm --prefix backend run test:coverage",
     "screenshots": "npm --prefix backend run screenshots",
-    "icons": "npm --prefix backend run icons"
+    "icons": "npm --prefix backend run icons",
+    "check": "npm --prefix backend run check"
   },
   "engines": {
     "node": ">=20"

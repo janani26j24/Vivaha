@@ -1,112 +1,208 @@
 [
   {
-    "id": "lei_exchange",
+    "id": "kava-ceremony",
+    "name": "Kava Ceremony",
+    "pronunciation": "KAH-vah",
+    "translation": "Sevusevu · yaqona",
+    "regionId": "pacific",
+    "countries": ["Fiji", "Tonga", "Samoa", "Vanuatu", "United States", "Australia"],
+    "culture": "Fijian & wider Pacific",
+    "stage": "pre",
+    "themes": ["Welcome", "Roots", "Blessing"],
+    "glyph": "kava",
+    "summary": "A shared bowl of kava, passed hand to hand, turns visitors into family and seals the bond between two households.",
+    "meaning": "Kava — called yaqona in Fiji — is a drink made from the pounded root of a pepper plant, mixed with water in a large wooden bowl called a tanoa. It is mildly relaxing and slightly numbing on the tongue. In Fijian tradition, the sevusevu ceremony is how visitors present kava root to their hosts and ask for welcome. At weddings, the kava ceremony honors the joining of two families and is often part of the pre-wedding exchanges.\n\nThe ceremony is formal. An elder or chief presides, and the kava is mixed and strained in the tanoa. The first bowl is offered to the highest-ranking guest, then shared in order. In Fiji, guests typically clap once before accepting the cup, say 'Bula', drink it in one go, and clap again in thanks; in other Pacific cultures the protocol differs. Kava is not a party drink — the mood is calm, respectful and communal.\n\nKava ceremonies also carry rules of respect: do not step over the tanoa, do not wear a hat inside a village or ceremonial space, and do not touch anyone's head. If you are offered a bowl and you should not drink it for health or medication reasons, accept the gesture with a quiet explanation. The welcome matters more than the drink.",
+    "how": [
+      "The hosts prepare kava root and mix it with water in a large tanoa (wooden bowl).",
+      "An elder or chief welcomes the guests and explains the purpose of the gathering.",
+      "The kava is strained and offered in a coconut-shell cup, beginning with the most honored guest.",
+      "Guests clap, say 'Bula', drink, and clap again in thanks as the bowl is shared in turn.",
+      "The ceremony closes with thanks and often a shared meal or the start of the wedding festivities."
+    ],
+    "symbols": [
+      { "name": "Tanoa", "meaning": "The wooden kava bowl at the center of hospitality and ceremony." },
+      { "name": "Kava root", "meaning": "A gift of welcome, offered by visitors to their hosts." },
+      { "name": "Shared cup", "meaning": "Belonging: once you drink together, you are no longer strangers." }
+    ],
+    "dos": [
+      "Follow the elder's lead and accept the cup with both hands if offered.",
+      "Say 'Bula' when you take the cup, and clap as the hosts do.",
+      "Sit cross-legged on the floor and keep your voice low and respectful.",
+      "Dress modestly; remove hats when entering a village or ceremonial space."
+    ],
+    "donts": [
+      "Do not step over the tanoa or touch it without permission.",
+      "Do not touch anyone's head; it is considered sacred.",
+      "Avoid showing the soles of your feet toward the tanoa or elders.",
+      "Do not treat kava as alcohol or pressure anyone to drink more."
+    ],
+    "phrase": { "text": "Bula", "language": "Fijian", "meaning": "Hello, welcome and good health — said when receiving kava." },
+    "funFact": "Kava is made from the root of Piper methysticum, a plant grown across the Pacific for centuries; in Fiji, a sevusevu is also how visitors ask permission to enter a village.",
+    "related": ["ie-toga", "hongi", "lei-exchange"]
+  },
+  {
+    "id": "ie-toga",
+    "name": "'Ie Tōga",
+    "pronunciation": "EE-eh TOH-ngah",
+    "translation": "Samoan fine mats",
+    "regionId": "pacific",
+    "countries": ["Samoa", "American Samoa", "New Zealand", "Australia", "United States"],
+    "culture": "Samoan",
+    "stage": "festivity",
+    "themes": ["Family", "Roots", "Prosperity"],
+    "glyph": "mat",
+    "summary": "Woven over months from pandanus leaves, Samoan fine mats are living heirlooms exchanged to honor a marriage and bind two families.",
+    "meaning": "'Ie tōga are Samoan fine mats, hand-woven from prepared pandanus leaves so finely that a single mat can take months or even years to complete. They are among the most treasured possessions of a Samoan family, carrying names, histories and the mana of the women who made them. At weddings, they are presented by the bride's family to the groom's family, along with other gifts.\n\nThe exchange is a formal ceremony of speeches, presentation and reciprocity. The bride's family displays the 'ie tōga, often with red feathers or colored fringe; the groom's family presents oloa — goods such as food, money and supplies — in return. The mats are later redistributed among the groom's extended family, acknowledging everyone who helped make the wedding possible. A fine mat grows in value as it ages and passes from hand to hand.\n\nGuests at a Samoan wedding may see the mats carried in procession and laid out with great care. They are not floor coverings and not props. Do not touch, step on or photograph them without the family's permission, and follow the hosts' guidance about where to sit and when to stand. The ceremony is a beautiful reminder that a wedding joins not just two people but two whole networks of relatives.",
+    "how": [
+      "The bride's family prepares 'ie tōga, often including heirloom mats, and gathers other gifts.",
+      "Guests gather for the presentation ceremony, usually after the church blessing.",
+      "Speeches honor both families, and the fine mats are presented and displayed with respect.",
+      "The groom's family presents oloa — food, money and goods — in return.",
+      "The mats are redistributed among the groom's family, and a feast is shared."
+    ],
+    "symbols": [
+      { "name": "'Ie tōga", "meaning": "Treasured fine mats that represent family history, status and respect." },
+      { "name": "Pandanus leaves", "meaning": "Patience and craftsmanship — the mats are woven by hand over months." },
+      { "name": "Oloa", "meaning": "Goods and food given in return, completing the exchange of respect." }
+    ],
+    "dos": [
+      "Dress modestly and smartly, covering shoulders and knees.",
+      "Remove your shoes if the ceremony is in a home or fale.",
+      "Follow the hosts' guidance about where to sit and when to stand.",
+      "Accept food and hospitality with thanks."
+    ],
+    "donts": [
+      "Do not touch, step on or move the fine mats.",
+      "Do not photograph ceremonial exchanges without permission.",
+      "Avoid sitting on furniture or mats reserved for elders or the couple.",
+      "Do not comment on the value of gifts or the number of mats."
+    ],
+    "phrase": { "text": "Fa'afetai", "language": "Samoan", "meaning": "Thank you." },
+    "funFact": "A single 'ie tōga can take months or even years to weave from pandanus leaves; the oldest mats in a family may be known by name and passed down for generations.",
+    "related": ["kava-ceremony", "hongi", "lei-exchange"]
+  },
+  {
+    "id": "lei-exchange",
     "name": "Lei Exchange",
-    "altName": "Exchanging Leis",
-    "region": "pacific",
-    "origin": "Hawaiʻi",
-    "category": "symbols",
-    "summary": "The bride and groom exchange flower garlands — often maile and pikake — as a symbol of love and aloha.",
-    "what": "A lei is a garland of flowers, leaves, shells or kukui nuts worn around the neck. At a Hawaiian wedding, the couple exchange leis, and families and guests may also give them.",
-    "how": "The groom often wears a maile lei (a fragrant green vine) and the bride a white flower lei such as pikake or tuberose. During the ceremony or reception, the couple exchange leis and may entwine two leis together to symbolise their union. Guests are greeted with leis at the door or given them at the reception.",
-    "why": "The lei is a gift of aloha — love, greeting and honour. Exchanging and intertwining garlands says that the couple's lives are now bound, and the fragrance is a blessing that lingers.",
-    "guestTip": "Wear aloha attire, accept any lei offered with both hands, and don't remove it in front of the giver.",
+    "pronunciation": "LAY ex-CHAYNJ",
+    "translation": "Garlands of aloha",
+    "regionId": "pacific",
+    "countries": ["United States"],
+    "culture": "Native Hawaiian & local",
+    "stage": "ceremony",
+    "themes": ["Union", "Welcome", "Blessing"],
+    "glyph": "flower",
+    "featured": true,
+    "summary": "Garlands of flowers, maile vine or shells are exchanged with a kiss — a Hawaiian wedding custom that wraps love in fragrance and aloha.",
+    "meaning": "In Hawai'i, the lei is a garland of flowers, leaves, shells or seeds worn around the neck or head. It is a symbol of love, honor, welcome and celebration. At a wedding, the couple often exchange lei during the ceremony, placing them over each other's heads and sealing the exchange with a kiss. The lei may be made of fragrant maile vine, pikake, plumeria, orchid or ti leaves.\n\nTradition holds that a lei should be given and received with aloha. A maile lei is often left open-ended and tied by the couple, while a closed lei is slipped over the head. The couple may also wear lei po'o (head lei) or exchange leis with their parents and guests as a sign of thanks. In some ceremonies, the officiant invites the couple to exchange lei after their vows, making it a visible, fragrant symbol of their union.\n\nThe setting matters: a Hawaiian wedding may include oli (chant), pule (prayer), hula, conch-shell blowing or a blessing from a kumu. Guests should dress elegantly and be ready for warm, generous hospitality. If you are given a lei, wear it — and do not take it off at the table just because it is time to eat. It is a gift of aloha, not a decoration.",
+    "how": [
+      "The couple choose lei for each other, often maile, pikake, plumeria or orchid.",
+      "During the ceremony, after vows or a blessing, they face each other to exchange lei.",
+      "Each places the lei gently over the other's head and offers a kiss on the cheek or lips.",
+      "The couple may also present lei to parents and honored guests as a sign of thanks.",
+      "Photos follow, and the couple often wear their lei through the reception."
+    ],
+    "symbols": [
+      { "name": "Lei", "meaning": "Love, welcome, honor and the spirit of aloha." },
+      { "name": "Maile", "meaning": "A fragrant vine traditionally used for ceremonial lei and open-ended garlands." },
+      { "name": "The exchange", "meaning": "A visible giving and receiving of love, sealed with a kiss." }
+    ],
     "dos": [
-      "Accept a lei with both hands and keep it on during the celebration.",
-      "Wear a bright aloha shirt or a light dress that suits the islands."
+      "Wear the lei you are given with pride and keep it on through the celebration.",
+      "Accept a lei with both hands and a smile or a hug.",
+      "Dress elegantly for the ceremony; island formal or aloha attire may be appropriate.",
+      "Follow the couple's or officiant's cues for photos and blessings."
     ],
     "donts": [
-      "Don't refuse a lei or take it off in front of the person who gave it.",
-      "Don't touch the couple's leis or the maile vine during the ceremony."
+      "Do not remove or toss a lei during the ceremony or meal unless the giver says it is okay.",
+      "Do not call a lei a 'necklace' or a costume prop.",
+      "Avoid touching the couple's lei or head lei for photos.",
+      "Do not treat Hawaiian cultural elements as a theme party; respect the protocol."
     ],
-    "related": ["koloa", "yaqona", "powhiri"]
+    "phrase": { "text": "Aloha", "language": "Hawaiian", "meaning": "Love, affection, peace and compassion — hello and farewell." },
+    "funFact": "Maile lei is traditionally open-ended and tied by the couple; its sweet vanilla-like fragrance is especially prized for weddings.",
+    "related": ["ie-toga", "hongi", "kava-ceremony"]
   },
   {
-    "id": "yaqona",
-    "name": "Yaqona",
-    "altName": "Kava Ceremony",
-    "region": "pacific",
-    "origin": "Fiji",
-    "category": "ceremony",
-    "summary": "The Fijian kava ceremony, in which a drink from the pepper root is served to guests to open a gathering and show respect.",
-    "what": "Yaqona is the Fijian name for kava, a drink made from the pounded root of the pepper plant. A yaqona ceremony at a Fijian wedding or gathering formally welcomes guests and honours the couple's families.",
-    "how": "The root is pounded and mixed with water in a large tanoa bowl, strained and served in a bilo — a half-coconut shell cup — passed round in order of rank. Speakers make short speeches, and the bowl is presented to the guest of honour first. At a traditional wedding, tabua (a polished sperm whale tooth) and mats may also be presented, and guests clap and say 'Bula' before drinking.",
-    "why": "Yaqona is a sign of respect, peace and hospitality. Sharing the bowl binds the guests to the family and asks for a blessing on the couple; the ceremonial clapping and speech give the occasion dignity.",
-    "guestTip": "Accept the bowl with both hands, say 'Bula' before drinking, and clap once after you have drunk; a small sip is fine if the bowl is large.",
+    "id": "hongi",
+    "name": "Hongi",
+    "pronunciation": "HONG-ee",
+    "translation": "Sharing breath",
+    "regionId": "pacific",
+    "countries": ["New Zealand"],
+    "culture": "Māori",
+    "stage": "ceremony",
+    "themes": ["Union", "Roots", "Blessing"],
+    "glyph": "koru",
+    "summary": "Nose to nose and forehead to forehead, the hongi shares the breath of life — a Māori greeting of connection, not a kiss.",
+    "meaning": "The hongi is a traditional Māori greeting in which two people press their noses and foreheads together, sharing the breath of life (te hā). It is not a kiss. It is a way of acknowledging another person's mana and connecting face to face, as if to say: we are one people now. At weddings, a couple or their families may share a hongi as part of the ceremony or a pōwhiri (formal welcome).\n\nMany Māori weddings weave together tikanga Māori and other traditions: a karanga (ceremonial call), karakia (prayer), waiata (song), a korowai (woven cloak) placed over the couple's shoulders, and a hāngī feast cooked in the earth. The couple may exchange taonga (treasures) such as pounamu, or wear korowai passed down through the family. Every iwi and hapū has its own protocols, and a kaumātua (elder) or cultural advisor is often consulted so the ceremony is done with respect.\n\nIf you are a guest at a wedding that includes a pōwhiri or hongi, follow the hosts' lead. You may be welcomed with a hongi or a harirū (handshake), and either is fine. Do not touch anyone's head or remove a korowai without permission, and always ask before photographing sacred moments. A little humility and a willingness to follow protocol go a long way.",
+    "how": [
+      "A kaumātua or family elder leads the welcome or blessing.",
+      "The couple, or their families, may greet each other with a hongi — noses and foreheads gently pressed together.",
+      "A korowai may be placed over the couple's shoulders as a mark of honor and belonging.",
+      "Karakia, waiata and vows follow, often blending te reo Māori and English.",
+      "The celebration continues with a hāngī or shared meal and speeches."
+    ],
+    "symbols": [
+      { "name": "Hongi", "meaning": "Sharing the breath of life: two people become one people." },
+      { "name": "Korowai", "meaning": "A woven cloak of honor, dignity and family belonging." },
+      { "name": "Pounamu", "meaning": "Greenstone taonga treasured and passed down through generations." }
+    ],
     "dos": [
-      "Sit cross-legged and quietly while the yaqona is prepared and served.",
-      "Accept the bowl with both hands and say 'Bula' before you drink."
+      "Follow the hosts' lead; a hongi or a handshake may be offered.",
+      "Remove your shoes if entering a marae, and dress modestly.",
+      "Ask before photographing the hongi, karakia or korowai.",
+      "Learn to say a few words of te reo Māori correctly, such as 'Kia ora'."
     ],
     "donts": [
-      "Don't step over the tanoa bowl or the yaqona roots.",
-      "Don't drink noisily or turn your back to the bowl while drinking."
+      "Do not call the hongi a 'Māori kiss' or turn it into a joke.",
+      "Do not touch anyone's head or remove a korowai without permission.",
+      "Do not walk across the marae ātea or in front of a speaker without guidance.",
+      "Do not treat Māori ritual as decoration for a themed wedding."
     ],
-    "related": ["koloa", "lei_exchange", "earth_oven_feast"]
+    "phrase": { "text": "Kia ora", "language": "te reo Māori", "meaning": "Hello, be well — a common greeting and wish for good health." },
+    "funFact": "In Māori tradition, the hongi recalls the moment when Tāne breathed life into the first human; sharing breath is therefore an act of deep connection.",
+    "related": ["lei-exchange", "kava-ceremony", "ie-toga"]
   },
   {
-    "id": "koloa",
-    "name": "Koloa",
-    "altName": "Tongan Treasures",
-    "region": "pacific",
-    "origin": "Tonga",
-    "category": "symbols",
-    "summary": "Fine woven mats, ngatu barkcloth and other treasured textiles given and displayed at Tongan weddings to honour the couple.",
-    "what": "Koloa is the Tongan word for valuables such as finely woven pandanus mats, ngatu (decorated barkcloth), baskets and plaited fans. They are central to Tongan weddings and other life events.",
-    "how": "The bride's family and relatives prepare and display koloa at the wedding, spreading mats and ngatu in layers and presenting them with speeches, food and sometimes kava. The groom's family also gives gifts (such as a feast, yams or ngatu) in return. The koloa are counted and displayed for the community to see, and they pass between families as lasting bonds.",
-    "why": "Koloa are not just objects — they are relationships. Each mat and cloth may have been made or given by a relative, and passing them on at a wedding ties the two families together across generations.",
-    "guestTip": "Dress modestly and smartly, and don't step over or touch the displayed mats and ngatu; admire them from the side.",
+    "id": "smoking-ceremony",
+    "name": "Smoking Ceremony",
+    "pronunciation": "SMOH-king SER-uh-moh-nee",
+    "translation": "Cleansing with smoke",
+    "regionId": "pacific",
+    "countries": ["Australia"],
+    "culture": "Aboriginal & Torres Strait Islander",
+    "stage": "ceremony",
+    "themes": ["Roots", "Blessing", "Protection"],
+    "glyph": "smoke",
+    "summary": "Smoke from native leaves is fanned over the couple and their guests — a cleansing blessing that connects the wedding to Country and ancestors.",
+    "meaning": "A smoking ceremony is an Aboriginal and Torres Strait Islander practice in which native leaves or wood are burned to create fragrant smoke. The smoke is wafted over people, places and objects for cleansing, healing, protection and blessing. It is used for many occasions — welcomes, births, funerals and celebrations — and at weddings it may open the ceremony or bless the couple before their vows.\n\nA smoking ceremony is led by an Elder, Traditional Owner or an Aboriginal person with the authority to perform it for that Country. The plants used vary by nation and place: eucalyptus, emu bush, sandalwood, peppermint and other leaves. The ceremony is often paired with a Welcome to Country, which is given by a Traditional Owner to welcome guests onto their land. It is spiritual, not decorative: smoke carries prayers, respect for ancestors and a wish for safe passage into a new chapter.\n\nIf you are invited to a wedding with a smoking ceremony, follow the directions you are given. You may be invited to walk through the smoke or have it fanned toward you; a simple, respectful step-through is enough. Ask before photographing, dress comfortably, and take the time to listen to the Welcome and the meaning shared by the Elder. The ceremony is a gift of hospitality and blessing, offered with generosity.",
+    "how": [
+      "A Traditional Owner or Elder welcomes guests and explains the ceremony.",
+      "Native leaves or wood are placed on hot coals or a small fire, creating fragrant smoke.",
+      "The Elder fans or carries the smoke toward the couple, blessing and cleansing them.",
+      "Guests may be invited to walk through the smoke or receive it in turn.",
+      "The wedding ceremony continues, grounded in the blessing and the acknowledgment of Country."
+    ],
+    "symbols": [
+      { "name": "Smoke", "meaning": "A carrier of prayers, cleansing and good wishes." },
+      { "name": "Native leaves", "meaning": "Plants chosen for their healing properties and connection to Country." },
+      { "name": "Country", "meaning": "The land, waters and ancestors that hold the ceremony." }
+    ],
     "dos": [
-      "Wear modest, formal clothes, and a taʻovala if one is offered or expected.",
-      "Admire the koloa from the edge and follow the family's seating instructions."
+      "Follow the Elder's or Traditional Owner's directions.",
+      "Stand respectfully during the Welcome to Country and listen.",
+      "Dress comfortably and sensibly for an outdoor ceremony.",
+      "Ask before photographing or filming the ceremony."
     ],
     "donts": [
-      "Don't step over or walk across the displayed mats and cloth.",
-      "Don't handle the koloa unless a family member invites you to."
+      "Do not call the ceremony 'smudging' or compare it to a trend without understanding its context.",
+      "Do not perform or organize a smoking ceremony without Aboriginal guidance and authority.",
+      "Do not touch the fire, coals or ceremonial plants.",
+      "Do not treat the ceremony as a photo backdrop or a performance."
     ],
-    "related": ["yaqona", "earth_oven_feast", "lei_exchange"]
-  },
-  {
-    "id": "powhiri",
-    "name": "Pōwhiri",
-    "altName": "Māori Formal Welcome",
-    "region": "pacific",
-    "origin": "Aotearoa New Zealand · Māori",
-    "category": "ceremony",
-    "summary": "A formal Māori welcome — call, speeches, songs and hongi — often used when guests arrive for a wedding on a marae.",
-    "what": "A pōwhiri is a formal welcome onto a marae (meeting ground) by the tangata whenua (people of the land). At a Māori wedding held on a marae, the couple's guests are welcomed in this way before the ceremony.",
-    "how": "A woman from the host side calls the visitors on with a karanga (a high, wailing call). The visitors walk on together, with the women in front. Speeches (whaikōrero) follow, with waiata (songs) in support, and then the visitors and hosts greet each other with the hongi — pressing noses and foreheads together, sharing the breath of life. A meal and further celebration usually follow.",
-    "why": "The pōwhiri removes the tapu (sacredness) of the visitors and makes them one with the hosts. The hongi shares the breath of life and turns guests into family, an apt way to begin a marriage.",
-    "guestTip": "Wait for the karanga before walking on, enter with the women in front, and join the hongi when your turn comes; it's gentler than a handshake.",
-    "dos": [
-      "Wait for the call and walk on as a group, women leading.",
-      "Remove your shoes if you enter a wharenui (meeting house)."
-    ],
-    "donts": [
-      "Don't walk onto the marae before the karanga is finished.",
-      "Don't eat or chew gum during the speeches and greeting."
-    ],
-    "related": ["lei_exchange", "yaqona", "koloa"]
-  },
-  {
-    "id": "earth_oven_feast",
-    "name": "Earth-Oven Feast",
-    "altName": "Umu · Lovo · Hāngī",
-    "region": "pacific",
-    "origin": "Samoa · Tonga · Fiji · Aotearoa New Zealand · Cook Islands",
-    "category": "feast-music",
-    "summary": "A feast cooked in an earth oven — food wrapped in leaves and steamed over hot stones — shared after the wedding ceremony.",
-    "what": "Across the Pacific, food for weddings and other big gatherings is cooked in a pit oven lined with heated stones. It is called umu in Sāmoa, lovo in Fiji, hāngī in Aotearoa and umu or ‘umu in Tonga and the Cook Islands.",
-    "how": "A pit is dug and filled with stones heated over a fire. Meat (often pork, chicken or lamb), fish, taro, kumara (sweet potato), breadfruit and palusami (coconut cream wrapped in taro leaves) are wrapped in banana or taro leaves and layered over the stones. The oven is covered with leaves, mats and earth and left to steam for hours. It is opened for the wedding feast, often after a blessing and speeches, and served with music and dancing.",
-    "why": "The earth oven is a communal effort: many hands prepare and cook the food, and the feast honours the guests. Sharing food from the land is a way of giving thanks and celebrating the couple's place in the community.",
-    "guestTip": "Wait for the blessing or for the hosts to invite you to eat, and try a little of what is offered — the food is the heart of the feast.",
-    "dos": [
-      "Wait to be invited to eat, especially if a blessing is said.",
-      "Try small portions of several dishes and thank your hosts."
-    ],
-    "donts": [
-      "Don't step over the food, the mats or the oven covering.",
-      "Don't serve yourself before the elders and the couple are served."
-    ],
-    "related": ["yaqona", "koloa", "lei_exchange"]
+    "phrase": { "text": "Welcome to Country", "language": "English (Australian)", "meaning": "A formal welcome given by Traditional Owners to visitors on their land." },
+    "funFact": "Smoking ceremonies are thousands of years old and vary from nation to nation; some plants are chosen specifically for their cleansing smoke, and the protocol belongs to the Traditional Owners of that Country.",
+    "related": ["hongi", "kava-ceremony", "lei-exchange"]
   }
 ]

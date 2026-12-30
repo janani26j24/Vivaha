@@ -1,58 +1,110 @@
 [
   {
-    "id": "south-asian-wedding",
-    "region": "south-asia",
-    "title": "A South Asian Wedding",
-    "blurb": "Follow a Hindu wedding from the henna night to the farewell: music, vows and family blessings.",
-    "steps": ["mehndi", "baraat", "saptapadi", "vidaai"]
+    "id": "grand-tour",
+    "title": "The Grand Tour",
+    "kicker": "Start here",
+    "description": "Eight customs, eight cultures, one unforgettable trip around the world. The perfect first journey through the atlas.",
+    "badge": "Globe Trotter",
+    "minutes": 40,
+    "color": "#B83B2D",
+    "featured": true,
+    "steps": [
+      "saptapadi",
+      "san-san-kudo",
+      "rod-nam-sang",
+      "sofreh-aghd",
+      "handfasting",
+      "four-elements",
+      "jumping-broom",
+      "lei-exchange"
+    ]
   },
   {
-    "id": "east-asian-weddings",
-    "region": "east-asia",
-    "title": "Weddings of East Asia",
-    "blurb": "Four rituals from China, Japan and Korea, each centred on respect, harmony and family.",
-    "steps": ["door_games", "chinese_tea_ceremony", "san_san_kudo", "pyebaek"]
+    "id": "vows-and-promises",
+    "title": "Vows & Promises",
+    "kicker": "The heart of the matter",
+    "description": "How six traditions turn a promise into a covenant — with fire, hymns, contracts, saké, crowns and cord.",
+    "badge": "Keeper of Vows",
+    "minutes": 30,
+    "color": "#5C4B8B",
+    "featured": true,
+    "steps": [
+      "saptapadi",
+      "anand-karaj",
+      "nikah",
+      "san-san-kudo",
+      "stefana",
+      "handfasting"
+    ]
   },
   {
-    "id": "southeast-asian-wedding",
-    "region": "southeast-asia",
-    "title": "A Southeast Asian Wedding",
-    "blurb": "From a Filipino family visit to a Malay seated ceremony — four ways to make a marriage official and joyful.",
-    "steps": ["pamamanhikan", "betel_and_areca", "akad_nikah", "bersanding"]
+    "id": "before-i-do",
+    "title": "Before 'I Do'",
+    "kicker": "The countdown",
+    "description": "Henna, gift trays, gate songs and a groom on horseback: the rituals that build anticipation before the ceremony.",
+    "badge": "Countdown Connoisseur",
+    "minutes": 25,
+    "color": "#D2572B",
+    "featured": false,
+    "steps": [
+      "mehndi",
+      "henna-night",
+      "seserahan",
+      "ruracio",
+      "baraat"
+    ]
   },
   {
-    "id": "mena-wedding",
-    "region": "middle-east-north-africa",
-    "title": "A Wedding Across the Middle East & North Africa",
-    "blurb": "Henna, a marriage contract, a symbolic spread and a loud procession: four traditions from Morocco to Iran.",
-    "steps": ["henna_night", "aqd_kitab", "sofreh_aghd", "zaffa"]
+    "id": "place-at-the-table",
+    "title": "A Place at the Table",
+    "kicker": "Eat, drink, belong",
+    "description": "Food and drink are how many cultures say welcome, thank you and I love you. Pull up a chair and taste the meaning.",
+    "badge": "Table Guest",
+    "minutes": 30,
+    "color": "#B0691F",
+    "featured": true,
+    "steps": [
+      "kola-nut",
+      "four-elements",
+      "tej-gursha",
+      "bread-salt-wine",
+      "black-cake",
+      "jing-cha"
+    ]
   },
   {
-    "id": "african-wedding",
-    "region": "africa",
-    "title": "Wedding Traditions of Africa",
-    "blurb": "A small taste of the continent's variety: a family introduction and respect in Nigeria, elders' blessings and Ethiopian coffee.",
-    "steps": ["knocking_ceremony", "dobale", "libation", "buna"]
+    "id": "family-ties",
+    "title": "Family Ties",
+    "kicker": "Honour the elders",
+    "description": "Six customs where parents and elders pass on blessings, belonging and a place in the family story.",
+    "badge": "Family Thread",
+    "minutes": 30,
+    "color": "#237567",
+    "featured": false,
+    "steps": [
+      "jing-cha",
+      "paebaek",
+      "vidaai",
+      "padrinos",
+      "ie-toga",
+      "hongi"
+    ]
   },
   {
-    "id": "european-wedding",
-    "region": "europe",
-    "title": "A European Wedding",
-    "blurb": "Crockery, crowns, bread and sugared almonds — four customs from Germany, Greece, Poland and Italy.",
-    "steps": ["polterabend", "stefana", "bread_and_salt", "confetti_almonds"]
-  },
-  {
-    "id": "americas-wedding",
-    "region": "americas-caribbean",
-    "title": "A Wedding in the Americas & Caribbean",
-    "blurb": "Coins and a lasso in Mexico, a broom in African American weddings, a dollar dance and Caribbean black cake.",
-    "steps": ["el_lazo", "las_arras", "jumping_the_broom", "dollar_dance", "black_cake"]
-  },
-  {
-    "id": "pacific-wedding",
-    "region": "pacific",
-    "title": "A Pacific Wedding",
-    "blurb": "Welcome, garlands, kava, treasured mats and food from the earth — five traditions across the Pacific.",
-    "steps": ["powhiri", "lei_exchange", "yaqona", "koloa", "earth_oven_feast"]
+    "id": "with-confidence",
+    "title": "With Confidence",
+    "kicker": "For guests",
+    "description": "A gentle guide to showing up well: when to clap, what to wear, how to receive a blessing and when to join the dancing.",
+    "badge": "Perfect Guest",
+    "minutes": 25,
+    "color": "#B83C59",
+    "featured": false,
+    "steps": [
+      "baraat",
+      "sofreh-aghd",
+      "bersanding",
+      "second-line",
+      "smoking-ceremony"
+    ]
   }
 ]

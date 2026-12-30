@@ -1,0 +1,114 @@
+[
+  {
+    "id": "sc-baraat",
+    "title": "Caught in the parade",
+    "customId": "baraat",
+    "regionId": "south-asia",
+    "setup": "You step outside the venue and walk straight into a baraat: a dhol drummer is pounding away, the groom is on a decorated horse and a hundred relatives are dancing. A cousin grabs your hand and pulls you toward the circle.",
+    "options": [
+      "Smile, clap and join the dancing — enthusiasm is the whole point.",
+      "Stand in the middle of the path to film the horse on your phone.",
+      "Ask the drummer to keep it down so you can hear the photographer."
+    ],
+    "correctIndex": 0,
+    "explanation": "Baraat is a joyful, noisy procession. Join in from the side, keep the path clear for the horse and dancers, and film only when you are safely out of the way."
+  },
+  {
+    "id": "sc-tea",
+    "title": "The red envelope",
+    "customId": "jing-cha",
+    "regionId": "east-asia",
+    "setup": "At a Chinese wedding tea ceremony, an elder sips the tea you were asked to hold and presses a red envelope into your hands with a blessing.",
+    "options": [
+      "Open it right away to see how much is inside and thank them excitedly.",
+      "Receive it with both hands, bow slightly and thank them — then tuck it away.",
+      "Refuse it because you did not bring a gift for them."
+    ],
+    "correctIndex": 1,
+    "explanation": "Red envelopes are blessings. Receive them with both hands and a small bow, and do not open them at the table. Refusing would dismiss the elder's generosity."
+  },
+  {
+    "id": "sc-sofreh",
+    "title": "The perfect photo",
+    "customId": "sofreh-aghd",
+    "regionId": "mena",
+    "setup": "The sofreh aghd is laid out with a mirror, candles, painted eggs, honey and a sewn cloth. You want a close-up of the honey and the mirror for your story.",
+    "options": [
+      "Lean across the spread to move the candles aside for better light.",
+      "Take the photo from a respectful distance without touching anything on the spread.",
+      "Pick up the mirror so the reflection shows the couple more clearly."
+    ],
+    "correctIndex": 1,
+    "explanation": "Every item on the sofreh is symbolic and carefully placed. Never step over, reach across or move objects on the spread; photograph from outside it."
+  },
+  {
+    "id": "sc-kava",
+    "title": "The bowl goes around",
+    "customId": "kava-ceremony",
+    "regionId": "pacific",
+    "setup": "At a Fijian wedding welcome, a coconut-shell cup of kava is passed to you. You are on medication that should not be mixed with kava, and everyone is watching.",
+    "options": [
+      "Take the cup and pour it into a plant when nobody is looking.",
+      "Say loudly that kava is disgusting and hand it back.",
+      "Accept the gesture with both hands, thank the elder warmly and quietly explain that you cannot drink it."
+    ],
+    "correctIndex": 2,
+    "explanation": "The ceremony is about welcome and respect. A quiet, gracious explanation honors the gesture without pretending to drink or causing a scene."
+  },
+  {
+    "id": "sc-hongi",
+    "title": "Nose to nose",
+    "customId": "hongi",
+    "regionId": "pacific",
+    "setup": "At a Māori wedding, an elder steps forward to greet you with a hongi.",
+    "options": [
+      "Lean in and press noses and foreheads gently, following the elder's lead.",
+      "Turn it into a kiss on the lips because it looks like one.",
+      "Offer a fist bump instead and explain that you saw it on TV."
+    ],
+    "correctIndex": 0,
+    "explanation": "The hongi is a sharing of breath, not a kiss. Press noses and foreheads gently and follow the elder's timing; a handshake may be offered instead if you are unsure."
+  },
+  {
+    "id": "sc-smoking",
+    "title": "Through the smoke",
+    "customId": "smoking-ceremony",
+    "regionId": "pacific",
+    "setup": "Before the ceremony, an Aboriginal Elder lights native leaves for a smoking ceremony and invites guests to walk through the smoke. You have never seen this before.",
+    "options": [
+      "Ask the Elder to pause while you film a slow-motion video for your channel.",
+      "Wait for the Elder's direction, walk through respectfully and listen to the Welcome to Country.",
+      "Skip the smoke and announce that you do not believe in superstitions."
+    ],
+    "correctIndex": 1,
+    "explanation": "The smoking ceremony is a spiritual blessing led by a Traditional Owner or Elder. Follow their direction, listen, and ask before photographing."
+  },
+  {
+    "id": "sc-paebaek",
+    "title": "Dates in the air",
+    "customId": "paebaek",
+    "regionId": "east-asia",
+    "setup": "At a Korean paebaek, the bride catches only two of the dates and chestnuts tossed toward her skirt. Her new sister-in-law giggles and looks at you.",
+    "options": [
+      "Look serious and offer a sympathetic speech about how fertility is unpredictable.",
+      "Laugh warmly and cheer — the toss is playful, and the 'prediction' is meant for fun.",
+      "Demand that the elder throw them again so she gets a better number."
+    ],
+    "correctIndex": 1,
+    "explanation": "The date-and-chestnut toss is a lighthearted wish for a full house. Keep it joyful unless the family signals otherwise."
+  },
+  {
+    "id": "sc-second-line",
+    "title": "The band starts",
+    "customId": "second-line",
+    "regionId": "americas",
+    "setup": "The New Orleans brass band strikes up, the couple raise their parasols and the wedding party dances out the door. You do not know a single step.",
+    "options": [
+      "Plant yourself in the middle of the route and film the whole parade.",
+      "Fall in near the back, wave a handkerchief and keep moving with the crowd.",
+      "Ask the bandleader to stop until you look up the steps on your phone."
+    ],
+    "correctIndex": 1,
+    "explanation": "The second line is for everyone. Join near the back, keep the route moving, and stay out of the band's way with your camera."
+  }
+]

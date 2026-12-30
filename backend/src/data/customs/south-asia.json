@@ -1,112 +1,209 @@
 [
   {
-    "id": "mehndi",
-    "name": "Mehndi",
-    "altName": "Henna Night",
-    "region": "south-asia",
-    "origin": "India · Pakistan · Bangladesh · Nepal",
-    "category": "pre-wedding",
-    "summary": "A joyful night before the wedding when the bride's hands and feet are decorated with henna and both families celebrate together.",
-    "what": "Mehndi is a temporary body art made from the powdered leaves of the henna plant. At a wedding it is applied in intricate patterns to the bride's hands, wrists, arms and feet, and often to guests as well.",
-    "how": "The bride's family hosts a gathering, usually at home, with music, dancing, sweets and plenty of henna cones. In some families the groom's initials are hidden in the bride's pattern for him to find on the wedding night, and a little henna is sent to the groom as a symbol of the bond.",
-    "why": "Henna stands for good fortune, joy and blessing. Many believe the darker the stain develops, the deeper the love and luck in the marriage — and the longer the henna lasts, the longer the couple's happiness.",
-    "guestTip": "Wear clothes that can handle a stray henna smudge, join the dancing if you like, and bring a small gift or blessing for the bride.",
+    "id": "saptapadi",
+    "name": "Saptapadi",
+    "pronunciation": "sup-tuh-PUH-dee",
+    "translation": "Seven steps",
+    "regionId": "south-asia",
+    "countries": ["India", "Nepal"],
+    "culture": "Hindu",
+    "stage": "ceremony",
+    "themes": ["Union", "Blessing", "Roots"],
+    "glyph": "flame",
+    "featured": true,
+    "summary": "Seven steps around a sacred fire turn two people into companions for life — one vow for every step.",
+    "meaning": "Saptapadi is the heart of a Hindu wedding ceremony. The bride and groom walk seven steps clockwise around the sacred fire, pausing at each step to make a promise about the life they will build together. The vows touch on nourishment, strength, prosperity, happiness, family, the changing seasons and friendship.\n\nThe fire, Agni, is both witness and blessing. It is seen as a doorway between the human and the divine, carrying the couple's promises upward. Once the seventh step is taken, the marriage is traditionally considered complete.\n\nDetails vary widely by region, language and family. Some couples walk seven full circles, others take seven steps in a line; priests may chant in Sanskrit while relatives shower flowers and rice. What stays constant is the idea that marriage is not a single moment, but a path walked deliberately, one step at a time.",
+    "how": [
+      "The sacred fire is lit in a decorated canopy called a mandap, and the priest invokes blessings.",
+      "A corner of the bride's dupatta is tied to the groom's stole or shawl, a visible knot of union.",
+      "The couple walks clockwise around the fire, stopping at each of seven steps to hear or repeat a vow.",
+      "Flowers, rice or petals are offered into the fire, and elders bless the couple with prayers and gifts.",
+      "The seventh step seals the marriage; families celebrate with music, sweets and often a joyful rush for photographs."
+    ],
+    "symbols": [
+      { "name": "Agni, the sacred fire", "meaning": "A purifying witness that carries the couple's promises and warms the new household." },
+      { "name": "The seven steps", "meaning": "Seven promises covering food, strength, wealth, happiness, family, seasons and friendship." },
+      { "name": "The knotted cloth", "meaning": "A physical sign that two separate lives are now tied together." }
+    ],
     "dos": [
-      "Wear comfortable, colourful clothes you don't mind staining.",
-      "Let an artist or relative apply henna to your palm as a blessing."
+      "Remove your shoes before entering the mandap or prayer area.",
+      "Accept flower petals or rice offered to you and shower them gently on the couple.",
+      "Follow the photographer's cues and keep the path around the fire clear.",
+      "Greet elders with folded hands and a warm smile."
     ],
     "donts": [
-      "Don't touch the bride's hands while the henna is still drying.",
-      "Don't wear your best light-coloured outfit near the henna cones."
+      "Do not step between the couple and the sacred fire during the vows.",
+      "Avoid pointing your feet toward the fire or the altar.",
+      "Do not touch the ceremonial objects or the priest's items without permission.",
+      "Avoid talking loudly or taking flash photos during prayers."
     ],
-    "related": ["baraat", "saptapadi", "mangalsutra"]
+    "phrase": { "text": "Saat phere", "language": "Hindi", "meaning": "Seven rounds — a common everyday name for the Saptapadi ritual." },
+    "funFact": "The seventh step is often the moment everyone waits for: in many Hindu traditions, the marriage is not complete until it is taken.",
+    "related": ["anand-karaj", "stefana", "handfasting"]
+  },
+  {
+    "id": "mehndi",
+    "name": "Mehndi",
+    "pronunciation": "MEH-run-dee",
+    "translation": "Henna",
+    "regionId": "south-asia",
+    "countries": ["India", "Pakistan", "Bangladesh", "Nepal"],
+    "culture": "South Asian · Hindu, Muslim & Sikh",
+    "stage": "pre",
+    "themes": ["Joy", "Blessing", "Roots"],
+    "glyph": "hand",
+    "summary": "Intricate henna designs turn a bride's hands and feet into a walking blessing — and fill the house with song.",
+    "meaning": "Mehndi is the art of painting intricate temporary designs with a paste made from crushed henna leaves. For a South Asian bride, elaborate patterns on the palms, forearms, feet and sometimes shoulders are a signature of the wedding season. The deeper the stain develops, the more love and good fortune it is said to signify.\n\nThe mehndi night is also a party. Women sing folk songs, take turns at the dholki drum, tease the bride and feed her sweets. Guests often leave with a small design of their own — a vine on the wrist, a flower on the palm — so everyone carries a piece of the celebration home.\n\nMehndi appears across Hindu, Muslim, Sikh and other communities, and designs differ widely by region and family. Some brides hide the groom's initials in the pattern for him to find; others keep the motifs traditional and symmetrical. Either way, the ritual is about beauty, luck and the women who gather around a bride.",
+    "how": [
+      "The bride's hands and feet are cleaned and moisturized before the henna artist begins.",
+      "Fine cones of henna paste are used to draw paisleys, mandalas, vines and sometimes hidden initials.",
+      "The paste is left to dry and flake off; lemon-sugar water or balm is often dabbed on to deepen the color.",
+      "Meanwhile, guests get their own small designs, sing folk songs and enjoy snacks and sweets.",
+      "The next day the stain is revealed — a rich reddish-brown that may last one to three weeks."
+    ],
+    "symbols": [
+      { "name": "Henna paste", "meaning": "A cooling, natural dye associated with baraka — blessing and good luck." },
+      { "name": "Hidden initials", "meaning": "A playful custom: the groom's name tucked into the bride's pattern for him to find." },
+      { "name": "Marigold garlands", "meaning": "Festive flowers that frame the bride and welcome guests with color." }
+    ],
+    "dos": [
+      "Wear clothes you do not mind getting a little henna or oil on.",
+      "Keep your design dry and let the paste flake off naturally.",
+      "Accept an offer of a small design — it is a gesture of inclusion.",
+      "Compliment the details and ask before taking close-up photos of the bride."
+    ],
+    "donts": [
+      "Do not touch the bride's wet henna or test whether it is dry.",
+      "Avoid grabbing her hands for photos while the paste is setting.",
+      "Do not demand to see any hidden names — it is a private game.",
+      "Avoid wearing heavy perfume near the henna; it can affect the stain."
+    ],
+    "phrase": { "text": "Mehndi", "language": "Hindi & Urdu", "meaning": "Henna — both the plant paste and the celebration around it." },
+    "funFact": "Henna is a natural dye from the Lawsonia inermis plant, and it also has a cooling effect on the skin — welcome during a hot wedding season.",
+    "related": ["henna-night", "seserahan", "kat-sork"]
+  },
+  {
+    "id": "anand-karaj",
+    "name": "Anand Karaj",
+    "pronunciation": "uh-NUND kuh-RAHJ",
+    "translation": "Blissful union",
+    "regionId": "south-asia",
+    "countries": ["India", "United Kingdom", "Canada", "United States", "Australia"],
+    "culture": "Sikh",
+    "stage": "ceremony",
+    "themes": ["Union", "Blessing", "Roots"],
+    "glyph": "book",
+    "summary": "Four hymns, four rounds around the Guru Granth Sahib: the Sikh wedding is a shared spiritual walk.",
+    "meaning": "Anand Karaj means 'blissful union', and it is the Sikh marriage ceremony. It takes place in the presence of the Guru Granth Sahib, the Sikh scripture, in a gurdwara or a hall where the scripture has been respectfully installed. The couple sit on the floor before it, and the ceremony centers on four hymns called the Laavan.\n\nWith each hymn, the couple walks clockwise around the Guru Granth Sahib. The four verses describe four stages of love: the longing of the soul, the union of hearts, the joy of meeting and the settled peace of spiritual harmony. The walk is not a magical circle; it is a public commitment to grow together in faith and service.\n\nAnand Karaj is usually conducted by a granthi who reads the Laavan from the Guru Granth Sahib while ragis sing them. The ceremony closes with prayers, the sharing of karah prasad — a sweet, blessed pudding — and often the joyful distribution of sweets. Families and guests sit together on the floor, a powerful sign of equality.",
+    "how": [
+      "The couple and guests remove their shoes, cover their heads and sit respectfully on the floor.",
+      "The ceremony opens with prayers and hymns; the granthi explains the meaning of the marriage.",
+      "The four Laavan are sung; after each hymn the couple walks clockwise around the Guru Granth Sahib.",
+      "The bride's father may place a flower garland around the groom's neck, and the couple exchange garlands.",
+      "Prayers and karah prasad close the ceremony; the community shares langar and celebrates together."
+    ],
+    "symbols": [
+      { "name": "Guru Granth Sahib", "meaning": "The eternal Guru and living center of the ceremony, around which the couple walks." },
+      { "name": "The four Laavan", "meaning": "Hymns composed by Guru Ram Das describing four stages of spiritual and married love." },
+      { "name": "Karah prasad", "meaning": "A sweet pudding shared equally by everyone — a taste of blessing and community." }
+    ],
+    "dos": [
+      "Cover your head with a scarf or bandana and remove your shoes before entering.",
+      "Sit cross-legged on the floor and keep your feet pointed away from the Guru Granth Sahib.",
+      "Receive karah prasad in cupped hands and eat it with respect.",
+      "Join the langar meal afterward — it is part of the hospitality."
+    ],
+    "donts": [
+      "Do not turn your back on the Guru Granth Sahib or sit with your feet toward it.",
+      "Avoid tobacco, alcohol or intoxicants at the gurdwara.",
+      "Do not photograph or film if the venue asks you not to.",
+      "Do not treat the ceremony as a quick photo opportunity; give it quiet attention."
+    ],
+    "phrase": { "text": "Laavan", "language": "Punjabi", "meaning": "The four wedding hymns sung during the four rounds." },
+    "funFact": "The Laavan were composed by Guru Ram Das, the fourth Sikh Guru, and are read or sung at every Anand Karaj around the world.",
+    "related": ["saptapadi", "handfasting", "stefana"]
   },
   {
     "id": "baraat",
     "name": "Baraat",
-    "altName": "Groom's Procession",
-    "region": "south-asia",
-    "origin": "India · Pakistan · Nepal",
-    "category": "pre-wedding",
-    "summary": "The groom's noisy, joyful procession to the wedding venue, with music, dancing and his family and friends.",
-    "what": "A baraat is the moment the groom travels to the wedding with his entourage. Depending on the family, he may arrive on a decorated horse, in a car, or on foot, surrounded by drummers and dancing relatives.",
-    "how": "The procession gathers at the groom's home or a nearby spot and moves toward the venue, often with a dhol drummer, brass band or DJ. At the entrance the bride's family welcomes them and an elder may perform an aarti with a lamp. The groom then proceeds to the ceremony.",
-    "why": "The baraat announces the groom's arrival publicly and turns a private agreement into a community celebration. It is also a moment of hospitality: the welcome of the groom's party by the bride's family sets the tone for the union of two families.",
-    "guestTip": "Join the dancing behind the groom's party, keep the road open for the procession, and respect the drummers' space.",
+    "pronunciation": "buh-RAHT",
+    "translation": "Wedding procession",
+    "regionId": "south-asia",
+    "countries": ["India", "Pakistan", "Bangladesh"],
+    "culture": "South Asian · Hindu, Sikh & Muslim",
+    "stage": "pre",
+    "themes": ["Joy", "Welcome", "Family"],
+    "glyph": "drum",
+    "featured": true,
+    "summary": "The groom arrives in a joyful, noisy parade of drums, dancing and well-wishers — and the whole street knows it.",
+    "meaning": "Baraat is the groom's grand arrival at the wedding venue. In North India, Pakistan and Bangladesh, the groom's family and friends gather for a boisterous procession: dhol players pound out a beat, relatives dance, and the groom — traditionally on a decorated horse, today often in a car or on a motorcycle — makes his way to the venue.\n\nThe baraat is a statement of joy and support: look how many people love this groom. At the entrance, the bride's family welcomes the procession. A garland exchange, the milni (formal greetings between male relatives) and plenty of photographs follow. In Punjabi weddings, Bhangra dancing is practically guaranteed.\n\nAs a guest, you do not need to know any steps. Clapping, swaying and cheering are perfect. The point is to announce, with noise and delight, that two families are about to be joined.",
+    "how": [
+      "The groom's family and friends gather at his home or a nearby spot, often with a dhol drummer.",
+      "The groom, wearing a turban or sehra, sets off on horseback, in a decorated car or in a procession on foot.",
+      "The baraat dances, sings and drums its way to the wedding venue or the bride's home.",
+      "The bride's family waits at the entrance to welcome them; garlands, hugs and the milni greetings are exchanged.",
+      "The groom is escorted inside for the ceremony, and the party continues with food and music."
+    ],
+    "symbols": [
+      { "name": "Dhol", "meaning": "The double-headed drum whose beat sets the pace for dancing and joy." },
+      { "name": "Sehra", "meaning": "A flower garland or beaded veil worn by the groom, traditionally covering his face." },
+      { "name": "Milni", "meaning": "Formal greetings where relatives of both families embrace and exchange garlands." }
+    ],
     "dos": [
-      "Dance, clap and enjoy the music if you're invited to walk along.",
-      "Keep your camera and belongings close in the crowd."
+      "Dress in something festive and comfortable enough for dancing.",
+      "Clap, sway or join the dancing if you feel like it — enthusiasm is welcome.",
+      "Keep the road or path clear for the groom's horse or car.",
+      "Accept garlands and sweets with both hands and a smile."
     ],
     "donts": [
-      "Don't step in front of the groom's horse, car or the drummers.",
-      "Don't block the entrance when the bride's family comes to welcome the party."
+      "Do not block the procession or step in front of moving vehicles or horses.",
+      "Avoid touching or feeding the horse without its handler's permission.",
+      "Do not spray foam, color or water on people who have not agreed to it.",
+      "Avoid wearing all white or all black if the family is traditional; choose a festive color."
     ],
-    "related": ["mehndi", "saptapadi", "vidaai"]
-  },
-  {
-    "id": "saptapadi",
-    "name": "Saptapadi",
-    "altName": "Seven Steps",
-    "region": "south-asia",
-    "origin": "India · Nepal",
-    "category": "ceremony",
-    "summary": "The seven steps a Hindu bride and groom take together around the sacred fire, each one sealing a lifelong vow.",
-    "what": "Saptapadi is one of the central rites of a Hindu wedding. The couple walk seven steps clockwise around the agni (sacred fire), pausing on each step to make a promise about their marriage.",
-    "how": "After the kanyadaan and the tying of the mangalsutra, the groom leads the bride by her hand or the edge of her sari. For each step a vow is recited — often about nourishment, strength, prosperity, happiness, children, the seasons and friendship. The seventh step completes the marriage under Hindu law, and the couple then seek blessings from elders.",
-    "why": "The vows turn a public celebration into a shared commitment. Walking each step together is a reminder that a marriage is made by moving forward side by side, with fire as the witness to each promise.",
-    "guestTip": "Listen quietly during the vows and avoid flash photography; wait until the couple has finished before approaching for blessings.",
-    "dos": [
-      "Sit quietly and follow the priest's cues during the seven steps.",
-      "Offer blessings and gifts after the ritual is complete."
-    ],
-    "donts": [
-      "Don't walk between the couple and the fire during the vows.",
-      "Don't use a flash or call out during the recitation of vows."
-    ],
-    "related": ["mehndi", "mangalsutra", "vidaai"]
-  },
-  {
-    "id": "mangalsutra",
-    "name": "Mangalsutra",
-    "altName": "Sacred Necklace",
-    "region": "south-asia",
-    "origin": "India",
-    "category": "attire",
-    "summary": "A necklace of black beads and gold, tied by the groom, that many Hindu married women wear as a sign of their marriage.",
-    "what": "The mangalsutra is a pendant on a chain of small black beads and gold. In many Hindu communities the groom ties it around the bride's neck during the ceremony, often while a mantra is recited.",
-    "how": "The groom's family often has the necklace made from gold and black beads, sometimes using gold from both families. In Maharashtra, Karnataka and parts of north India it is tied during the wedding itself; in some traditions the bride receives it as a gift. Married women are often buried with it, and widows may stop wearing it.",
-    "why": "The black beads are believed to protect the marriage, while gold represents prosperity. Wearing the mangalsutra is a daily, visible reminder of the vows — a private symbol that is also a public sign of belonging.",
-    "guestTip": "Compliment the couple rather than handling the necklace, which is a personal and sacred object.",
-    "dos": [
-      "Admire the necklace and offer blessings to the couple.",
-      "Ask the family about its meaning if you're curious — most are happy to explain."
-    ],
-    "donts": [
-      "Don't touch a married woman's mangalsutra without permission.",
-      "Don't call it 'jewellery' or ask its price in front of others."
-    ],
-    "related": ["saptapadi", "mehndi", "vidaai"]
+    "phrase": { "text": "Baraat", "language": "Hindi & Urdu", "meaning": "The groom's wedding procession." },
+    "funFact": "In many Punjabi weddings the baraat is led by Bhangra dancers, and the groom's friends may take turns lifting him onto their shoulders.",
+    "related": ["mehndi", "zaffa", "second-line"]
   },
   {
     "id": "vidaai",
     "name": "Vidaai",
-    "altName": "Farewell",
-    "region": "south-asia",
-    "origin": "India · Nepal · Bangladesh",
-    "category": "post-wedding",
-    "summary": "The emotional farewell when the bride leaves her parents' home to begin life with her new family.",
-    "what": "Vidaai, or bidai, is the moment at the end of an Indian wedding when the bride says goodbye to her parents and childhood home. It is usually the most tearful part of the celebrations.",
-    "how": "The bride and groom are seen off at the door by her parents and relatives. In many families the mother or sisters sprinkle rice or coins, and the bride may be given a coconut and a small farewell meal. She may throw a handful of rice over her shoulder to thank her ancestors, and the couple then leave for the groom's home, where a warm welcome (griha pravesh) awaits.",
-    "why": "Vidaai honours the bride's family and the life she is leaving. Its tears are not only sad: they acknowledge the love that raised her and the promise that she will always belong to both families.",
-    "guestTip": "Give the family space and quiet sympathy at this moment; avoid loud music or jokes until the couple has left.",
+    "pronunciation": "vi-DYE",
+    "translation": "Farewell",
+    "regionId": "south-asia",
+    "countries": ["India", "Nepal"],
+    "culture": "Hindu & Sikh",
+    "stage": "after",
+    "themes": ["Family", "Blessing", "Roots"],
+    "glyph": "door",
+    "summary": "A tender goodbye as the bride leaves her childhood home — rice and coins thrown backward, and not a dry eye in the house.",
+    "meaning": "Vidaai is the farewell that closes a Hindu or Sikh wedding. After the ceremonies, the bride changes into clothes given by her new family, and her parents, siblings and friends gather for one of the most emotional moments of the day. She is leaving the home where she grew up.\n\nIn a well-known custom, the bride throws a handful of rice and coins backward over her head into a cloth held by her mother or another elder. The gesture is a prayer for prosperity for the home she is leaving, and a symbolic repayment for all she has received. She does not look back. The family blesses her, and she departs with her husband, often in a decorated car.\n\nThe ritual can be wrenching, and that is the point: it honors both the love that raised the bride and the courage it takes to begin a new chapter. Customs differ by region — some families sing farewell songs, some tie a protective thread, and in many communities the groom's family welcomes her with a griha pravesh (first entry into the new home).",
+    "how": [
+      "After the wedding rites, the bride changes into clothes and jewelry given by her in-laws or family.",
+      "Her parents, siblings and close friends gather around her for blessings and embraces.",
+      "She is given rice and coins to throw backward over her head into a cloth or dupatta held by her mother.",
+      "The family walks her to the door or the decorated car, offering final blessings and often sweets.",
+      "She leaves with the groom without looking back, and his family welcomes her at her new home."
+    ],
+    "symbols": [
+      { "name": "Rice & coins", "meaning": "A wish for abundance and a symbolic thank-you to the home that raised her." },
+      { "name": "The backward glance", "meaning": "By not looking back, the bride steps fully into her new chapter." },
+      { "name": "The decorated car or doli", "meaning": "The journey from one family home to another, historically carried in a palanquin." }
+    ],
     "dos": [
-      "Stand with the family as they say goodbye and offer gentle congratulations.",
-      "Help carry bags or gifts so the family can focus on the farewell."
+      "Give the family space and time for this emotional moment.",
+      "Join the farewell songs if the family is singing, and keep your voice gentle.",
+      "Offer a warm hug or a simple 'Congratulations' rather than a joke.",
+      "Keep the doorway and path to the car clear for the departing couple."
     ],
     "donts": [
-      "Don't block the doorway or the car during the send-off.",
-      "Don't treat the tears as drama or film them for fun."
+      "Do not rush the family to finish for photos or schedules.",
+      "Avoid jokes about the bride 'leaving forever' or 'losing her freedom'.",
+      "Do not step in front of the couple as they walk out or block the car.",
+      "Avoid loud music or rowdy behavior during the farewell."
     ],
-    "related": ["baraat", "saptapadi", "mehndi"]
+    "phrase": { "text": "Vidaai", "language": "Hindi", "meaning": "Farewell — the moment a bride leaves her childhood home." },
+    "funFact": "The rice-and-coins gesture is traditionally done with the left hand, without looking back, and the cloth holder may keep the coins as a blessing.",
+    "related": ["baraat", "padrinos", "paebaek"]
   }
 ]

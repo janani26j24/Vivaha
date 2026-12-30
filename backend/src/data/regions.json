@@ -2,65 +2,97 @@
   {
     "id": "south-asia",
     "name": "South Asia",
-    "tagline": "Fire, flowers and seven sacred steps.",
-    "description": "From a henna-painted night with the bride's family to the seven vows taken around a sacred fire, South Asian weddings weave together religion, family and celebration. Customs differ across Hindu, Muslim, Sikh, Christian, Buddhist and Jain communities, and across India, Nepal, Pakistan, Bangladesh and Sri Lanka.",
-    "countries": "India · Nepal · Pakistan · Bangladesh · Sri Lanka",
-    "color": "#C0562E"
+    "kicker": "Seven steps & a thousand blessings",
+    "description": "From the scent of henna and marigolds to the sacred fire at the heart of a Hindu wedding, South Asian ceremonies are rich with symbolism, family and joyful noise.",
+    "countries": ["India", "Nepal", "Pakistan", "Bangladesh", "Sri Lanka"],
+    "color": "#D2572B",
+    "deep": "#7C2A14",
+    "accent": "#F2B45C",
+    "tint": "#FBE6D8",
+    "motif": "marigold"
   },
   {
     "id": "east-asia",
     "name": "East Asia",
-    "tagline": "Tea, red envelopes and double happiness.",
-    "description": "East Asian weddings often centre on respect for elders and the joining of two families. Tea ceremonies, red symbols of joy and formal bows carry deep meaning across Chinese, Japanese, Korean and Mongolian traditions.",
-    "countries": "China · Japan · South Korea · Taiwan · Mongolia",
-    "color": "#B83B55"
+    "kicker": "Tea, tiny cups & double joy",
+    "description": "In China, Japan, Korea and Vietnam, weddings are woven from quiet gestures: a cup of tea, three sips of sake, a deep bow and a character for joy written twice.",
+    "countries": ["China", "Japan", "South Korea", "Vietnam", "Mongolia"],
+    "color": "#B0394A",
+    "deep": "#5E1D2A",
+    "accent": "#EDBA63",
+    "tint": "#F9E2E3",
+    "motif": "lattice"
   },
   {
     "id": "southeast-asia",
     "name": "Southeast Asia",
-    "tagline": "Water blessings, golden smiles and shared trays.",
-    "description": "Across the mainland and islands of Southeast Asia, weddings blend local custom with Buddhist, Islamic, Christian and animist traditions. Expect water blessings, ceremonial trays, drums and generous feasts.",
-    "countries": "Indonesia · Malaysia · Thailand · Vietnam · Philippines · Singapore",
-    "color": "#2E8B6E"
+    "kicker": "Water blessings & gift parades",
+    "description": "Across the archipelagos and mainland of Southeast Asia, families announce a marriage with trays of gifts, poured water, ceremonial scissors and a couple seated like royalty.",
+    "countries": ["Indonesia", "Malaysia", "Thailand", "Philippines", "Cambodia", "Vietnam"],
+    "color": "#237567",
+    "deep": "#0F3F3B",
+    "accent": "#F1C55A",
+    "tint": "#DDF0E9",
+    "motif": "frangipani"
   },
   {
-    "id": "middle-east-north-africa",
+    "id": "mena",
     "name": "Middle East & North Africa",
-    "tagline": "Henna, contracts and joyful processions.",
-    "description": "Weddings across the Arab world, Iran, Türkiye and North Africa bring together faith, family and public celebration. A marriage contract, a henna night and a loud, joyful procession are among the most recognisable moments.",
-    "countries": "Egypt · Morocco · Türkiye · Iran · Lebanon · Jordan · Algeria · Tunisia · Gulf states",
-    "color": "#B9892B"
-  },
-  {
-    "id": "africa",
-    "name": "Africa",
-    "tagline": "Kola nuts, proverbs and blessings from the elders.",
-    "description": "Africa is home to thousands of communities, each with its own marriage customs. This collection highlights a handful: family introductions and respect in West Africa, handwoven kente in Ghana, elders' libations and the Ethiopian coffee ceremony.",
-    "countries": "Nigeria · Ghana · Ethiopia · South Africa · Kenya · Côte d'Ivoire · and many more",
-    "color": "#7D5BA6"
+    "kicker": "Contracts, mirrors & perfume",
+    "description": "Weddings here can be intimate covenants or city-wide celebrations. A contract is witnessed, a mirror reflects a new future, henna is painted on, and a glass is broken in remembrance.",
+    "countries": ["Iran", "Morocco", "Egypt", "Israel", "Turkey", "Saudi Arabia", "Algeria"],
+    "color": "#2D5E8C",
+    "deep": "#163354",
+    "accent": "#E4B450",
+    "tint": "#DFEBF5",
+    "motif": "star"
   },
   {
     "id": "europe",
     "name": "Europe",
-    "tagline": "Crowns, coins and a little broken crockery.",
-    "description": "European wedding customs range from Greek Orthodox crowns and Polish bread and salt to German plate-smashing and Italian sugared almonds. Many are centuries old; some, like handfasting, are being lovingly revived.",
-    "countries": "Greece · Italy · Germany · Poland · United Kingdom · Ireland · Spain · Scandinavia",
-    "color": "#3E6FB0"
+    "kicker": "Old cords, crowns & midnight caps",
+    "description": "European weddings mix ancient folk customs with newer rhymes: hands bound in cord, crowns linked by ribbon, bread and salt at the door, and a lace cap waiting at midnight.",
+    "countries": ["United Kingdom", "Ireland", "Greece", "Poland", "Spain", "Italy", "Ukraine"],
+    "color": "#5C4B8B",
+    "deep": "#2F2452",
+    "accent": "#E9B9A3",
+    "tint": "#E9E3F5",
+    "motif": "laurel"
   },
   {
-    "id": "americas-caribbean",
-    "name": "Americas & Caribbean",
-    "tagline": "Coins, lassos, broomsticks and rum cake.",
-    "description": "Weddings from Mexico to Canada to the Caribbean mix Indigenous, European, African and Asian inheritances. Look for blessed coins and lassos in Latin America, the dollar dance in the United States and rum-soaked black cake across the islands.",
-    "countries": "Mexico · United States · Canada · Jamaica · Trinidad & Tobago · Latin America",
-    "color": "#C2447E"
+    "id": "africa",
+    "name": "Africa",
+    "kicker": "Kola, proverbs & shared plates",
+    "description": "From kola nuts blessed by Igbo elders to Kikuyu gate songs and Ghanaian proverb cloth, African weddings are negotiations of respect, hospitality and inheritance.",
+    "countries": ["Nigeria", "Ghana", "Ethiopia", "Kenya", "Benin", "South Africa"],
+    "color": "#B0691F",
+    "deep": "#5A3010",
+    "accent": "#EBB752",
+    "tint": "#F6E7CE",
+    "motif": "adinkra"
+  },
+  {
+    "id": "americas",
+    "name": "The Americas",
+    "kicker": "Lassos, brooms & brass bands",
+    "description": "In the Americas, weddings are shaped by Indigenous, European, African and Caribbean roots: a lasso of prayer, a broom jumped for a new beginning, a second line dancing through the streets.",
+    "countries": ["Mexico", "United States", "Jamaica", "Trinidad & Tobago", "Cuba", "Brazil"],
+    "color": "#B83C59",
+    "deep": "#5E1B31",
+    "accent": "#F3AE68",
+    "tint": "#F9E0E4",
+    "motif": "sunburst"
   },
   {
     "id": "pacific",
-    "name": "Pacific",
-    "tagline": "Leis, kava and the treasures of the family.",
-    "description": "Across the Pacific, weddings are marked by exchange and welcome: garlands of flowers, ceremonial kava, finely woven mats and barkcloth, formal welcomes and food cooked in the earth. Each island nation has its own protocols.",
-    "countries": "Hawaiʻi · Fiji · Tonga · Samoa · Aotearoa New Zealand · Cook Islands",
-    "color": "#1E8FA8"
+    "name": "The Pacific",
+    "kicker": "Fine mats, flowers & shared breath",
+    "description": "Across the Pacific, a wedding is a treaty between families: mats woven over years, a bowl of kava passed hand to hand, garlands of flowers and the sharing of breath.",
+    "countries": ["Fiji", "Samoa", "Hawaii", "Aotearoa New Zealand", "Australia", "Tonga"],
+    "color": "#177784",
+    "deep": "#0A3F4A",
+    "accent": "#F1B263",
+    "tint": "#D9EEF0",
+    "motif": "wave"
   }
 ]

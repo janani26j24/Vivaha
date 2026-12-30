@@ -1,0 +1,10 @@
+[
+  { "id": "Union", "description": "Two people becoming one, or two families becoming kin." },
+  { "id": "Blessing", "description": "Words, water, smoke or prayer called down on the couple." },
+  { "id": "Family", "description": "Honouring parents, elders and the wider circle." },
+  { "id": "Joy", "description": "Music, colour, dancing and shared delight." },
+  { "id": "Prosperity", "description": "Wishes for plenty, abundance and a secure home." },
+  { "id": "Welcome", "description": "Making a guest, a family or a new spouse feel at home." },
+  { "id": "Protection", "description": "Guarding the couple from harm or ill fortune." },
+  { "id": "Roots", "description": "Carrying ancestors, proverbs, faith and heritage forward." }
+]

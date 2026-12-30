@@ -1,114 +1,162 @@
 [
   {
-    "region": "south-asia",
-    "note": "Customs vary by religion, region and family. Follow the hosts' lead and ask when unsure.",
+    "regionId": "south-asia",
+    "headline": "Celebrate generously, step carefully",
+    "intro": "South Asian weddings are warm, crowded and full of rituals. A little awareness of shoes, elders and sacred spaces goes a long way.",
     "dos": [
-      "Take your shoes off where required and follow elders' lead at religious rites.",
-      "Accept prasad, sweets and drinks with your right hand.",
-      "Offer gifts and cash with your right hand; amounts ending in 1 are considered auspicious by many families."
+      "Remove your shoes before entering a mandap, gurdwara or prayer area.",
+      "Greet elders with folded hands and a warm smile.",
+      "Accept flower petals, rice, sweets and prasad with both hands.",
+      "Join the dancing at the baraat and reception — enthusiasm is welcome.",
+      "Dress festively; bright colors and modest cuts fit almost every occasion."
     ],
     "donts": [
-      "Don't wear all-white to a Hindu wedding, and don't copy the bride's red outfit.",
-      "Don't touch the sacred fire, the couple's offerings or a bride's henna while it dries.",
-      "Don't step in front of an elder or the priest during a ritual."
-    ]
+      "Do not step between the couple and the sacred fire or altar.",
+      "Avoid pointing your feet toward the fire, scripture or elders.",
+      "Do not wear all white or all black to a traditional Hindu or Sikh wedding.",
+      "Do not touch ceremonial objects, offerings or the groom's horse without permission.",
+      "Avoid loud phone calls and flash photos during prayers."
+    ],
+    "phrase": { "text": "Badhaai ho!", "language": "Hindi", "meaning": "Congratulations!" }
   },
   {
-    "region": "east-asia",
-    "note": "Chinese, Japanese and Korean wedding customs differ widely; this is general guidance.",
+    "regionId": "east-asia",
+    "headline": "Quiet gestures, deep meaning",
+    "intro": "From tea cups to red envelopes, East Asian wedding customs reward attention to small actions. Let the elders lead and enjoy the symbolism.",
     "dos": [
-      "Give gifts in pairs and use red or gold wrapping; red envelopes (hongbao) are always welcome.",
-      "Receive tea, envelopes or toasts with both hands and a small bow of the head.",
-      "Dress smartly, and remove your shoes if you enter a home or a room with raised flooring."
+      "Receive tea cups, red envelopes and gifts with both hands.",
+      "Wear red, gold or other festive colors.",
+      "Wait for elders to start eating or drinking at the tea ceremony.",
+      "Keep the tea tray and the couple's path clear.",
+      "Follow the family's lead during bows and toasts."
     ],
     "donts": [
-      "Don't give clocks, umbrellas, sharp objects or white flowers — they carry unlucky associations.",
-      "Don't open a red envelope or gift in front of the giver.",
-      "Don't write names in red ink, and don't wear all-white or all-black to a Chinese wedding."
-    ]
+      "Do not open red envelopes at the table.",
+      "Avoid white and black clothing, which are associated with mourning.",
+      "Do not give clocks, knives, umbrellas or sets of four as gifts.",
+      "Avoid joking about fertility when dates and chestnuts are tossed.",
+      "Do not treat hanbok, kimono or áo dài as costumes."
+    ],
+    "phrase": { "text": "Gōngxǐ", "language": "Mandarin", "meaning": "Congratulations — a wish of shared joy." }
   },
   {
-    "region": "southeast-asia",
-    "note": "The region is home to many faiths and ethnic groups; dress and behaviour follow the family's tradition.",
+    "regionId": "southeast-asia",
+    "headline": "Softly, respectfully, joyfully",
+    "intro": "Southeast Asian weddings often blend faith, family protocol and playful celebration. Modest dress and patience with ritual order are always appreciated.",
     "dos": [
-      "Dress modestly for religious or Malay ceremonies; long trousers or skirts and covered shoulders are safest.",
-      "Accept trays, envelopes and food with both hands as a sign of respect.",
-      "Bring a small gift or red envelope for the couple; ask the family what is customary."
+      "Dress modestly, covering shoulders and knees, especially at religious rites.",
+      "Receive gifts, envelopes and tea with both hands.",
+      "Wait for your turn in a blessing line and sprinkle rose water gently.",
+      "Wai or bow slightly when greeting elders, following the local custom.",
+      "Try the food and compliment the families' hospitality."
     ],
     "donts": [
-      "Don't step on thresholds or point your feet at people or shrines.",
-      "Don't touch someone's head or pass things over an elder's head.",
-      "Don't enter a mosque or prayer room without removing your shoes and following dress rules."
-    ]
+      "Do not touch anyone's head or step over seated elders.",
+      "Do not touch gift trays, ceremonial scissors, cords or coins without permission.",
+      "Avoid public displays of affection at Muslim or conservative ceremonies.",
+      "Do not bring or drink alcohol unless the hosts make clear it is welcome.",
+      "Do not rush the rituals for photos."
+    ],
+    "phrase": { "text": "Congratulations!", "language": "English", "meaning": "A warm wish understood everywhere — add a local greeting if you can." }
   },
   {
-    "region": "middle-east-north-africa",
-    "note": "Practice varies between countries and families; religious weddings in particular have clear rules of dress and seating.",
+    "regionId": "mena",
+    "headline": "Savour the warmth, honour the protocols",
+    "intro": "From Persian spreads to Egyptian zaffas, Middle Eastern and North African weddings are famous for hospitality. Respect for faith and family makes you a treasured guest.",
     "dos": [
-      "Dress modestly and follow any separate seating for men and women.",
-      "Bring a gift or envelope for the couple; gold or household items are traditional in many communities.",
-      "Join the ululations, songs and dancing when invited — enthusiasm is a compliment."
+      "Dress modestly and smartly; follow any guidance on gender seating.",
+      "Accept tea, coffee, sweets and food when offered.",
+      "Offer congratulations such as 'Mabrook' or 'Mobarak basheh'.",
+      "Admire the sofreh, henna and jewelry without touching them.",
+      "Clap along and keep the aisle clear during a zaffa."
     ],
     "donts": [
-      "Don't photograph women or children without permission.",
-      "Don't interrupt prayers, the contract signing or the elders' blessings.",
-      "Don't bring or offer alcohol unless you know the family's practice."
-    ]
+      "Avoid alcohol and pork at Muslim weddings unless the hosts clearly say otherwise.",
+      "Do not touch guests of the opposite gender if it is not customary.",
+      "Do not make jokes about mahr, consent or bridewealth.",
+      "Do not step over a sofreh or handle ceremonial objects.",
+      "Do not film prayers or the couple's private moments without permission."
+    ],
+    "phrase": { "text": "Mabrook", "language": "Arabic", "meaning": "Congratulations — may you be blessed." }
   },
   {
-    "region": "africa",
-    "note": "Africa is enormously diverse; these are broad courtesies for the traditions shown here. When in doubt, ask an elder or the family host.",
+    "regionId": "europe",
+    "headline": "Join in, but let the old customs breathe",
+    "intro": "European weddings mix church solemnity with folk fun. Whether it's cords, crowns or midnight caps, the joy is in taking part with respect.",
     "dos": [
-      "Greet elders first, with a respectful title, and follow the seating your hosts show you.",
-      "Accept kola nuts, coffee or food when offered; accepting is a sign of respect.",
-      "Bring a gift or envelope for the couple and dress in your best, ideally in family colours or traditional cloth."
+      "Dress smartly and modestly for church ceremonies.",
+      "Keep hands relaxed during a handfasting and let the officiant wrap the cord.",
+      "Stay for the midnight oczepiny if you can — it is the highlight for many families.",
+      "Accept bread, salt and wine, and ask for a non-alcoholic option if needed.",
+      "Join the dancing when the band starts."
     ],
     "donts": [
-      "Don't rush the elders' prayers, blessings or negotiations — they matter more than the schedule.",
-      "Don't comment on bride price or family gifts; they are a private matter between families.",
-      "Don't refuse kola nuts or coffee outright; a small acceptance, or a polite explanation, is more respectful."
-    ]
+      "Do not touch crowns, cords, rushnyks or heirloom jewelry without permission.",
+      "Do not pull on a handfasting cord as a joke.",
+      "Avoid jokes about 'tying someone down' or outdated marriage stereotypes.",
+      "Do not photograph during prayers if the family or officiant has asked for no flash.",
+      "Do not pressure anyone to drink more than they want."
+    ],
+    "phrase": { "text": "Congratulations!", "language": "English", "meaning": "Add 'Sláinte', 'Na zdrowie' or 'Yamas' to toast in the local style." }
   },
   {
-    "region": "europe",
-    "note": "European customs are regional and often family-specific; religious ceremonies have their own etiquette.",
+    "regionId": "africa",
+    "headline": "Honour the elders, share the plate",
+    "intro": "African weddings are often conversations between families as much as celebrations of two people. Patience, respect and a willing appetite will carry you far.",
     "dos": [
-      "Dress formally or as the invitation suggests; church weddings usually mean covered shoulders.",
-      "Arrive early and stay for the meal and speeches — they are part of the celebration.",
-      "Bring a gift from the couple's registry or a card with cash for their home."
+      "Greet elders first and follow their lead at ceremonies.",
+      "Accept kola, gursha or food offered to you with gratitude.",
+      "Ask before photographing elders, the couple or ceremonial objects.",
+      "Compliment cloth, jewelry and the families' preparations.",
+      "Join the singing, clapping and dancing when it begins."
     ],
     "donts": [
-      "Don't take photos during a religious ceremony unless the couple has said it's allowed.",
-      "Don't refuse food or drinks offered as part of a ritual; a small taste is enough if you're unsure.",
-      "Don't throw anything at the couple other than the rice, petals or confetti provided."
-    ]
+      "Do not interfere in bridewealth or family negotiations.",
+      "Do not call bridewealth 'buying a bride' or reduce ruracio to a transaction.",
+      "Do not touch kola before it is blessed or treat it as a snack.",
+      "Do not touch or move 'ie tōga, kente or other ceremonial textiles without permission.",
+      "Do not pressure anyone to drink tej or alcohol."
+    ],
+    "phrase": { "text": "Congratulations!", "language": "English", "meaning": "Try 'Nnoo' (Igbo, welcome), 'Medaase' (Twi, thank you) or 'Melkam megeb' (Amharic, enjoy your meal)." }
   },
   {
-    "region": "americas-caribbean",
-    "note": "From Mexico to Canada, wedding styles vary by community; the advice here fits the customs covered in the atlas.",
+    "regionId": "americas",
+    "headline": "Show up with heart — and comfortable shoes",
+    "intro": "From a Mexican lasso to a New Orleans second line, weddings in the Americas swing between the prayerful and the joyful. Be ready for both.",
     "dos": [
-      "Follow the dress code on the invitation; Caribbean and Latin American weddings often welcome bright, festive clothes.",
-      "Bring cash in small notes if you plan to join a dollar dance or money gift tradition.",
-      "Be on time; in many families the ceremony starts promptly even when the party runs late."
+      "Stay seated and quiet during the lasso, veil and coin blessings.",
+      "Join the second line and dance — comfortable shoes are a good idea.",
+      "Thank the padrinos and madrinas; they carry much of the celebration.",
+      "Listen to the officiant's explanation of jumping the broom and its history.",
+      "Try a small slice of black cake, and accept wrapped pieces as a favor."
     ],
     "donts": [
-      "Don't skip the ceremony if you were invited to both it and the reception.",
-      "Don't post photos of the couple on social media before they do.",
-      "Don't make a speech or toast unless you have been asked in advance."
-    ]
+      "Do not use flash during church rituals or the lasso blessing.",
+      "Do not treat jumping the broom as a joke or a selfie prop.",
+      "Do not call black cake 'just fruitcake' or pressure anyone to eat it.",
+      "Do not accept a padrino role without asking what is expected.",
+      "Do not step into the aisle, parade route or band's path."
+    ],
+    "phrase": { "text": "¡Felicidades!", "language": "Spanish", "meaning": "Congratulations!" }
   },
   {
-    "region": "pacific",
-    "note": "Pacific cultures have distinct protocols and languages; the guidance below is general, so follow your hosts and elders.",
+    "regionId": "pacific",
+    "headline": "Move gently, listen deeply",
+    "intro": "Pacific weddings are built on respect, reciprocity and community. Protocol matters more than polish — follow your hosts and let the elders lead.",
     "dos": [
-      "Wear modest, smart clothing; an aloha shirt or a formal outfit is welcome at most island weddings.",
-      "Follow the host's lead in ceremonies: sit quietly during speeches, and join when invited.",
-      "Accept leis, food and kava; a small sip or taste is respectful if you are unsure."
+      "Follow the elder's lead at kava, hongi, lei and smoking ceremonies.",
+      "Dress modestly and remove shoes or hats where asked.",
+      "Accept kava, lei and food with both hands and a warm word.",
+      "Ask before photographing sacred or ceremonial moments.",
+      "Sit cross-legged and keep your voice low during formal welcomes."
     ],
     "donts": [
-      "Don't step over food, mats, barkcloth or people sitting on the floor.",
-      "Don't touch koloa (fine mats and ngatu) or other ceremonial treasures without permission.",
-      "Don't rush away after the meal; staying for farewells and thanks is part of the courtesy."
-    ]
+      "Do not touch anyone's head or step over a tanoa, fine mats or ceremonial items.",
+      "Do not call the hongi a kiss or a lei a necklace.",
+      "Do not treat Pacific rituals as costume or party themes.",
+      "Do not organize a smoking ceremony without Aboriginal guidance and authority.",
+      "Do not walk across a marae or in front of a speaker without direction."
+    ],
+    "phrase": { "text": "Bula", "language": "Fijian", "meaning": "Hello, welcome and good health — also said when receiving kava." }
   }
 ]

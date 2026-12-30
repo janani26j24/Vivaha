@@ -1,112 +1,208 @@
 [
   {
-    "id": "knocking_ceremony",
-    "name": "Knocking Ceremony",
-    "altName": "Introduction",
-    "region": "africa",
-    "origin": "Nigeria · West Africa",
-    "category": "pre-wedding",
-    "summary": "The groom's family visits the bride's family to formally announce his intentions and begin wedding negotiations.",
-    "what": "The 'knocking' or introduction ceremony is the first formal step of a traditional Nigerian wedding. The groom's family travels to the bride's family home to make their intentions known.",
-    "how": "The groom's elders bring gifts such as kola nuts, palm wine and yams, and sometimes a proposal letter. The two families exchange pleasantries, prayers and introductions. In many traditions the bride is asked whether she knows the groom and whether she accepts; the families then discuss the bride price and the wedding date.",
-    "why": "The ceremony treats marriage as an agreement between families. It gives the bride's family the honour of being asked and the groom's family the chance to show respect. The kola nuts are shared as a sign of peace and blessing.",
-    "guestTip": "Wait to be invited in and seated, greet elders first, and accept kola nuts, food or drinks with your right hand.",
+    "id": "kola-nut",
+    "name": "Kola Nut Ceremony",
+    "pronunciation": "KOH-lah nut",
+    "translation": "Oji · the kola blessing",
+    "regionId": "africa",
+    "countries": ["Nigeria", "Benin", "Togo", "Ghana", "Sierra Leone"],
+    "culture": "Igbo & West African",
+    "stage": "ceremony",
+    "themes": ["Welcome", "Union", "Roots"],
+    "glyph": "nut",
+    "summary": "He who brings kola brings life: among the Igbo, a shared kola nut is the first and most sacred act of hospitality.",
+    "meaning": "Among the Igbo of southeastern Nigeria, kola nut (oji) is far more than a snack. It is a sacred symbol of life, welcome and communion. The proverb says, 'Onye wetara oji wetara ndu' — he who brings kola brings life. No important gathering, including a wedding, is complete without it.\n\nAt an Igbo traditional wedding, the groom's family brings kola nuts, palm wine and other gifts to the bride's family. An elder blesses the kola, often breaking it into segments and sharing it among those present. Prayers may be offered to God and the ancestors, and the nut is eaten with a little palm wine. The ritual creates a bond: once kola is shared, the families are no longer strangers.\n\nThe kola ceremony often opens the traditional wedding and sets the tone for the negotiations and celebrations that follow. Igbo wedding customs vary by state and family, and many include the Igba Nkwu (wine-carrying) ceremony, where the bride publicly offers palm wine to her groom. Guests should receive the kola with respect, greet elders warmly, and follow the lead of the family's ozo or title holders.",
+    "how": [
+      "The groom's family arrives with kola nuts, palm wine and gifts for the bride's family.",
+      "An elder presents the kola and offers prayers of thanks and blessing for the couple.",
+      "The kola is broken into segments and shared among elders and guests, often with palm wine.",
+      "The families exchange greetings and gifts, and the bride may be formally presented.",
+      "The traditional wedding continues with the Igba Nkwu wine-carrying rite, music and feasting."
+    ],
+    "symbols": [
+      { "name": "Kola nut (oji)", "meaning": "Life, hospitality and the bond created by sharing food." },
+      { "name": "Palm wine", "meaning": "A traditional drink of celebration and welcome." },
+      { "name": "White chalk (nzu)", "meaning": "In some Igbo ceremonies, a symbol of purity, blessing and good fortune." }
+    ],
     "dos": [
-      "Greet both families, starting with the eldest.",
-      "Bring a small gift or envelope if you are attending with the groom's party."
+      "Accept a piece of kola if offered; hold it respectfully before eating.",
+      "Greet elders first, and use titles such as 'Papa' or 'Mama' if you are unsure.",
+      "Follow the family's lead about when to eat and drink.",
+      "Praise the hospitality and the sharing of kola."
     ],
     "donts": [
-      "Don't negotiate or comment on the bride price — it is between the families.",
-      "Don't refuse kola nuts or drinks outright; accept a little if you can."
+      "Do not refuse the kola outright; if you cannot chew it, hold it politely or explain quietly.",
+      "Avoid touching the kola before it is blessed and shared.",
+      "Do not take photos of elders without permission.",
+      "Avoid talking over the prayers or the elder's blessing."
     ],
-    "related": ["dobale", "kente_cloth", "libation"]
+    "phrase": { "text": "Nnoo", "language": "Igbo", "meaning": "Welcome — a warm greeting to guests." },
+    "funFact": "Kola nuts contain caffeine and were traditionally chewed to stay alert during long ceremonies and journeys; today they remain central to Igbo hospitality.",
+    "related": ["four-elements", "bread-salt-wine", "ruracio"]
   },
   {
-    "id": "kente_cloth",
-    "name": "Kente Cloth",
-    "altName": "Kente",
-    "region": "africa",
-    "origin": "Ghana · Asante and Ewe traditions",
-    "category": "attire",
-    "summary": "Handwoven Ghanaian cloth in bright geometric patterns, worn by couples and families and given as a treasured wedding gift.",
-    "what": "Kente is a handwoven strip cloth from Ghana, originally made for Asante royalty and now worn for weddings, graduations and other milestones. At a traditional wedding it may be worn by the couple and their families, sometimes in matching patterns.",
-    "how": "Kente is woven in narrow strips of silk, cotton or rayon that are sewn together. Colours and patterns carry names and proverbs. At a Ghanaian wedding the couple may change into kente for the traditional ceremony, and families often present kente as a gift to the couple. Guests warmly dress up in kente or in the family's chosen colours.",
-    "why": "Kente is a visible statement of heritage, pride and blessing. Each pattern tells a story or proverb about love, wisdom or community, and wearing it weaves the couple into that tradition.",
-    "guestTip": "Wear kente or smart clothes in the family's colours if you are invited, and always ask before touching someone else's cloth.",
+    "id": "four-elements",
+    "name": "Tasting the Four Elements",
+    "pronunciation": "TAY-sting thuh for EL-uh-ments",
+    "translation": "Sour, bitter, hot & sweet",
+    "regionId": "africa",
+    "countries": ["Nigeria", "Benin", "Togo", "United States", "United Kingdom"],
+    "culture": "Yoruba & Black diaspora",
+    "stage": "ceremony",
+    "themes": ["Union", "Blessing", "Roots"],
+    "glyph": "bowl",
+    "summary": "Lemon, vinegar, cayenne and honey: four tastes that ask a couple to promise they will face every season of marriage together.",
+    "meaning": "In the Yoruba tradition of Nigeria, Benin and Togo — and in Black diaspora weddings inspired by it — the couple taste four flavors during the ceremony. Each one stands for a season of marriage: lemon or lime for sourness and disappointment, vinegar for bitterness and hardship, cayenne or pepper for heat and passion, and honey for sweetness and joy.\n\nThe order and exact ingredients vary. Some families use grapefruit for sour, some add salt for tears and some use a single spoon dipped in each bowl. The officiant explains each taste, and the couple's reactions — a wince at the vinegar, a smile at the honey — become a living lesson: marriage will hold all of these, and they promise to meet each one together.\n\nThe ritual is often paired with vows or a blessing, and in the diaspora it has become a way to honor Yoruba heritage and ancestors. It is meant to be participatory and a little funny: guests often laugh and cheer as the couple tastes each element. If you are invited to watch, enjoy the theater, but respect the seriousness underneath — it is a promise, not a party trick.",
+    "how": [
+      "Four small bowls are prepared with lemon or lime, vinegar, cayenne pepper and honey.",
+      "The officiant introduces each flavor and what it represents in married life.",
+      "The couple taste each element in turn — often sour, then bitter, then hot, then sweet.",
+      "The officiant or elders offer a blessing, and the couple may repeat vows to face every season together.",
+      "Guests cheer as the couple reaches the honey, and the ceremony continues."
+    ],
+    "symbols": [
+      { "name": "Lemon or lime", "meaning": "Sourness: disappointments and surprises that will come." },
+      { "name": "Vinegar", "meaning": "Bitterness: the arguments and hard times to be faced together." },
+      { "name": "Cayenne pepper", "meaning": "Heat: passion, energy and the spark that keeps love alive." },
+      { "name": "Honey", "meaning": "Sweetness: joy, tenderness and the reward of shared love." }
+    ],
     "dos": [
-      "Wear kente or the family's colours if you have them.",
-      "Compliment the couple's pattern and ask about its proverb — it's a welcome conversation."
+      "Watch and listen as the officiant explains each flavor.",
+      "Laugh warmly and cheer when the couple tastes the honey.",
+      "Ask before taking close-up photos or videos of the couple's reactions.",
+      "Respect any variations the family uses; ask if you are curious."
     ],
     "donts": [
-      "Don't touch or rearrange someone's kente without asking.",
-      "Don't wear all-white if the family has reserved it for the bride."
+      "Do not pressure the couple to take bigger tastes than they want.",
+      "Avoid yelling suggestions or distracting them during the ritual.",
+      "Do not treat the ceremony as a stunt or a joke.",
+      "Do not taste from the bowls unless you are invited to take part."
     ],
-    "related": ["knocking_ceremony", "libation", "buna"]
+    "phrase": { "text": "Eku igbeyawo", "language": "Yoruba", "meaning": "Congratulations on your wedding." },
+    "funFact": "Some Black American couples have revived the Yoruba ritual as a way to honor West African roots; a few use lemon, vinegar, cayenne and honey, while others substitute family favorite foods.",
+    "related": ["kola-nut", "bread-salt-wine", "jumping-broom"]
   },
   {
-    "id": "dobale",
-    "name": "Dobale",
-    "altName": "Kneeling to Greet",
-    "region": "africa",
-    "origin": "Nigeria · Yoruba",
-    "category": "ceremony",
-    "summary": "A Yoruba gesture of respect in which the couple kneel or prostrate before their elders and receive their blessings.",
-    "what": "Among the Yoruba of south-west Nigeria, dobale is the respectful way to greet elders. At a wedding the couple kneel or prostrate before their parents and receive their blessings.",
-    "how": "During the engagement or wedding ceremony, the bride and groom — often with their friends — kneel or prostrate before each set of parents. Men typically prostrate and women kneel. Elders place their hands on the couple's heads or shoulders and pronounce blessings of children, prosperity, long life and peace. The couple may be asked to do it again for each set of parents.",
-    "why": "Dobale is a deeply respected sign of humility and gratitude. In Yoruba culture, blessings from elders are essential for a good marriage, and greeting them properly opens the door for those blessings.",
-    "guestTip": "When elders are being greeted, stay quiet and don't walk between the kneeling couple and the parents; clap and cheer when the blessings are done.",
+    "id": "tej-gursha",
+    "name": "Tej & Gursha",
+    "pronunciation": "tehj & GOOR-shah",
+    "translation": "Honey wine & the hand-fed bite",
+    "regionId": "africa",
+    "countries": ["Ethiopia", "Eritrea", "United States", "Israel"],
+    "culture": "Ethiopian & Eritrean",
+    "stage": "festivity",
+    "themes": ["Welcome", "Family", "Joy"],
+    "glyph": "cup",
+    "summary": "Golden honey wine and a hand-fed mouthful of injera: Ethiopian wedding hospitality is sweet, generous and deeply personal.",
+    "meaning": "Ethiopian weddings are famous for their generosity. At the reception — and at the mels, a smaller family gathering held after the wedding — guests are served injera, the spongy teff flatbread, topped with stews like doro wot. The traditional celebratory drink is tej, a golden honey wine served in a round-bottomed glass flask called a berele. It is stronger than it looks and often homemade.\n\nOne of the most affectionate customs is gursha: a person places a mouthful of food into another's mouth as a sign of love and respect. Newlyweds feed each other gursha, and friends and elders feed the couple too. The bigger the bite, the bigger the affection — so it is perfectly fine to laugh. At the mels, the couple may wear traditional Habesha dress, pour coffee for each other and wash their elders' hands as a sign of gratitude.\n\nThe celebration often includes the coffee ceremony, with the scent of roasting beans and three rounds of coffee called abol, tona and baraka. Eskista, the distinctive shoulder dance, gets everyone on their feet. If you cannot drink alcohol, ask for coffee, soft drinks or water — hosts are accustomed to non-drinkers, and the hospitality is just as warm.",
+    "how": [
+      "Guests gather for the reception or mels, often seated at long tables with injera and stews.",
+      "Elders offer blessings and speeches; tej is poured into berele flasks for the toast.",
+      "The couple feed each other gursha, and guests may be invited to share a bite with someone they love.",
+      "The coffee ceremony is performed, with incense and three rounds of coffee shared.",
+      "Eskista dancing begins, and the celebration continues late into the night."
+    ],
+    "symbols": [
+      { "name": "Tej", "meaning": "Honey wine — a golden, sweet drink of celebration." },
+      { "name": "Gursha", "meaning": "A hand-fed bite that says 'I love you' better than words." },
+      { "name": "Jebena", "meaning": "The clay coffee pot at the heart of the Ethiopian coffee ceremony." }
+    ],
     "dos": [
-      "Dress in your best traditional or formal clothes and greet elders respectfully.",
-      "Applaud warmly after the blessing."
+      "Lean in and accept gursha if it is offered to you; it is a gesture of affection.",
+      "Try a small amount of tej if you drink; it is strong, so sip slowly.",
+      "Accept coffee during the coffee ceremony, and enjoy the incense.",
+      "Join the eskista dancing if you feel like it — there is no strict choreography."
     ],
     "donts": [
-      "Don't step between the couple and the elders during the greetings.",
-      "Don't rush the elders' prayers or make jokes during them."
+      "Do not pressure anyone to drink tej or any alcohol.",
+      "Avoid refusing gursha with a look of disgust; a polite 'no, thank you' is enough.",
+      "Do not photograph someone mid-bite without their permission.",
+      "Avoid claiming to know all Ethiopian customs; there are many faiths and ethnic traditions."
     ],
-    "related": ["knocking_ceremony", "kente_cloth", "libation"]
+    "phrase": { "text": "Melkam megeb", "language": "Amharic", "meaning": "Bon appétit — enjoy your meal." },
+    "funFact": "Ethiopia follows its own calendar, which runs several years behind the Gregorian calendar; Ethiopian weddings therefore often fall on dates that surprise visitors.",
+    "related": ["bread-salt-wine", "kola-nut", "jing-cha"]
   },
   {
-    "id": "libation",
-    "name": "Libation",
-    "altName": "Pouring for the Ancestors",
-    "region": "africa",
-    "origin": "West Africa · widely practiced",
-    "category": "symbols",
-    "summary": "A prayer in which a little water or drink is poured on the ground to honour ancestors and ask for their blessing.",
-    "what": "Libation is the pouring of a small amount of water, palm wine, gin or another drink onto the ground or a shrine while prayers are said. It is practiced in many West African communities, including by some Akan, Yoruba, Igbo and Ewe people, and by diaspora communities.",
-    "how": "An elder or officiant calls the names of ancestors and pours a few drops, often saying a prayer for the couple, the families and the community. Sometimes the couple also pour a drop or share a cup. The prayer may be addressed to God through the ancestors, asking them to witness the marriage and guide the couple.",
-    "why": "Libation remembers those who came before and invites their presence and blessing. It expresses the belief that marriage is not only between two living people but within a continuing family line.",
-    "guestTip": "Stand quietly and respectfully during libation; stay still and don't step on the poured liquid or in front of the elder praying.",
+    "id": "adinkra-kente",
+    "name": "Adinkra & Kente",
+    "pronunciation": "ah-DEEN-krah & KEN-tay",
+    "translation": "Proverb cloth & woven cloth",
+    "regionId": "africa",
+    "countries": ["Ghana", "Côte d'Ivoire"],
+    "culture": "Akan",
+    "stage": "symbol",
+    "themes": ["Roots", "Union", "Prosperity"],
+    "glyph": "pattern",
+    "summary": "Every pattern tells a proverb: Adinkra symbols and handwoven kente dress a Ghanaian wedding in wisdom, history and pride.",
+    "meaning": "In Ghana, cloth speaks. Adinkra is a printed cloth covered in symbols, each tied to an Akan proverb. Gye Nyame, a swirling shape, means 'except God' — a statement of faith. Sankofa, a bird reaching backward, says 'go back and get it': learn from the past. Dwennimmen, the ram's horns, stands for humility together with strength. Funtunfunefu Denkyemfunefu, two crocodiles sharing one stomach, teaches unity in diversity.\n\nKente is the other great textile of Akan celebration: handwoven in narrow strips that are sewn into large cloths. Each pattern has a name, often drawn from a proverb, a king or an event, and colors carry meanings — gold for royalty and wealth, green for growth, blue for peace, red for passion and mourning, black for maturity. At a Ghanaian traditional wedding, the couple may wear matching kente, and adinkra symbols appear on invitations, décor and keepsakes.\n\nAdinkra cloth historically marked solemn occasions, including funerals; today its proverbs are also a beloved part of weddings. Guests should compliment the cloth, ask before touching it, and avoid treating it as a costume. If you are giving a gift, a piece of kente or adinkra made by Ghanaian artisans is a meaningful choice.",
+    "how": [
+      "The couple and families choose kente and adinkra cloth for the traditional wedding, often in matching colors.",
+      "Elders help the couple into their cloth; kente is wrapped and draped in a careful, formal style.",
+      "Adinkra symbols are displayed on the backdrop, invitations and gifts, each with a proverb.",
+      "During the ceremony, elders may explain the meaning of the symbols and bless the couple.",
+      "Music, dancing and gift-giving follow, with photographs celebrating the cloth and the families."
+    ],
+    "symbols": [
+      { "name": "Gye Nyame", "meaning": "'Except God' — the supremacy and faithfulness of God." },
+      { "name": "Sankofa", "meaning": "Go back and get it: wisdom comes from learning from the past." },
+      { "name": "Dwennimmen", "meaning": "Ram's horns: humility and strength held together." }
+    ],
     "dos": [
-      "Stand silently and still while the prayer is being said.",
-      "Follow the elder's lead if you are invited to participate."
+      "Compliment the cloth and ask about the meanings of the patterns.",
+      "Dress smartly; Ghanaian guests often wear kente, batakari or elegant modern dress.",
+      "Ask before touching anyone's kente or jewelry.",
+      "When giving a gift, choose something made by Ghanaian artisans if possible."
     ],
     "donts": [
-      "Don't step on or wipe up the poured liquid.",
-      "Don't photograph or film the prayer without permission."
+      "Do not call kente or adinkra 'tribal' or treat it as a costume.",
+      "Avoid wearing kente as fancy dress unless the couple has invited you to do so.",
+      "Do not touch or pull at the couple's cloth for photos.",
+      "Avoid guessing at the meanings of symbols; ask instead."
     ],
-    "related": ["knocking_ceremony", "dobale", "buna"]
+    "phrase": { "text": "Medaase", "language": "Twi (Akan)", "meaning": "Thank you." },
+    "funFact": "Kente was historically reserved for Asante royalty; today it is worn by Ghanaians of all backgrounds for weddings, graduations and important ceremonies.",
+    "related": ["kola-nut", "four-elements", "jumping-broom"]
   },
   {
-    "id": "buna",
-    "name": "Buna",
-    "altName": "Ethiopian Coffee Ceremony",
-    "region": "africa",
-    "origin": "Ethiopia · Eritrea",
-    "category": "feast-music",
-    "summary": "A slow, fragrant coffee ceremony — roasting, grinding and serving three rounds — often shared at Ethiopian wedding celebrations.",
-    "what": "Buna is Ethiopian coffee, and the ceremony around it is a sign of welcome, friendship and respect. It is often part of the festivities at Ethiopian weddings and family gatherings.",
-    "how": "Green coffee beans are roasted over charcoal in front of guests, then ground and brewed in a clay pot called a jebena. The coffee is served in small cups, usually three rounds: abol, tona and baraka. Popcorn, sugar and sometimes incense accompany it, and the youngest woman in the household often serves the guests.",
-    "why": "The three rounds are a blessing: abol (first) is the strongest, tona (second) is the sweetest, and baraka (third) carries the blessing. Taking time over coffee shows respect and builds community around the couple.",
-    "guestTip": "Accept at least the first cup and sip slowly; it is polite to stay for more than one round if the hosts offer.",
+    "id": "ruracio",
+    "name": "Ruracio",
+    "pronunciation": "roo-RAH-choh",
+    "translation": "The Kikuyu marriage negotiation",
+    "regionId": "africa",
+    "countries": ["Kenya"],
+    "culture": "Kikuyu",
+    "stage": "pre",
+    "themes": ["Family", "Roots", "Union"],
+    "glyph": "calabash",
+    "summary": "Songs at the gate, a veiled bride to identify and a father's question about consent: ruracio is a joyful negotiation that joins two families.",
+    "meaning": "Ruracio is the Kikuyu marriage process of central Kenya, in which two families negotiate and celebrate the union of their children. It is not a single moment but a series of visits and rites: kumenya mucii, when the groom's family comes to declare their intentions; kuhanda ithigi, 'planting the branch', which formally marks the bride as spoken for; the main ruracio negotiation; and ngurario, the climactic celebration when the bridewealth process is complete.\n\nThe main day is full of theater and meaning. The groom's delegation arrives with gifts and livestock, and the bride's aunties sing and demand a 'gate pass' before letting them in. The bride sits veiled among several young women, and the groom must identify her — a test that can cost him a goat if he guesses wrong. Then the bride's father asks her directly whether he should drink, a public confirmation of her consent. Only the elders speak during negotiations; the groom traditionally stays silent.\n\nBridewealth — historically counted in goats and livestock, today often converted to cash — is a sign of appreciation and alliance, not a purchase price. Modern families may hold ruracio alongside a church or civil wedding. As a guest, dress modestly and festively, join the singing, respect the elders, and do not reduce the ceremony to jokes about 'buying a bride'.",
+    "how": [
+      "The groom's family first visits the bride's home (kumenya mucii) to state their intentions.",
+      "Gifts and livestock are prepared; the groom's delegation travels to the bride's family for the main ruracio.",
+      "The bride's aunties block the gate with songs and a playful demand for a 'gate pass'.",
+      "The veiled bride is presented among other young women, and the groom must identify her.",
+      "Elders negotiate the bridewealth; the bride's father asks her consent, and the families celebrate with songs and a feast."
+    ],
+    "symbols": [
+      { "name": "The gate pass", "meaning": "A playful test of the groom's commitment and good humor." },
+      { "name": "A branch (ithigi)", "meaning": "Planted to show the bride is formally engaged." },
+      { "name": "The shared drink", "meaning": "A sign that the families are joined and the marriage is recognized." }
+    ],
     "dos": [
-      "Wait to be served and accept the cup with both hands.",
-      "Compliment the coffee and enjoy the popcorn."
+      "Wear modest, respectful, festive clothing.",
+      "Join the singing and ululation when the families celebrate.",
+      "Respect the elders' role; negotiations are for them, not for guests.",
+      "Ask before taking photos, especially of the veiled bride and the negotiations."
     ],
     "donts": [
-      "Don't rush your cup so you can leave.",
-      "Don't step over the coffee pot or the charcoal brazier."
+      "Do not interfere in the negotiation or offer unsolicited opinions on bridewealth.",
+      "Do not describe ruracio as 'buying a wife'; it is a family alliance with gifts and respect.",
+      "Avoid rushing the moment when the bride's consent is asked.",
+      "Do not refuse food or hospitality without a warm explanation."
     ],
-    "related": ["knocking_ceremony", "libation", "kente_cloth"]
+    "phrase": { "text": "Ngemi", "language": "Kikuyu", "meaning": "The high-pitched ululation of joy raised by women at a celebration." },
+    "funFact": "The groom traditionally remains silent during the ruracio negotiations; a chosen spokesman speaks on his behalf, and the bride's consent is asked publicly before the families seal the agreement.",
+    "related": ["baraat", "kola-nut", "nikah"]
   }
 ]

@@ -1,112 +1,209 @@
 [
   {
-    "id": "chinese_tea_ceremony",
-    "name": "Chinese Tea Ceremony",
-    "altName": "Jing Cha",
-    "region": "east-asia",
-    "origin": "China · Taiwan · Chinese diaspora",
-    "category": "ceremony",
-    "summary": "The couple kneel and serve tea to their parents and new in-laws as a formal thank-you and welcome into the family.",
-    "what": "In a Chinese wedding, the tea ceremony is the moment the two families formally accept each other. The bride and groom offer cups of tea — often with lotus seeds and red dates — to their parents and grandparents.",
-    "how": "The couple usually kneel before each pair of elders and offer tea with both hands. The elders drink, then give red envelopes (hongbao) and gifts, often jewellery. The order varies: the groom's family is served first in many traditions, followed by the bride's. Modern ceremonies are often held at the family home or on a stage at the reception.",
-    "why": "Serving tea is a gesture of gratitude and respect for the parents who raised them. Accepting it marks the couple as part of the family, and the red envelopes and gifts are a blessing for the new household.",
-    "guestTip": "Stay seated and quiet while the family is served, and dress neatly — this is a formal family moment even at a relaxed wedding.",
-    "dos": [
-      "Keep phones away and watch quietly when the couple serves their parents.",
-      "Applaud warmly when the elders offer their blessings."
-    ],
-    "donts": [
-      "Don't walk in front of the kneeling couple or their parents.",
-      "Don't refuse tea or a red envelope if the family offers it to you with both hands."
-    ],
-    "related": ["door_games", "double_happiness", "pyebaek"]
-  },
-  {
-    "id": "door_games",
-    "name": "Door Games",
-    "altName": "Chuangmen",
-    "region": "east-asia",
-    "origin": "China · Singapore · Malaysia · Chinese diaspora",
-    "category": "pre-wedding",
-    "summary": "Playful challenges the bride's friends set for the groom and his groomsmen before they are allowed to see the bride.",
-    "what": "Door games take place on the wedding morning when the groom arrives to collect his bride. Her friends and sisters guard the door and demand that he prove his devotion through games, riddles and declarations of love.",
-    "how": "The groom's party may have to sing, do push-ups, eat strange foods or answer questions about the bride. Each challenge is often topped up with a red envelope, and the games end when the bride — or her friends — are satisfied. The couple then serve tea to the bride's parents before leaving.",
-    "why": "The games are a light-hearted test of the groom's commitment and a way for the bride's friends to celebrate and protect her. The laughter breaks the tension of a formal day and brings the two families together.",
-    "guestTip": "Cheer the groom on, but stay out of the doorway and let the bride's friends run the games.",
-    "dos": [
-      "Laugh and cheer — the games are meant to be fun, not a real obstacle.",
-      "Offer to film the fun for the couple, after checking they're happy to be filmed."
-    ],
-    "donts": [
-      "Don't unlock the door or spoil the challenges.",
-      "Don't take sides if the games make the groom squirm; keep the mood kind."
-    ],
-    "related": ["chinese_tea_ceremony", "double_happiness", "san_san_kudo"]
-  },
-  {
-    "id": "double_happiness",
-    "name": "Double Happiness",
-    "altName": "Shuangxi",
-    "region": "east-asia",
-    "origin": "China · Chinese diaspora",
-    "category": "symbols",
-    "summary": "The red 囍 symbol — two 'joy' characters joined as one — that decorates Chinese weddings and gifts.",
-    "what": "Shuangxi literally means 'double happiness'. The character 囍 is made by pairing two copies of the character for joy (喜) side by side, and it appears on invitations, decorations, red envelopes and even wedding cars.",
-    "how": "Families decorate the home and venue with the symbol in red and gold: cut-paper, stickers, bedding, tea sets and lanterns. Guests often bring gifts in red or gold packaging, paired items and red envelopes so that the joy is shared and doubled.",
-    "why": "The joined characters mirror the joined lives of the couple: one happiness becomes two. Red is the colour of luck and celebration in Chinese culture, and the symbol is a wish for a harmonious marriage blessed with good fortune.",
-    "guestTip": "Give gifts in pairs or red envelopes, and skip white flowers, clocks and sharp objects.",
-    "dos": [
-      "Choose red or gold wrapping and give paired gifts when you can.",
-      "Wear a touch of red — it is welcome at Chinese weddings."
-    ],
-    "donts": [
-      "Don't give clocks, umbrellas, knives or white flowers as gifts.",
-      "Don't wear all-white or all-black, colours associated with mourning."
-    ],
-    "related": ["door_games", "chinese_tea_ceremony", "pyebaek"]
-  },
-  {
-    "id": "san_san_kudo",
+    "id": "san-san-kudo",
     "name": "San San Kudo",
-    "altName": "Three-Three-Nine",
-    "region": "east-asia",
-    "origin": "Japan",
-    "category": "ceremony",
-    "summary": "A shared sake ritual in which the bride and groom sip three times from three cups, sealing their bond.",
-    "what": "San san kudo (literally 'three-three-nine') is a traditional Japanese wedding rite. Three shallow lacquered cups are filled with sake, and the couple — along with both families — take turns sipping.",
-    "how": "The couple each takes three sips from the first cup, then from a second and a third, passing the cups between them. In many Shinto weddings the ceremony is arranged so that each person sips nine times in all. Sharing sake between the two families follows.",
-    "why": "Sharing the same cup binds two families together, just as the sake is shared. The repetition of three symbolises harmony among three: the couple and both families.",
-    "guestTip": "Dress formally for a Shinto ceremony and follow the family's lead; if sake is offered to you, sip rather than gulp.",
+    "pronunciation": "san san KOO-doh",
+    "translation": "Three-three-nine degrees",
+    "regionId": "east-asia",
+    "countries": ["Japan"],
+    "culture": "Japanese · Shinto",
+    "stage": "ceremony",
+    "themes": ["Union", "Blessing", "Roots"],
+    "glyph": "cup",
+    "featured": true,
+    "summary": "Three sips from three cups: a Shinto wedding vow sealed with saké and shared between two families.",
+    "meaning": "San San Kudo is the saké-sharing ritual at the heart of a traditional Japanese Shinto wedding. Three shallow lacquered cups are stacked by size, and the bride and groom each take three sips from each cup. Nine sips in total — 'san-san-kudo' — bind the couple and their families together.\n\nThe number three is auspicious in Japanese culture, and nine (three threes) is especially lucky. The ritual is not simply a toast: it is a formal oath, offered first to the kami (spirits) and then shared between the two families. In some ceremonies, parents or relatives also sip from the cups, joining the union.\n\nThe setting matters. A Shinto wedding takes place before a shrine altar, with a priest purifying the space and offering prayers. The couple wear traditional dress — the bride often in a white kimono and large wig, the groom in a black montsuki with family crests. Non-alcoholic saké is increasingly used, so everyone can take part with a clear head.",
+    "how": [
+      "The couple and families gather before the shrine altar while a Shinto priest performs purification prayers.",
+      "Three shallow saké cups of different sizes are placed on a stand between the couple.",
+      "The bride and groom take turns sipping from the smallest cup, then the middle, then the largest — three sips each time.",
+      "Offerings of saké and food are made to the kami, and the priest recites blessings.",
+      "Rings may be exchanged and a sacred branch offering is made; the ceremony closes with family bows."
+    ],
+    "symbols": [
+      { "name": "Saké", "meaning": "A sacred offering that is shared to create a bond between the couple and the kami." },
+      { "name": "Three cups", "meaning": "Sizes and threes carry luck; nine sips make the union complete." },
+      { "name": "Shrine altar", "meaning": "The sacred space where the kami witness the marriage." }
+    ],
     "dos": [
-      "Watch quietly during the sipping and bow slightly when the cups are passed.",
-      "Accept a cup if it is offered to you and take a small sip."
+      "Hold the cup with both hands if you are invited to take part.",
+      "Sip slowly and put the cup down gently; it is a ritual, not a drinking contest.",
+      "Keep a quiet, respectful demeanor during the priest's prayers.",
+      "Follow the photographer's guidance about when photos are welcome."
     ],
     "donts": [
-      "Don't pour sake for yourself — pour for others and let them pour for you.",
-      "Don't rush the ritual or pass the cup with one hand."
+      "Do not refuse the cup abruptly; a quiet word to the priest or host beforehand is best.",
+      "Avoid treating the saké as a party shot or calling for a toast during the rite.",
+      "Do not photograph if the shrine or family has asked for no cameras.",
+      "Avoid touching the altar or ceremonial objects."
     ],
-    "related": ["chinese_tea_ceremony", "double_happiness", "pyebaek"]
+    "phrase": { "text": "San-san-kudo", "language": "Japanese", "meaning": "The three-three-nine sips of saké that seal a Shinto wedding." },
+    "funFact": "The 'three-three-nine' rhythm is so iconic that the ritual gives its name to the whole ceremonial saké sharing, even when couples use non-alcoholic saké today.",
+    "related": ["jing-cha", "paebaek", "sofreh-aghd"]
   },
   {
-    "id": "pyebaek",
-    "name": "Pyebaek",
-    "altName": "Post-wedding Bows",
-    "region": "east-asia",
-    "origin": "South Korea",
-    "category": "post-wedding",
-    "summary": "A Korean family ritual in which the newlyweds bow to the groom's parents, share food and catch dates and chestnuts.",
-    "what": "Pyebaek is a Korean post-wedding custom, often held just after the main ceremony. The couple wear traditional hanbok, bow deeply to the groom's family and share symbolic food and drink.",
-    "how": "The bride and groom make deep bows (jeol) to the groom's parents and relatives, who offer blessings and sometimes envelopes of money. The couple then toss dates and chestnuts toward the bride's outstretched cloth; the number she catches is playfully said to predict how many children they will have. They share tteok (rice cakes) and a cup of wine.",
-    "why": "Pyebaek formally introduces the bride to her new family and asks for their blessing. The game with dates and chestnuts is a wish for a full and joyful family life.",
-    "guestTip": "Dress smartly, stay seated while the family bows, and enjoy the playful counting without shouting out answers.",
+    "id": "jing-cha",
+    "name": "Jing Cha",
+    "pronunciation": "jing chah",
+    "translation": "Respect tea",
+    "regionId": "east-asia",
+    "countries": ["China", "Taiwan", "Singapore", "Malaysia"],
+    "culture": "Chinese",
+    "stage": "ceremony",
+    "themes": ["Family", "Roots", "Blessing"],
+    "glyph": "tea",
+    "summary": "A cup of tea offered on bended knee: the Chinese wedding tea ceremony is how a couple formally thanks the people who raised them.",
+    "meaning": "The Chinese wedding tea ceremony, sometimes called jing cha ('respect tea'), is a formal act of gratitude and belonging. The newlyweds serve tea to their parents and elders, often kneeling or bowing as they offer the cup. In return, the elders sip, offer blessings and present red envelopes or jewelry.\n\nTraditionally, the groom's family is served first, followed by the bride's, though modern families often adapt the order to suit everyone. The tea itself may be plain, or it may be flavored with lotus seeds and longan — sweet ingredients that carry wishes for fertility and a sweet life. Dates and peanuts are also common symbols of a growing family.\n\nThe ritual often happens on the wedding day, either at the bride's home, the groom's home or the banquet venue. It is quieter than the reception and often the most emotional part of the day: parents see their child kneel, take the tea, and offer a blessing that can reduce a whole room to tears.",
+    "how": [
+      "Tea is brewed, often with lotus seeds, longan or red dates, and poured into a tray of small cups.",
+      "The couple kneel or bow before the eldest relatives, offering each a cup with both hands.",
+      "Each elder sips and offers a blessing, often presenting a red envelope, gold jewelry or a family heirloom.",
+      "The couple then bow again, and the next elders are served in order of seniority.",
+      "The ceremony often ends with a family photo and shared sweets before the banquet begins."
+    ],
+    "symbols": [
+      { "name": "Tea", "meaning": "Purity, respect and the warmth of welcome; one of the classic markers of Chinese hospitality." },
+      { "name": "Lotus seeds & longan", "meaning": "Sweetness, fertility and wishes for a growing family." },
+      { "name": "Red envelopes", "meaning": "Blessings of luck and prosperity, always received with both hands." }
+    ],
     "dos": [
-      "Dress neatly and watch the bows quietly.",
-      "Applaud and smile when the dates and chestnuts are tossed."
+      "Hold the cup and any red envelope with both hands.",
+      "Accept a small bow or a sip with a warm thank-you; follow the elder's lead.",
+      "Be patient with the order of service — seniority matters.",
+      "Keep the tea tray and aisle clear for the couple and photographer."
     ],
     "donts": [
-      "Don't stand directly in front of the couple during their bows.",
-      "Don't touch the food set out for the pyebaek table until it's offered."
+      "Do not open a red envelope at the table; it is a private gift.",
+      "Avoid interrupting the blessings or talking over the elders.",
+      "Do not photograph the kneeling couple from distracting angles if the family prefers a solemn mood.",
+      "Avoid wearing white or black to a traditional Chinese wedding; choose red, gold or a festive color."
     ],
-    "related": ["chinese_tea_ceremony", "san_san_kudo", "double_happiness"]
+    "phrase": { "text": "Jing cha", "language": "Mandarin", "meaning": "Respect tea — the ceremonial serving of tea to elders." },
+    "funFact": "Some couples serve tea to grandparents first, and a grandparent's blessing at the tea ceremony is often remembered longer than any banquet speech.",
+    "related": ["paebaek", "double-happiness", "tej-gursha"]
+  },
+  {
+    "id": "paebaek",
+    "name": "Paebaek",
+    "pronunciation": "peh-BEK",
+    "translation": "The bowing rite",
+    "regionId": "east-asia",
+    "countries": ["South Korea"],
+    "culture": "Korean",
+    "stage": "after",
+    "themes": ["Family", "Blessing", "Prosperity"],
+    "glyph": "bow",
+    "summary": "Newlyweds bow deeply to their elders, then catch dates and chestnuts tossed into the bride's skirt — a playful wish for a full house.",
+    "meaning": "Paebaek (also spelled pyebaek) is a Korean family rite held after the wedding ceremony, traditionally in the groom's family home and today often in a wedding hall or restaurant. Dressed in hanbok, the couple bow deeply to their parents and elders, who offer words of advice and red envelopes.\n\nThen comes the joyful part. An elder tosses jujubes (dates) and chestnuts toward the bride, who tries to catch them in the skirt of her hanbok. The number she catches is said to foretell how many children the couple will have — a prediction met with laughter and cheers. The chestnuts and dates are also symbols of fertility and a sweet, plentiful life.\n\nPaebaek is a meeting of two families as much as a ritual for the couple. Parents give blessings and sometimes share a cup of liquor with the newlyweds. Modern families may simplify or skip elements, hold it before the reception or include the bride's family equally. The spirit is the same: respect for elders and a warm welcome into the family.",
+    "how": [
+      "The couple change into traditional hanbok, the bride in a colorful jeogori and chima, the groom in a durumagi.",
+      "They bow deeply to the groom's parents and elders, then to the bride's parents if included.",
+      "Elders offer advice and blessings and present envelopes or gifts; the couple shares a cup with them.",
+      "Jujubes and chestnuts are tossed toward the bride's spread skirt, and the couple tries to catch them.",
+      "The count is announced, everyone cheers, and family photos follow before the couple changes back for the reception."
+    ],
+    "symbols": [
+      { "name": "Deep bow", "meaning": "Respect and gratitude to the parents who raised them." },
+      { "name": "Dates & chestnuts", "meaning": "Fertility, abundance and a sweet family life." },
+      { "name": "Hanbok", "meaning": "Traditional Korean dress that marks the rite as sacred and formal." }
+    ],
+    "dos": [
+      "Dress neatly and follow the elders' lead during the bows.",
+      "Accept envelopes and gifts with both hands and a small bow.",
+      "Laugh and cheer when the dates and chestnuts are tossed — it is meant to be fun.",
+      "Ask before taking close-up photos of the bows."
+    ],
+    "donts": [
+      "Do not make jokes about the fertility count unless the family starts them.",
+      "Avoid stepping in front of the couple while they bow.",
+      "Do not treat hanbok as a costume; it is ceremonial dress.",
+      "Avoid refusing food or drink abruptly; a polite explanation is fine."
+    ],
+    "phrase": { "text": "Paebaek", "language": "Korean", "meaning": "The post-wedding rite where the couple bows to elders and catches dates and chestnuts." },
+    "funFact": "In some families, a friend or cousin catches the tossed dates and chestnuts on the bride's behalf — and the number is still announced with great drama.",
+    "related": ["jing-cha", "vidaai", "ie-toga"]
+  },
+  {
+    "id": "trau-cau",
+    "name": "Trầu Cầu",
+    "pronunciation": "chow caw",
+    "translation": "Betel leaf & areca nut",
+    "regionId": "east-asia",
+    "countries": ["Vietnam"],
+    "culture": "Vietnamese",
+    "stage": "ceremony",
+    "themes": ["Union", "Roots", "Family"],
+    "glyph": "leaf",
+    "summary": "Betel leaf, areca nut and lime: three humble ingredients that tell Vietnam's most famous story of love and togetherness.",
+    "meaning": "In Vietnam, betel leaf and areca nut (trầu cầu) are the classic symbol of marriage. The areca nut grows on a tall palm; the betel vine wraps around it; and lime is added to the chew. The three are inseparable, and the phrase 'trầu cầu' is woven into the language of love and loyalty.\n\nBehind the offering is a legend. Two twin brothers, Tân and Lang, loved the same woman, Mỵ Nương. When misunderstandings led to tragedy, the brothers and wife were transformed — one into a limestone pillar, one into an areca palm, and one into a betel vine that twines around it. The story explains why the three belong together.\n\nAt a Vietnamese engagement or wedding, the groom's family brings trays of betel leaves and areca nuts, often covered in red cloth and arranged with other gifts, to the bride's home. Elders offer and accept the trays, and guests may be offered a betel quid. You can politely decline the chew — accepting the gesture matters more than chewing.",
+    "how": [
+      "The groom's family prepares round betel leaves and areca nuts on decorated trays, often wrapped in red cloth.",
+      "The trays are carried in procession to the bride's home for the engagement (lễ ăn hỏi) or wedding.",
+      "Elders from both families present and receive the trays with formal words of respect.",
+      "The couple may share a betel quid, and guests are offered pieces as a sign of hospitality.",
+      "The celebration continues with tea, sweets, songs and the planning of the wedding day."
+    ],
+    "symbols": [
+      { "name": "Betel leaf", "meaning": "The climbing vine that wraps around the areca palm, like a devoted partner." },
+      { "name": "Areca nut", "meaning": "The tall palm that gives the vine something to hold; together they stand for loyalty." },
+      { "name": "Lime", "meaning": "The third ingredient that makes the chew complete — harmony and shared life." }
+    ],
+    "dos": [
+      "Receive betel trays or pieces with both hands and a smile.",
+      "Elders may eat first — wait for the oldest person at the table.",
+      "Compliment the arrangement and the red cloth; presentation is part of the gift.",
+      "If you chew, follow the local way and keep it discreet."
+    ],
+    "donts": [
+      "Do not feel pressured to chew betel; it is fine to decline politely.",
+      "Avoid touching the trays before they are formally presented.",
+      "Do not treat the story of Tân and Lang as a joke or a fairy tale to dismiss.",
+      "Avoid wearing overly casual clothes at the engagement ceremony."
+    ],
+    "phrase": { "text": "Trầu cầu", "language": "Vietnamese", "meaning": "Betel leaf and areca nut — a traditional emblem of marriage." },
+    "funFact": "Red-stained teeth from chewing betel were once considered beautiful in Vietnam; today the custom is more symbolic than everyday.",
+    "related": ["seserahan", "jing-cha", "kola-nut"]
+  },
+  {
+    "id": "double-happiness",
+    "name": "Double Happiness",
+    "pronunciation": "shwahng shee",
+    "translation": "囍 · double joy",
+    "regionId": "east-asia",
+    "countries": ["China", "Taiwan", "Hong Kong", "Singapore", "Malaysia"],
+    "culture": "Chinese",
+    "stage": "symbol",
+    "themes": ["Joy", "Union", "Blessing"],
+    "glyph": "shuangxi",
+    "featured": true,
+    "summary": "One character for joy, written twice: 囍 is the emblem of a Chinese wedding and a wish that happiness will multiply.",
+    "meaning": "The character 囍 (shuāng xǐ) is made of two 喜 (xǐ, joy) placed side by side. It is read as 'double happiness' and is the unmistakable emblem of a Chinese wedding. It appears on invitations, red envelopes, doorways, lanterns, cakes, the couple's bed and even the wedding car.\n\nRed and gold are the traditional wedding colors. Red stands for luck, joy and vitality; gold for wealth and prosperity. The double happiness symbol is usually printed in red or gold, and it often travels with other auspicious motifs: the dragon and phoenix (emperor and empress, balance), lotus and fish (abundance), and pairs of everything.\n\nThe symbol is also a little playful. Look closely at a doorway and you may find 囍 mirrored on both sides, cut from red paper or glowing as a neon sign. It is a visual shorthand for the whole day: joy shared between two people, two families and a whole room of guests.",
+    "how": [
+      "Families decorate the couple's home and the venue with red paper cuts, lanterns and 囍 signs.",
+      "Invitations and red envelopes carry the double happiness character in gold or red.",
+      "The couple's bed may be decorated with red bedding, lotus seeds, dates and a 囍 symbol.",
+      "At the banquet, the symbol appears on menus, favors and the backdrop for photos.",
+      "Guests often pose in front of the 囍 sign — a favorite photo spot for newlyweds and their friends."
+    ],
+    "symbols": [
+      { "name": "囍, double happiness", "meaning": "Two joys joined: the happiness of the couple and the happiness of their families." },
+      { "name": "Red", "meaning": "Luck, joy, vitality and protection from misfortune." },
+      { "name": "Gold", "meaning": "Prosperity, abundance and the warmth of a blessed home." }
+    ],
+    "dos": [
+      "Wear red, gold or a festive color if you are unsure what to wear.",
+      "Choose gifts in red or gold, and give or receive red envelopes with both hands.",
+      "Compliment the decorations — the 囍 symbols are chosen with care.",
+      "Ask before touching paper cuts, lanterns or the couple's bed display."
+    ],
+    "donts": [
+      "Avoid white and black clothing, which are associated with mourning in Chinese tradition.",
+      "Do not give clocks, knives, umbrellas or sharp objects as gifts; they carry unlucky associations.",
+      "Avoid opening red envelopes in front of others.",
+      "Do not joke about the number four at the wedding; it sounds like 'death' in Chinese."
+    ],
+    "phrase": { "text": "Shuāng xǐ", "language": "Mandarin", "meaning": "Double happiness — the 囍 character." },
+    "funFact": "The character 囍 is symmetrical, so it looks right-side up from either side of a doorway — handy for decorating both the inside and outside of a home.",
+    "related": ["jing-cha", "adinkra-kente", "stefana"]
   }
 ]

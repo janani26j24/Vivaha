@@ -1,112 +1,209 @@
 [
   {
-    "id": "polterabend",
-    "name": "Polterabend",
-    "altName": "China Smashing Evening",
-    "region": "europe",
-    "origin": "Germany",
-    "category": "pre-wedding",
-    "summary": "A German pre-wedding party in which friends and neighbours smash crockery for good luck and the couple sweep up the pieces together.",
-    "what": "Polterabend (literally 'noisy evening') is a German custom held on the evening before or shortly before the wedding. Guests bring old ceramic dishes and smash them to bring luck to the couple.",
-    "how": "The couple arrives at a yard or hall where friends have broken plates, cups and tiles (never glass, which is considered unlucky). The couple must then clean up the shards together, sometimes while guests cheer or joke. Food and drinks are served afterward, and the couple may hand out a small gift to thank guests.",
-    "why": "The shards are said to bring good luck — 'Scherben bringen Glück' — and sweeping together symbolises the shared work of marriage. It is also a relaxed way for friends to celebrate before the formal day.",
-    "guestTip": "Bring old ceramic or porcelain to smash, never glass, and wear sturdy shoes; the shards are sharp.",
+    "id": "handfasting",
+    "name": "Handfasting",
+    "pronunciation": "HAND-fass-ting",
+    "translation": "Tying the knot",
+    "regionId": "europe",
+    "countries": ["Scotland", "Ireland", "England", "Wales"],
+    "culture": "Celtic & British",
+    "stage": "ceremony",
+    "themes": ["Union", "Roots", "Blessing"],
+    "glyph": "knot",
+    "featured": true,
+    "summary": "Cords wrapped around joined hands bind two people in the old custom that gave us the phrase 'tying the knot'.",
+    "meaning": "Handfasting is a custom with deep roots in the British Isles. In its oldest form it was a betrothal or trial marriage: a couple joined hands while their wrists were bound with cord or ribbon, pledging themselves to each other for a year and a day. In modern weddings it has been lovingly revived as a ceremony of vows and unity.\n\nToday an officiant or friend wraps one or more cords around the couple's joined hands while speaking about what each color or thread represents. The couple may add their own vows, readings or promises from family members. When the cord is removed, it is often kept as a keepsake — sometimes framed, sometimes tied around a wedding certificate or a bottle of wine.\n\nHandfasting is used by couples of many backgrounds, not only those with Celtic heritage. Some families incorporate a handfasting cord passed down through generations. Because the cords are symbolic and not meant to restrain, they should sit loosely; the ceremony is about a chosen bond, not a trap.",
+    "how": [
+      "The couple face each other and join hands, usually right hand to right hand and left to left.",
+      "An officiant or loved one lays a cord across their hands and wraps it around their wrists.",
+      "The officiant explains the meaning of the cord or colors, and the couple speak their vows.",
+      "The cord is loosely tied or simply held in place while blessings are offered.",
+      "The cord is unwound, and the couple keep it as a keepsake of their promises."
+    ],
+    "symbols": [
+      { "name": "The cord", "meaning": "A chosen bond — the couple's hands are joined, not captured." },
+      { "name": "Knots", "meaning": "Promises made deliberately and remembered long after the day." },
+      { "name": "Cord colors", "meaning": "Often chosen for meanings: red for passion, blue for fidelity, gold for prosperity, white for peace." }
+    ],
     "dos": [
-      "Bring a box of old plates or cups to add to the pile.",
-      "Wear closed shoes and help keep the shard area clear for the couple."
+      "Keep your hands relaxed and let the officiant do the wrapping.",
+      "Ask the couple about the meaning of their cords; it is often deeply personal.",
+      "Take photos from a respectful distance during the vows.",
+      "Join the applause when the hands are unbound."
     ],
     "donts": [
-      "Don't bring glass or anything sharp and dangerous.",
-      "Don't throw crockery at the couple — the point is the pile and the sweeping."
+      "Do not pull on the cord or tighten it as a joke.",
+      "Avoid touching the cord before or during the ceremony unless asked.",
+      "Do not talk through the vows or blessings.",
+      "Avoid calling it a 'pagan' ritual in a dismissive way; couples choose it for many reasons."
     ],
-    "related": ["bread_and_salt", "stefana", "confetti_almonds"]
+    "phrase": { "text": "Handfasting", "language": "English", "meaning": "A ceremony of binding hands with cord; the likely origin of 'tying the knot'." },
+    "funFact": "The phrase 'tying the knot' is widely thought to come from handfasting — the cords literally tied a couple's hands together during the betrothal.",
+    "related": ["saptapadi", "stefana", "el-lazo"]
   },
   {
     "id": "stefana",
     "name": "Stefana",
-    "altName": "Wedding Crowns",
-    "region": "europe",
-    "origin": "Greece · Cyprus · Orthodox Christian tradition",
-    "category": "ceremony",
-    "summary": "Matching crowns joined by a ribbon, placed on the bride and groom's heads to bless and unite them.",
-    "what": "In Greek Orthodox weddings, the stefana are two crowns or wreaths — traditionally made of lemon blossom, orange blossom or olive leaves, or now in gold and silver — joined by a long white ribbon.",
-    "how": "During the ceremony the priest blesses the crowns and places them on the couple's heads while prayers are sung. The couple take three sips from a shared cup of wine and walk three times around the altar (the 'dance of Isaiah') wearing the crowns. The koumbaro or koumbara — the couple's sponsor — may exchange the crowns on their heads.",
-    "why": "The crowns make the couple kings and queens of a new kingdom — their home. The ribbon binds them together, and the common cup and circling the altar symbolise sharing life and faith. The crowns are often kept as family heirlooms.",
-    "guestTip": "Arrive early, dress modestly for the church, and don't throw rice or petals until after the ceremony, when it's a happy tradition.",
+    "pronunciation": "steh-FAH-nah",
+    "translation": "Crowns",
+    "regionId": "europe",
+    "countries": ["Greece", "Cyprus", "United States", "Australia", "Germany"],
+    "culture": "Greek Orthodox",
+    "stage": "ceremony",
+    "themes": ["Union", "Blessing", "Roots"],
+    "glyph": "crown",
+    "featured": true,
+    "summary": "Crowned with linked wreaths, a Greek Orthodox couple are honored as king and queen of a new home.",
+    "meaning": "In a Greek Orthodox wedding, the stefana are ornate crowns — often made of gold, silver or lemon leaves and flowers — placed on the bride's and groom's heads by the priest. A ribbon joins the two crowns, and the koumbaros (sponsor or best man) swaps them back and forth three times. The couple are being crowned as the king and queen of a new household, called to rule it with love, wisdom and mutual honor.\n\nThe service is rich with symbolism: prayers, the common cup of wine, and the Dance of Isaiah, in which the couple circle the altar three times while holding hands. The circling echoes the joy of the couple and the eternity of the bond. In many Greek weddings, guests throw rice, almonds and rose petals as the couple leaves the church.\n\nThe stefana are often kept as family heirlooms and may be passed down or used again at anniversaries. Guests should dress elegantly and modestly, avoid standing in the aisle, and take part joyfully in the reception dancing — Greek weddings are famous for their music and plate-smashing, now usually symbolic or licensed.",
+    "how": [
+      "The priest blesses the rings and crowns, and places the stefana on the couple's heads.",
+      "The koumbaros exchanges the crowns three times, symbolizing the couple's unity and equality.",
+      "The common cup is blessed and shared, and prayers are said for the couple's life together.",
+      "The couple, led by the priest, circle the altar three times in the Dance of Isaiah.",
+      "The crowns are removed, blessings are given, and guests shower the couple with rice and petals."
+    ],
+    "symbols": [
+      { "name": "Stefana (crowns)", "meaning": "Honor and responsibility: the couple as king and queen of their new home." },
+      { "name": "The ribbon", "meaning": "A visible bond joining the two crowns, and the two lives." },
+      { "name": "Common cup", "meaning": "Sharing both joy and sorrow from the same cup." }
+    ],
     "dos": [
-      "Dress smartly and cover shoulders inside the church.",
-      "Join the throwing of rice or petals after the couple leaves the church."
+      "Dress modestly and smartly, as for a church service.",
+      "Stay out of the aisle and watch the circling from your seat.",
+      "Receive bombonieres (favors) and sweets with a smile.",
+      "Join the dancing at the reception if you feel comfortable."
     ],
     "donts": [
-      "Don't walk in front of the priest or the couple during the circling.",
-      "Don't touch the crowns or ribbon."
+      "Do not touch the stefana or the altar; the crowns are often heirlooms.",
+      "Avoid flash photography during the prayers and the circling.",
+      "Do not stand in front of the koumbaros or block the couple's path.",
+      "Avoid jokes about plate-smashing if it is not part of this family's celebration."
     ],
-    "related": ["bread_and_salt", "polterabend", "handfasting"]
+    "phrase": { "text": "Na zisete", "language": "Greek", "meaning": "May you live — a traditional wish for a long and happy life together." },
+    "funFact": "The koumbaros is more than a best man: he or she becomes a spiritual sponsor of the couple and is often honored at baptisms and anniversaries for years to come.",
+    "related": ["saptapadi", "breaking-the-glass", "handfasting"]
   },
   {
-    "id": "bread_and_salt",
-    "name": "Bread and Salt",
-    "altName": "Chleb i sól",
-    "region": "europe",
-    "origin": "Poland · Eastern Europe",
-    "category": "symbols",
-    "summary": "Parents welcome the newlyweds with bread, salt and wine, wishing them never to hunger, thirst or lack anything.",
-    "what": "In Polish weddings, the couple's parents greet them at the door after the ceremony with a tray of bread, salt and sometimes wine or vodka. The bread and salt are traditionally presented by the mothers.",
-    "how": "The parents hold the tray as the couple approach; the bride and groom each take a piece of bread, dip it in salt and eat, then the couple may share a glass of wine or vodka and break the bread. Guests often throw coins or rice as the couple enter the reception.",
-    "why": "Bread is the staff of life, salt is essential and precious, and wine is celebration. The welcome wishes the couple a home with food, flavour and joy, and that they never hunger or go without.",
-    "guestTip": "Wait for the couple to enter before approaching them; tossing a few coins or grains of rice after them is a welcome gesture.",
+    "id": "oczepiny",
+    "name": "Oczepiny",
+    "pronunciation": "oh-cheh-PEE-nuh",
+    "translation": "The capping",
+    "regionId": "europe",
+    "countries": ["Poland", "United States", "United Kingdom", "Canada"],
+    "culture": "Polish",
+    "stage": "festivity",
+    "themes": ["Roots", "Family", "Blessing"],
+    "glyph": "flower",
+    "summary": "At midnight, the veil comes off and a lace cap goes on: oczepiny is the joyful Polish moment when a bride becomes a wife.",
+    "meaning": "Oczepiny is the traditional Polish 'capping' ceremony, held at midnight during the wedding party. The bride's veil is removed and her hair unbraided by her bridesmaids, and a lace cap (czepiec) is placed on her head by a married woman, often her godmother. The ritual marks her passage from maiden to married woman and her welcome into the company of wives.\n\nBefore the capping, the bride often wears a rosemary wreath or a veil; afterward, she dances with her new husband in the cap while guests sing traditional songs such as 'Oj, malowany'. There are games and playful rituals: guests may toss coins over the couple for prosperity, and the bride might be asked to choose among suitors or perform a task. In some families, the groom is also 'capped' or given a bowler hat.\n\nOczepiny can be emotional, funny and a little chaotic — in the best way. If you are a guest, stay for midnight, join the singing and let the family lead the games. Some modern couples simplify or skip the more old-fashioned jokes, so follow their cues and enjoy the moment without making anyone uncomfortable.",
+    "how": [
+      "At midnight, the bride is led to the dance floor by her bridesmaids, often wearing a wreath or veil.",
+      "Her veil is removed and her braids are undone while guests sing traditional songs.",
+      "A married woman, often the godmother, places a lace czepiec on the bride's head.",
+      "The bride dances with her husband and guests toss coins for good luck.",
+      "Playful games follow, and the party continues until the early hours."
+    ],
+    "symbols": [
+      { "name": "Veil & wreath", "meaning": "Maidenhood, innocence and the life the bride is leaving behind." },
+      { "name": "Czepiec (cap)", "meaning": "Married womanhood and membership in the community of wives." },
+      { "name": "Coins", "meaning": "Wishes for prosperity and a lucky marriage." }
+    ],
     "dos": [
-      "Bring coins or rice to toss gently as the couple enters the reception.",
-      "Wait for the host to invite you to the table."
+      "Stay for the midnight ceremony if you can — it is the highlight for many families.",
+      "Learn a line of the traditional songs and join in.",
+      "Toss coins gently when invited, and cheer the couple.",
+      "Ask the couple which games they want included."
     ],
     "donts": [
-      "Don't grab the bread or salt tray — it is the parents' moment.",
-      "Don't throw coins at the couple; toss them lightly."
+      "Do not remove or touch the czepiec once it is placed.",
+      "Avoid jokes about 'old maids' or outdated marriage stereotypes.",
+      "Do not pressure the bride to play games she seems uncomfortable with.",
+      "Avoid leaving before the capping without saying goodbye to the hosts."
     ],
-    "related": ["polterabend", "stefana", "confetti_almonds"]
+    "phrase": { "text": "Na szczęście", "language": "Polish", "meaning": "Good luck — often said with a toast to the couple." },
+    "funFact": "The word oczepiny comes from czepiec, the lace bonnet; in some villages the cap was kept and passed down to future brides in the family.",
+    "related": ["mehndi", "henna-night", "ie-toga"]
   },
   {
-    "id": "confetti_almonds",
-    "name": "Confetti",
-    "altName": "Sugared Almonds",
-    "region": "europe",
-    "origin": "Italy",
-    "category": "feast-music",
-    "summary": "Crisp sugar-coated almonds given to guests in odd numbers — usually five — as sweet wishes for the couple.",
-    "what": "In Italy, 'confetti' are not paper dots but sugar-coated almonds (dragées). They are handed out at weddings in small bags, boxes or tulle bundles as favours for guests.",
-    "how": "Guests receive five almonds (or another odd number) at the end of the meal or as they leave. The almonds are traditionally white for a wedding, but more couples now choose colours matching the theme. Each almond is said to represent a wish: health, wealth, fertility, long life and happiness.",
-    "why": "Almonds symbolise the sweet and bitter sides of life, and sugar-coated almonds promise that the sweet will outweigh the bitter. The odd number is a wish for luck and fertility.",
-    "guestTip": "Accept your confetti with thanks — and if you're the one giving them, five is the traditional number.",
+    "id": "bread-salt-wine",
+    "name": "Bread, Salt & Wine",
+    "pronunciation": "bred, sawlt & wyn",
+    "translation": "Chlebem i solą",
+    "regionId": "europe",
+    "countries": ["Poland", "Ukraine", "Russia", "Romania", "Bulgaria", "Serbia"],
+    "culture": "Slavic & Eastern European",
+    "stage": "festivity",
+    "themes": ["Welcome", "Prosperity", "Blessing"],
+    "glyph": "bread",
+    "summary": "Parents greet the newlyweds with bread, salt and wine — a wish for plenty, flavor and joy at the threshold of married life.",
+    "meaning": "In many Slavic and Eastern European weddings, the couple are welcomed at the reception by their parents with a round loaf of bread, a dish of salt and a glass of wine. The bread is often a decorated korovai or karavai, baked with braided dough and symbols of family and fertility. The parents offer it on an embroidered cloth, and the couple each take a bite, dip it in salt and share the wine.\n\nEach element carries a wish. Bread is the staff of life: may your home always have enough. Salt is flavor, preservation and protection: may life have taste, and may you preserve what is good. Wine is joy and celebration: may your days be filled with sweetness and festivity. In some traditions, the couple break the bread together, and the one who takes the larger piece is playfully said to be the boss of the household.\n\nThe welcome happens at the door or at the head table, in front of all the guests, so everyone witnesses the parents' blessing. In Polish tradition, the couple may also be greeted with a tray of salt, bread and vodka; in Romanian and Bulgarian weddings, bread and salt are offered at the entrance. If you are a guest, simply enjoy the moment and the bread that is shared afterward.",
+    "how": [
+      "The couple arrive at the reception and are met by their parents at the door or the head table.",
+      "The parents hold a decorated round loaf, a dish of salt and a glass of wine on an embroidered cloth.",
+      "Each partner takes a bite of bread, dips it in salt and eats; the wine is shared.",
+      "The parents offer a blessing and welcome the couple into the celebration.",
+      "The loaf is cut and shared with guests, and the party begins."
+    ],
+    "symbols": [
+      { "name": "Bread", "meaning": "Abundance: may the new home never go hungry." },
+      { "name": "Salt", "meaning": "Flavor, preservation and protection from harm." },
+      { "name": "Wine", "meaning": "Joy, festivity and the sweetness of shared days." }
+    ],
     "dos": [
-      "Keep a few almonds to take home as a keepsake.",
-      "Thank the couple or the host who hands you the favours."
+      "Take a small piece of bread and dip it in salt when offered.",
+      "Accept wine or politely ask for a non-alcoholic alternative.",
+      "Watch the parents' welcome and clap along.",
+      "Compliment the embroidered cloth and decorated loaf."
     ],
     "donts": [
-      "Don't refuse the favour outright; if you can't eat them, say thank you and share them.",
-      "Don't eat them all before the meal is over if they're placed as table favours."
+      "Do not step on or play with the embroidered rushnyk or cloth.",
+      "Avoid grabbing the loaf before the couple has taken their bites.",
+      "Do not pressure anyone to drink more wine than they want.",
+      "Avoid superstition jokes that make the couple uncomfortable."
     ],
-    "related": ["bread_and_salt", "polterabend", "stefana"]
+    "phrase": { "text": "Chlebem i solą", "language": "Polish", "meaning": "With bread and salt — a traditional welcome and blessing." },
+    "funFact": "The korovai is often baked by married women in the family and decorated with birds, flowers and suns; in Ukraine and Russia, a single large loaf may be shared by the whole wedding party.",
+    "related": ["kola-nut", "four-elements", "black-cake"]
   },
   {
-    "id": "handfasting",
-    "name": "Handfasting",
-    "altName": "Tying the Knot",
-    "region": "europe",
-    "origin": "Celtic Britain · Ireland · Scotland",
-    "category": "ceremony",
-    "summary": "An old Celtic tradition of tying the couple's hands with cord or ribbon, now popular in modern and interfaith weddings.",
-    "what": "Handfasting is the tying together of a couple's hands or wrists with ribbon, cord or cloth. It was practiced in medieval and early modern Celtic and British communities as a betrothal or trial marriage, and has been revived by modern couples as a symbol-rich ceremony.",
-    "how": "During the ceremony, the officiant or the couple's parents handfast them — wrapping their joined hands with several cords, sometimes in colours chosen for their meanings. Vows may be exchanged while their hands are bound, and the cords are often kept as a keepsake. The phrase 'tying the knot' is often linked to this tradition.",
-    "why": "The tied cords make an invisible promise visible. Many couples choose colours to carry their own meanings: red for passion, gold for prosperity, blue for patience, green for growth, white for peace.",
-    "guestTip": "If the couple invites guests to place a ribbon or read a blessing, join in; otherwise watch quietly during this intimate moment.",
+    "id": "something-four",
+    "name": "Something Four",
+    "pronunciation": "SOM-thing for",
+    "translation": "Old, new, borrowed, blue",
+    "regionId": "europe",
+    "countries": ["United Kingdom", "United States", "Canada", "Australia", "New Zealand"],
+    "culture": "British & Anglophone",
+    "stage": "symbol",
+    "themes": ["Roots", "Blessing", "Union"],
+    "glyph": "heart",
+    "summary": "Something old, something new, something borrowed, something blue — a Victorian rhyme that still tucks luck into a bride's outfit.",
+    "meaning": "The old rhyme goes: 'Something old, something new, something borrowed, something blue, and a silver sixpence in her shoe.' It became popular in Victorian Britain and has since traveled around the English-speaking world. Each item is a small charm for the marriage.\n\nSomething old stands for continuity with the past — a mother's lace handkerchief, a grandmother's brooch or a piece of heirloom jewelry. Something new represents optimism for the future. Something borrowed, traditionally from a happily married friend or relative, is believed to lend their good fortune to the bride. Something blue stands for fidelity and love; it might be a ribbon sewn inside a dress, a garter or a sapphire. The sixpence was a wish for prosperity.\n\nToday many couples adapt the tradition freely: a groom might tuck something blue into a pocket, a bride might carry a grandmother's ring, or a couple might choose items together. It is a superstition of the gentle kind — nobody is keeping score. As a guest, if you are asked to lend something, consider it a compliment and make sure it is something you do not mind being carried and photographed.",
+    "how": [
+      "The bride or couple choose one item for each part of the rhyme.",
+      "Something old often comes from a parent or grandparent, and may be worn or carried.",
+      "Something borrowed is lent by a happily married friend or relative and returned after the day.",
+      "Something blue is hidden or worn where it brings a smile in photos.",
+      "A sixpence may be tucked into a shoe for luck before the ceremony."
+    ],
+    "symbols": [
+      { "name": "Old", "meaning": "Continuity with family history and the generations who came before." },
+      { "name": "New", "meaning": "Hope and fresh beginnings." },
+      { "name": "Borrowed & blue", "meaning": "Shared good fortune, fidelity and lasting love." }
+    ],
     "dos": [
-      "Dress as the invitation suggests and watch quietly during the binding.",
-      "If asked to bring a ribbon, choose one that matches the couple's colours."
+      "If asked to lend something, treat it as an honor and choose something meaningful.",
+      "Take a photo of the details — old brooches and blue ribbons are often the most personal images.",
+      "Keep borrowed items safe and return them after the wedding.",
+      "Offer a warm word about the tradition rather than teasing it as silly."
     ],
     "donts": [
-      "Don't untie or tug the cords during the ceremony.",
-      "Don't assume it replaces the legal wedding — it is usually an added symbolic rite."
+      "Do not pressure the bride to follow all five parts if she does not want to.",
+      "Avoid lending an irreplaceable item without checking it can be safely carried.",
+      "Do not joke that the couple will have bad luck if something is missing.",
+      "Avoid touching or borrowing the old heirloom without explicit permission."
     ],
-    "related": ["stefana", "lei_exchange", "bread_and_salt"]
+    "phrase": { "text": "Something borrowed, something blue", "language": "English", "meaning": "The best-known line from the Victorian wedding rhyme." },
+    "funFact": "The original rhyme ended with 'and a silver sixpence in her shoe'; the sixpence was a small coin worth six pennies, now often replaced by any lucky coin.",
+    "related": ["handfasting", "double-happiness", "black-cake"]
   }
 ]

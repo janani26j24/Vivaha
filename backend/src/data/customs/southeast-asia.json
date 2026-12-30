@@ -1,112 +1,207 @@
 [
   {
-    "id": "akad_nikah",
-    "name": "Akad Nikah",
-    "altName": "Islamic Marriage Contract",
-    "region": "southeast-asia",
-    "origin": "Indonesia · Malaysia · Brunei · Singapore",
-    "category": "ceremony",
-    "summary": "The Islamic marriage contract ceremony in which the bride's guardian and the groom make an offer and acceptance before witnesses.",
-    "what": "Akad nikah is the religious contract that makes a Muslim marriage official under Islamic law. It is usually separate from, and earlier than, the grand reception.",
-    "how": "A wali (the bride's guardian) or their representative states the offer (ijab), and the groom replies with the acceptance (qabul). The couple's consent, two witnesses and the mahr (marriage gift) are required. The ceremony may be at a mosque, a religious office or the bride's home, and is often followed by prayers and photo sessions in traditional dress.",
-    "why": "The contract protects the bride's rights and makes the union public and accountable. The mahr is not a payment for the bride but a gift that becomes her own property, giving her independence and security.",
-    "guestTip": "Dress modestly with covered shoulders and knees, remain quiet during the contract and avoid walking in front of anyone who is praying.",
+    "id": "seserahan",
+    "name": "Seserahan",
+    "pronunciation": "suh-suh-RAH-han",
+    "translation": "Gifts sent before the vows",
+    "regionId": "southeast-asia",
+    "countries": ["Indonesia"],
+    "culture": "Indonesian · Javanese, Sundanese & others",
+    "stage": "pre",
+    "themes": ["Family", "Prosperity", "Roots"],
+    "glyph": "gift",
+    "summary": "Trays of beautifully arranged gifts arrive at the bride's home — a parade of affection, practicality and family pride.",
+    "meaning": "Seserahan is the Indonesian tradition of sending gifts from the groom's family to the bride's family before the wedding ceremony. The gifts are arranged on decorated trays and carried in procession: clothing, shoes, cosmetics, fabric for the wedding outfits, sweets, fruit, rice, and sometimes a cash gift or the agreed dowry.\n\nA tray is never just a tray. Trays are wrapped in fabric, ribbons and paper flowers, and may include origami folded from banknotes or fruit carved into flowers. The procession is a chance for the groom's family to show warmth, effort and readiness to care for the bride. Neighbors and relatives often help carry the trays, turning the delivery into a small neighborhood parade.\n\nSeserahan customs differ from island to island and family to family. Javanese, Sundanese, Minang, Batak and Balinese families each have their own styles and protocols. Today the event is often photographed and followed by a shared meal; the bride's family receives the trays formally, and the gifts may be displayed with the couple's wedding decorations.",
+    "how": [
+      "The groom's family prepares decorated trays with clothing, cosmetics, food, textiles and symbolic gifts.",
+      "The trays are carried in procession toward the bride's home, often with music, umbrellas or traditional dress.",
+      "A family elder from the groom's side formally presents the gifts to the bride's family.",
+      "The bride's family receives the trays with thanks; they may be opened together and admired.",
+      "The two families share a meal, and the couple photographs the gifts before the wedding day."
+    ],
+    "symbols": [
+      { "name": "Decorated trays", "meaning": "The care and dignity with which the groom's family approaches the union." },
+      { "name": "Clothing & textiles", "meaning": "Practical provision for the couple's new life and respect for the bride's family." },
+      { "name": "Folded money & sweets", "meaning": "Wishes for prosperity and a sweet beginning." }
+    ],
     "dos": [
-      "Dress modestly and remove your shoes if you enter a mosque.",
-      "Offer congratulations and prayers after the contract is signed."
+      "Admire the arrangement and take photos from the side without blocking the procession.",
+      "Wear modest, neat clothing; batik or a smart shirt works well.",
+      "Accept snacks and drinks offered by the hosts.",
+      "Let the families handle the formal presentation before you approach the trays."
     ],
     "donts": [
-      "Don't make noise during the ijab and qabul or the prayers.",
-      "Don't ask the couple about the amount of the mahr."
+      "Do not touch, open or rearrange the trays or gifts.",
+      "Avoid standing in the path of the carriers or the photographer.",
+      "Do not comment on the value of gifts or money — it is not a price tag.",
+      "Avoid refusing hospitality without a gentle explanation."
     ],
-    "related": ["bersanding", "henna_night", "betel_and_areca"]
+    "phrase": { "text": "Seserahan", "language": "Indonesian", "meaning": "The ceremonial delivery of gifts from the groom's family to the bride's family." },
+    "funFact": "Some families turn the fruit and banknotes into elaborate origami flowers and animals; the tray is judged as much on creativity as on what is inside.",
+    "related": ["mehndi", "trau-cau", "padrinos"]
   },
   {
-    "id": "rod_nam_dam_hua",
-    "name": "Rod Nam Dam Hua",
-    "altName": "Water Blessing",
-    "region": "southeast-asia",
-    "origin": "Thailand",
-    "category": "ceremony",
-    "summary": "A Thai wedding blessing in which elders pour scented water over the couple's hands and give their good wishes.",
-    "what": "Rod nam dam hua is a Thai water-blessing rite, often part of a traditional wedding. Elders and guests pour lustral or scented water gently from a small bowl over the couple's hands.",
-    "how": "The couple sit side by side with their hands joined, palms up, on a ceremonial tray. Elders take turns pouring water from a conch shell or bowl while whispering blessings. In some weddings a thread is tied around the wrists, and a white thread may connect the couple's heads or hands. Guests are often invited to pour a little water too.",
-    "why": "Water is a symbol of purity and cleansing. The pouring is a blessing for a fresh start and a cool, peaceful marriage, while the elders' words pass on wisdom to the new family.",
-    "guestTip": "If invited to pour, use a little water at a time and say a short blessing; don't soak the couple's clothes.",
+    "id": "rod-nam-sang",
+    "name": "Rod Nam Sang",
+    "pronunciation": "rot nahm sang",
+    "translation": "Pouring water for the marriage",
+    "regionId": "southeast-asia",
+    "countries": ["Thailand"],
+    "culture": "Thai",
+    "stage": "ceremony",
+    "themes": ["Blessing", "Family", "Union"],
+    "glyph": "droplet",
+    "summary": "Seated side by side, a Thai couple receive shells of scented water poured over their hands by the elders who love them.",
+    "meaning": "Rod Nam Sang is the Thai water-blessing ceremony, often the emotional centerpiece of a Thai wedding. The couple kneel or sit side by side on a low platform while elders, parents and honored guests take turns pouring lustral water from a conch shell over their joined hands. As each person pours, they offer a blessing or a few words of advice.\n\nThe couple wear traditional Thai wedding dress for the rite, and a sacred thread (sai monkhon) may connect them or be tied around their wrists. A white dot of powder may be placed on the forehead as a blessing. The water is often scented with jasmine or other flowers, and the conch shell is a symbol of auspiciousness and abundance.\n\nThe ceremony is quiet, intimate and often teary. Guests should stay seated and respectful while the pouring happens, keeping phones low and letting the family moments breathe. Afterward, the couple may wai (press their palms together) in thanks and pose for photographs with each elder.",
+    "how": [
+      "A decorated platform, flowers, a conch shell and a bowl of scented water are prepared.",
+      "The couple sit or kneel together in traditional dress, with a sacred thread linking them.",
+      "Elders and parents take turns pouring water from the shell over the couple's hands while offering blessings.",
+      "The couple wai in gratitude, and the blessing may conclude with powder marks and wrist threads.",
+      "Photos with each elder follow, then a shared meal or reception."
+    ],
+    "symbols": [
+      { "name": "Conch shell", "meaning": "A sacred vessel of blessing and abundance in Thai Buddhist culture." },
+      { "name": "Lustral water", "meaning": "Water that has been blessed, symbolizing purity and good fortune." },
+      { "name": "Sacred thread", "meaning": "A visible bond of blessing and protection joining the couple." }
+    ],
     "dos": [
-      "Pour gently and share a short blessing in your own words.",
-      "Keep the tray and the couple's hands steady."
+      "Wear modest, respectful clothing, covering shoulders and knees at the ceremony.",
+      "Stay seated and quiet during the pouring, and avoid moving around for photos.",
+      "Wai elders with palms together when greeting or thanking them.",
+      "Accept sweets and food offered after the ceremony."
     ],
     "donts": [
-      "Don't pour large amounts or splash the couple.",
-      "Don't touch the threaded wrists or the flowers on the tray unless asked."
+      "Do not step over the couple's platform or sit with your feet pointed at the couple or elders.",
+      "Do not touch anyone's head; it is considered the most sacred part of the body.",
+      "Avoid loud talking, flash photography or filming during blessings.",
+      "Do not wear shoes inside if the family asks guests to remove them."
     ],
-    "related": ["betel_and_areca", "bersanding", "lei_exchange"]
-  },
-  {
-    "id": "betel_and_areca",
-    "name": "Betel and Areca",
-    "altName": "Trầu cau",
-    "region": "southeast-asia",
-    "origin": "Vietnam",
-    "category": "pre-wedding",
-    "summary": "Trays of betel leaves and areca nuts presented between families — an ancient Vietnamese symbol of love and marriage.",
-    "what": "Betel leaves and areca nuts (trầu cau) are traditionally offered together on round and square trays. The pairing is central to Vietnamese engagement and wedding gifts, and a single tray is often set on the ancestors' altar.",
-    "how": "The groom's family brings trays covered in red cloth, containing betel, areca, tea, cakes, fruit and sometimes jewellery, to the bride's home. The bride's family receives them and the offerings are placed on the altar. The story of the betel tree and limestone — a tale of two brothers and a wife whose devotion turned them into the leaf, nut and lime — explains why the three are chewed together.",
-    "why": "The leaf, nut and lime transform only when combined, so the tray is a picture of marriage: two people and their families made whole together. The round tray and square tray also recall the sky and the earth, a complete harmony.",
-    "guestTip": "Accept tray gifts with both hands, and if you are offered a betel quid, a small chew is polite even if you don't finish it.",
-    "dos": [
-      "Carry trays with both hands and follow the family's order of presentation.",
-      "Dress respectfully and offer a gift or envelope to the couple."
-    ],
-    "donts": [
-      "Don't open covered trays before the family does.",
-      "Don't photograph the ancestors' altar without asking."
-    ],
-    "related": ["akad_nikah", "rod_nam_dam_hua", "pamamanhikan"]
+    "phrase": { "text": "Rod Nam Sang", "language": "Thai", "meaning": "Pouring water for the marriage — the Thai water-blessing ceremony." },
+    "funFact": "The ceremony can include a 'sai monkhon' thread that is first blessed by monks, then tied around the couple's wrists or heads for protection and unity.",
+    "related": ["jing-cha", "paebaek", "ie-toga"]
   },
   {
     "id": "bersanding",
     "name": "Bersanding",
-    "altName": "Seated in State",
-    "region": "southeast-asia",
-    "origin": "Malaysia · Brunei · Singapore",
-    "category": "ceremony",
-    "summary": "The Malay wedding climax when the couple are seated side by side like royalty, blessed with water, drums and a communal feast.",
-    "what": "Bersanding ('side by side') is the moment a Malay bride and groom are seated together on the pelamin, a decorated dais, in front of their families and guests. It is often the centrepiece of the day.",
-    "how": "The couple, dressed in elaborate matching songket or baju and sometimes in several outfits, are led to the dais. Elders sprinkle rose water and scented rice on their palms (merenjis) while kompang drummers play. Guests come up to congratulate them and receive a bunga telur (decorated 'flower egg') as a favour, and a feast is served afterward.",
-    "why": "Being seated together in public is the formal presentation of the couple to the community. The blessing of water, the drums and the gifts all ask for prosperity, fertility and a harmonious marriage.",
-    "guestTip": "Dress modestly and smartly; when you go up to the dais, greet the couple briefly and accept the bunga telur offered to you.",
+    "pronunciation": "bur-SAN-ding",
+    "translation": "Seated side by side",
+    "regionId": "southeast-asia",
+    "countries": ["Malaysia", "Brunei", "Singapore"],
+    "culture": "Malay · Muslim",
+    "stage": "festivity",
+    "themes": ["Joy", "Family", "Roots"],
+    "glyph": "crown",
+    "summary": "For one day, a Malay couple are 'raja sehari' — king and queen for a day — seated on a dais as guests shower them with blessings.",
+    "meaning": "Bersanding is the public celebration of a Malay wedding, when the bride and groom sit side by side in state on a decorated dais called a pelamin. It is often described as being 'raja sehari' — king and queen for a day. The couple wear elaborate traditional dress, often songket woven with gold thread, and are treated with the honor of royalty.\n\nThe religious marriage contract, the akad nikah, usually happens earlier and separately, often at the bride's home with a wali and witnesses. Bersanding is the feast and the formal introduction of the couple to the wider community. Family members and guests approach the dais to sprinkle the couple with rose water and yellow glutinous rice (beras kuning), a blessing for fertility and prosperity. Kompang drummers, silat martial arts performances and bunga manggar palm-blossom decorations add to the spectacle.\n\nGuests should dress modestly and festively, and it is customary to bring a gift or red packet. Halal food is served, and alcohol is generally absent. If you are invited to join the blessing line, sprinkle gently and offer a smile and a few warm words.",
+    "how": [
+      "The akad nikah (marriage contract) is solemnized earlier with the bride's guardian and witnesses.",
+      "The couple are dressed in songket and seated on the pelamin, often with floral decorations and a throne-like backdrop.",
+      "Kompang drummers lead the couple's entrance, and silat or dance performances may follow.",
+      "Elders and guests approach to sprinkle rose water and yellow rice over the couple as a blessing.",
+      "The couple are photographed with each group of guests, and a feast is served."
+    ],
+    "symbols": [
+      { "name": "Pelamin", "meaning": "The decorated dais where the couple sit like royalty for the day." },
+      { "name": "Beras kuning & rose water", "meaning": "Blessings for prosperity, sweetness and fertility." },
+      { "name": "Songket", "meaning": "Handwoven cloth with gold thread, a marker of Malay heritage and celebration." }
+    ],
     "dos": [
-      "Wear modest, festive clothes; batik or songket is a lovely choice if you have it.",
-      "Keep your blessing on the dais short so others can have their turn."
+      "Dress modestly and festively; batik, songket or smart traditional clothes are welcome.",
+      "Wait for your turn in the blessing line and sprinkle gently.",
+      "Bring a small gift or red packet if the family follows that custom.",
+      "Try the halal feast and compliment the couple's families."
     ],
     "donts": [
-      "Don't touch the couple's elaborate headpieces or clothing.",
-      "Don't take a bunga telur before one is offered to you."
+      "Do not touch the couple's clothing, headpieces or the pelamin decorations without asking.",
+      "Avoid public displays of affection or dancing that may be inappropriate for a Muslim family.",
+      "Do not bring or drink alcohol at the event unless the hosts explicitly allow it.",
+      "Do not demand extra photos while the couple is greeting elders."
     ],
-    "related": ["akad_nikah", "henna_night", "rod_nam_dam_hua"]
+    "phrase": { "text": "Raja sehari", "language": "Malay", "meaning": "King and queen for a day — how the couple are affectionately described at bersanding." },
+    "funFact": "The pelamin is often built by specialist decorators and can take hours to assemble; the couple's outfits may be changed two or three times during the celebration.",
+    "related": ["henna-night", "mehndi", "zaffa"]
   },
   {
-    "id": "pamamanhikan",
-    "name": "Pamamanhikan",
-    "altName": "Asking for the Bride's Hand",
-    "region": "southeast-asia",
-    "origin": "Philippines",
-    "category": "pre-wedding",
-    "summary": "A Filipino custom in which the groom's family formally visits the bride's family to ask for her hand and share a meal.",
-    "what": "Pamamanhikan is a traditional Filipino courtship and engagement practice. The groom and his parents visit the bride's family at home, bringing food and gifts, to ask formally for the bride's hand in marriage.",
-    "how": "The groom's family arrives with dishes or ingredients for a shared meal. The bride's parents welcome them, and the two families talk over food. In traditional setups the groom may help cook or serve. The elders discuss the couple's plans, offer advice and give their blessing; the visit often ends with the engagement made official (in modern times, sometimes with a ring).",
-    "why": "The visit is about respect and the joining of two families, not just two people. Asking for a blessing openly means the marriage starts with the goodwill of both sides.",
-    "guestTip": "Only close family usually attends the pamamanhikan, so confirm your invitation; bring a dish or a small gift if the host suggests it.",
+    "id": "cord-veil-coins",
+    "name": "Cord, Veil & Coins",
+    "pronunciation": "kord, vayl & koynz",
+    "translation": "Yugal, belo at arras",
+    "regionId": "southeast-asia",
+    "countries": ["Philippines"],
+    "culture": "Filipino · Catholic",
+    "stage": "ceremony",
+    "themes": ["Union", "Blessing", "Prosperity"],
+    "glyph": "coins",
+    "summary": "A veil, a cord and thirteen coins: three Filipino symbols woven into the marriage rite as prayers for unity, shelter and provision.",
+    "meaning": "Filipino Catholic weddings often include three beloved symbolic rites: the veil, the cord and the coins (arras). A white veil is placed over the couple's shoulders, a cord or lasso is draped over them in a figure-eight, and thirteen coins are blessed and placed in the groom's hands to be given to the bride.\n\nThe veil (belo) symbolizes that the couple are clothed as one, sheltered under the same love. The cord (yugal) represents unity and the promise to remain bound together. The thirteen coins (arras) stand for the groom's commitment to provide for the family, and they are traditionally linked to the thirteen months of the year. Sponsors — ninong and ninang, godparents — often assist the priest in placing the veil and cord.\n\nThese rites usually happen after the vows within the wedding Mass. They are quiet and prayerful, not performative; guests should give them space. At the reception, the couple may dance with sponsors and continue the tradition of sharing blessings and gifts with the people who helped raise them.",
+    "how": [
+      "After the vows, principal sponsors are invited forward with the veil, cord and coins.",
+      "The veil is placed over the couple's shoulders, and the cord is draped in a figure eight around them.",
+      "The priest blesses the thirteen coins (arras), which the groom then places in the bride's cupped hands.",
+      "Prayers are said over the couple while they kneel or stand under the veil and cord.",
+      "The symbols are removed after the blessing, and the Mass continues with the Eucharist."
+    ],
+    "symbols": [
+      { "name": "Veil (belo)", "meaning": "The couple are clothed as one and sheltered under a shared love." },
+      { "name": "Cord (yugal)", "meaning": "Unity and a promise to remain bound together." },
+      { "name": "Coins (arras)", "meaning": "A pledge of provision and stewardship — traditionally thirteen coins for the year's months." }
+    ],
     "dos": [
-      "Bring food or a gift as a token of respect.",
-      "Help with serving or clearing if the host invites you to."
+      "Arrive early and dress modestly for the church ceremony.",
+      "Stay seated during the veil, cord and coin rites; keep phones out of the aisle.",
+      "Accept a role as sponsor or reader gratefully if asked, and ask what it involves.",
+      "Thank the godparents and helpers at the reception."
     ],
     "donts": [
-      "Don't discuss wedding budgets or plans with the elders unless you are family.",
-      "Don't skip the meal — sharing food is the heart of the visit."
+      "Do not use flash during the vows or the blessing of the coins.",
+      "Avoid walking in the center aisle during the ceremony.",
+      "Do not touch the veil, cord or coins unless you are part of the rite.",
+      "Avoid treating the coins as a photo prop during the ceremony."
     ],
-    "related": ["betel_and_areca", "akad_nikah", "bersanding"]
+    "phrase": { "text": "Arras", "language": "Spanish / Filipino", "meaning": "The thirteen blessed coins given by the groom to the bride." },
+    "funFact": "The thirteen arras are sometimes decorated with the names of the couple or kept as a family keepsake; in some families, the same coins are used for another wedding years later.",
+    "related": ["el-lazo", "padrinos", "stefana"]
+  },
+  {
+    "id": "kat-sork",
+    "name": "Kat Sork",
+    "pronunciation": "kat sawrk",
+    "translation": "Hair-cutting ceremony",
+    "regionId": "southeast-asia",
+    "countries": ["Cambodia"],
+    "culture": "Khmer · Buddhist",
+    "stage": "ceremony",
+    "themes": ["Blessing", "Roots", "Protection"],
+    "glyph": "scissors",
+    "summary": "Symbolic snips of gold scissors 'cut away' past troubles while elders bless a Khmer couple for a fresh start.",
+    "meaning": "Kat Sork is the traditional Khmer hair-cutting ceremony, part of the multi-day Cambodian wedding. The bride and groom sit side by side while elders and respected guests take turns holding ceremonial scissors and combs over their heads, making symbolic trims. In most modern weddings no hair actually falls; the gesture itself is the ritual.\n\nThe ceremony is about leaving the past behind. Misfortune, old mistakes and single life are symbolically cut away so the couple can begin married life clean and fortunate. The elders then offer blessings and sprinkle perfume or scented water, while traditional wedding music plays. In some families a ceremonial hair-washing may also take place.\n\nKhmer weddings are rich with ritual — from the dowry procession and areca flower rites to candle-circling and blessings with flower petals. Kat Sork is one of the most visually distinctive moments, with gold-handled scissors, beautiful traditional dress and the whole community gathered close. Guests should let the elders lead and avoid turning the ritual into a playful photo session.",
+    "how": [
+      "The couple sit together in traditional Khmer wedding dress, often on a low platform or mat.",
+      "Elders and relatives take turns making three symbolic cutting gestures with ceremonial scissors and combs.",
+      "Perfume or scented water is sprinkled over the couple as a blessing.",
+      "Traditional wedding music accompanies the rite, and guests offer prayers and good wishes.",
+      "The ceremony continues with other rites, such as circling lit candles or showering areca blossoms."
+    ],
+    "symbols": [
+      { "name": "Ceremonial scissors", "meaning": "Cutting away past troubles and starting clean." },
+      { "name": "Comb & perfume", "meaning": "Care, freshness and a sweet new beginning." },
+      { "name": "Areca flower", "meaning": "A Khmer wedding symbol of fertility, beauty and blessing." }
+    ],
+    "dos": [
+      "Dress modestly and follow the family's cues about shoes and seating.",
+      "Keep a respectful silence while elders offer blessings.",
+      "Let the couple and elders finish each gesture before taking photos.",
+      "Accept the hospitality of food and sweets after the ritual."
+    ],
+    "donts": [
+      "Do not touch the couple's heads or the ceremonial scissors.",
+      "Avoid flash and loud conversation during the blessings.",
+      "Do not treat Khmer wedding dress or ritual objects as costumes or props.",
+      "Do not step over seated elders or ceremonial items."
+    ],
+    "phrase": { "text": "Kat Sork", "language": "Khmer", "meaning": "The symbolic hair-cutting ritual of a Khmer wedding." },
+    "funFact": "Cambodia's traditional Khmer wedding was inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2026, with Kat Sork named among its core rituals.",
+    "related": ["mehndi", "henna-night", "seserahan"]
   }
 ]

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "pre",
+    "name": "Before the vows",
+    "plural": "Before the vows",
+    "description": "Courtship, negotiation, henna nights and processions — the anticipation before the ceremony.",
+    "icon": "calendar"
+  },
+  {
+    "id": "ceremony",
+    "name": "The ceremony",
+    "plural": "The ceremony",
+    "description": "The vows, blessings and symbolic acts at the heart of the wedding.",
+    "icon": "rings"
+  },
+  {
+    "id": "festivity",
+    "name": "Feast & festivity",
+    "plural": "Feast & festivity",
+    "description": "Music, food, dancing and the grand entrance — the joy after the vows.",
+    "icon": "music"
+  },
+  {
+    "id": "after",
+    "name": "After the vows",
+    "plural": "After the vows",
+    "description": "Farewells, family rites and the first days of married life.",
+    "icon": "sunrise"
+  },
+  {
+    "id": "symbol",
+    "name": "Symbols & keepsakes",
+    "plural": "Symbols & keepsakes",
+    "description": "Colours, cloth, objects and charms that carry a wedding's meaning.",
+    "icon": "sparkles"
+  }
+]
