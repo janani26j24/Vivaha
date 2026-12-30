@@ -10,6 +10,7 @@ export function loadCatalog(dataDir) {
   const stages = readJson(dataDir, 'stages.json');
   const categories = readJson(dataDir, 'categories.json');
   const traditions = readJson(dataDir, 'traditions.json');
+  const ceremonyGuides = readJson(dataDir, 'ceremony_guides.json');
   const quizzes = readJson(dataDir, 'quizzes.json');
   const scenarios = readJson(dataDir, 'scenarios.json');
 
@@ -80,6 +81,28 @@ export function loadCatalog(dataDir) {
     }
   }
 
+  const guideMap = new Map();
+  for (const g of ceremonyGuides) {
+    if (!g.id || guideMap.has(g.id)) {
+      throw new Error(`Invalid or duplicate ceremony guide id: ${g.id}`);
+    }
+    if (!regionIds.has(g.regionId)) {
+      throw new Error(`Ceremony guide "${g.id}" references unknown region "${g.regionId}"`);
+    }
+    if (!Array.isArray(g.steps) || g.steps.length < 3) {
+      throw new Error(`Ceremony guide "${g.id}" must have at least 3 steps`);
+    }
+    for (const step of g.steps) {
+      if (!step.title || !step.whatHappens || !step.whyItMatters || !step.guestCue) {
+        throw new Error(`Ceremony guide "${g.id}" has an incomplete step`);
+      }
+      if (step.traditionId && !traditionMap.has(step.traditionId)) {
+        throw new Error(`Ceremony guide "${g.id}" references unknown tradition "${step.traditionId}"`);
+      }
+    }
+    guideMap.set(g.id, g);
+  }
+
   const quizIds = new Set();
   for (const q of quizzes) {
     if (!q.id || quizIds.has(q.id)) {
@@ -142,6 +165,7 @@ export function loadCatalog(dataDir) {
       stages: stages.length,
       categories: categories.length,
       traditions: traditions.length,
+      ceremonyGuides: ceremonyGuides.length,
       quizzes: quizzes.length,
       scenarios: scenarios.length,
     },
@@ -149,6 +173,7 @@ export function loadCatalog(dataDir) {
     stages: stagesWithCounts,
     categories: categoriesWithCounts,
     traditions,
+    ceremonyGuides,
     quizzes,
     scenarios,
     filterTraditions({ region = '', stage = '', category = '', q = '' } = {}) {
@@ -218,6 +243,9 @@ export function loadCatalog(dataDir) {
       }
       return { left, right, sharedTraits };
     },
+    getGuideDetail(id) {
+      return guideMap.get(id) || null;
+    },
     getQuizzes({ region = '' } = {}) {
       return region ? quizzes.filter((q) => q.regionId === region) : quizzes;
     },
@@ -230,6 +258,7 @@ export function loadCatalog(dataDir) {
         stages: this.stages,
         categories: this.categories,
         traditions: this.traditions,
+        ceremonyGuides: this.ceremonyGuides,
         quizzes: this.quizzes,
         scenarios: this.scenarios,
       };

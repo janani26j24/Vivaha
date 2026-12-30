@@ -1996,6 +1996,422 @@ h3,
   }
 }
 
+/* Tradition Images & Step-by-Step Ceremony Guides */
+.home-feature {
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+  gap: 0;
+}
+
+.home-feature-media {
+  flex: 0 0 38%;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.home-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-feature-body {
+  padding: 1.55rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  max-width: none;
+}
+
+.home-feature-cta {
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-top: 1.15rem;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gallery-tile {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.32s ease;
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.8rem 1rem 0.85rem;
+  background: linear-gradient(180deg, transparent, rgba(28, 14, 18, 0.86));
+  color: #fffaf7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.gallery-overlay strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.22;
+}
+
+.gallery-meta {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 212, 0.9);
+  font-weight: 600;
+}
+
+.card.has-media,
+.category-card.has-media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-media,
+.category-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.card-media img,
+.category-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.card-interactive:hover .card-media img,
+.category-card:hover .category-media img {
+  transform: scale(1.04);
+}
+
+.tradition-card-body,
+.category-card-body {
+  padding: 1rem 1.2rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.detail-hero.has-cover {
+  padding: 0;
+  overflow: hidden;
+}
+
+.detail-cover {
+  width: 100%;
+  max-height: 360px;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-hero-inner {
+  padding: 1.6rem 1.9rem 1.85rem;
+}
+
+.ceremony-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, var(--gold-soft), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--border));
+  margin-bottom: 1.25rem;
+}
+
+.ceremony-cta-bar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.ceremony-cta-bar span {
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.guide-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.guide-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.guide-pill:hover {
+  border-color: var(--accent, var(--primary));
+}
+
+.guide-pill.active {
+  border-color: var(--accent, var(--primary));
+  background: color-mix(in srgb, var(--accent, var(--primary)) 10%, var(--surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, var(--primary)) 22%, transparent);
+}
+
+.guide-pill img {
+  width: 58px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.guide-pill strong {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+.guide-pill span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.guide-hero {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--accent, var(--primary));
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.65rem;
+}
+
+.guide-hero-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.guide-hero-body {
+  padding: 1.6rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.guide-hero-body h2 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.guide-hero-body p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.guide-progress-row {
+  margin-top: 0.45rem;
+}
+
+.ceremony-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.timeline-step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  position: relative;
+}
+
+.timeline-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: -18px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-step.done:not(:last-child)::before {
+  background: var(--sage);
+}
+
+.timeline-rail {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.4rem;
+}
+
+.timeline-node {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--accent, var(--primary));
+  background: var(--surface);
+  color: var(--accent, var(--primary));
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.timeline-node svg {
+  width: 17px;
+  height: 17px;
+}
+
+.timeline-node.checked {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fffaf7;
+}
+
+.timeline-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-step.done .timeline-card {
+  border-color: color-mix(in srgb, var(--sage) 40%, var(--border));
+}
+
+.timeline-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.timeline-head h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.timeline-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.timeline-detail-block {
+  padding: 0.78rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+
+.timeline-detail-block.cue {
+  background: var(--gold-soft);
+  border-left: 3px solid var(--gold);
+}
+
+.timeline-detail-block strong {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.timeline-detail-block p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink);
+}
+
+@media (max-width: 920px) {
+  .home-feature {
+    flex-direction: column;
+  }
+  .home-feature-media {
+    width: 100%;
+    max-height: 240px;
+  }
+  .photo-gallery,
+  .guide-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide-hero,
+  .timeline-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .photo-gallery,
+  .guide-picker-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-hero-inner {
+    padding: 1.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

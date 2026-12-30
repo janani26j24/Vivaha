@@ -6,7 +6,8 @@
     "description": "Steps, ribbons, crowns, lassos, and shared cups that formally unite two lives.",
     "accent": "#8f2540",
     "icon": "knot",
-    "examples": "Saptapadi, Handfasting, El Lazo"
+    "examples": "Saptapadi, Handfasting, El Lazo",
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "blessings-cleansing",
@@ -15,7 +16,8 @@
     "description": "Turmeric, henna art, sugar blessings, and joyful rituals that welcome good fortune.",
     "accent": "#c29534",
     "icon": "spark",
-    "examples": "Haldi, Mehendi, Polterabend"
+    "examples": "Haldi, Mehendi, Polterabend",
+    "image": "/images/blessings-haldi-mehendi.jpg"
   },
   {
     "id": "attire-heirlooms",
@@ -24,7 +26,8 @@
     "description": "Embroidered silks, woven kente, silver crowns, and ceremonial spreads steeped in meaning.",
     "accent": "#7b506f",
     "icon": "sun",
-    "examples": "Red Silk, Kente Cloth, Brudekrone"
+    "examples": "Red Silk, Kente Cloth, Brudekrone",
+    "image": "/images/attire-global-heirlooms.jpg"
   },
   {
     "id": "music-processions",
@@ -33,7 +36,8 @@
     "description": "Drums, street entrances, and spinning circle dances powered by community joy.",
     "accent": "#b84a39",
     "icon": "flame",
-    "examples": "Baraat, Zaffe, The Hora"
+    "examples": "Baraat, Zaffe, The Hora",
+    "image": "/images/music-procession.jpg"
   },
   {
     "id": "family-elders",
@@ -42,7 +46,8 @@
     "description": "Tea service, formal greetings, ancestral remembrance, and respect across generations.",
     "accent": "#3f6a52",
     "icon": "home",
-    "examples": "Tea Ceremony, Pyebaek, Knocking"
+    "examples": "Tea Ceremony, Pyebaek, Knocking",
+    "image": "/images/family-tea-ceremony.jpg"
   },
   {
     "id": "feasts-homecomings",
@@ -51,6 +56,7 @@
     "description": "Shared bread, salt, coffee, and comforting soups that turn two families into one.",
     "accent": "#46637f",
     "icon": "book",
-    "examples": "Bread & Salt, Melse, La Tornaboda"
+    "examples": "Bread & Salt, Melse, La Tornaboda",
+    "image": "/images/feast-cake-bread-salt.jpg"
   }
 ]

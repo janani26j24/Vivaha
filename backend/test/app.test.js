@@ -35,6 +35,7 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(health.counts.stages, 5);
     assert.equal(health.counts.categories, 6);
     assert.equal(health.counts.traditions, 48);
+    assert.equal(health.counts.ceremonyGuides, 6);
     assert.equal(health.counts.quizzes, 30);
     assert.equal(health.counts.scenarios, 12);
 
@@ -42,6 +43,8 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(bundleRes.status, 200);
     const bundle = await bundleRes.json();
     assert.equal(bundle.traditions.length, 48);
+    assert.equal(bundle.ceremonyGuides.length, 6);
+    assert.ok(bundle.traditions.every((t) => typeof t.image === 'string' && t.image.startsWith('/images/')));
     assert.equal(bundle.regions.reduce((sum, r) => sum + r.count, 0), 48);
     assert.equal(bundle.stages.reduce((sum, s) => sum + s.count, 0), 48);
     assert.equal(bundle.categories.reduce((sum, c) => sum + c.count, 0), 48);
@@ -136,6 +139,19 @@ test('quizzes and scenarios endpoints return valid educational content', async (
     for (const sc of scBody.scenarios) {
       assert.equal(sc.options.filter((o) => o.verdict === 'best').length, 1);
     }
+
+    const guidesRes = await fetch(`${ctx.baseUrl}/api/guides`);
+    const guidesBody = await guidesRes.json();
+    assert.equal(guidesRes.status, 200);
+    assert.equal(guidesBody.count, 6);
+
+    const hinduGuide = await fetch(`${ctx.baseUrl}/api/guides/hindu-ceremony-guide`);
+    assert.equal(hinduGuide.status, 200);
+    const hg = await hinduGuide.json();
+    assert.equal(hg.steps.length, 7);
+
+    const missGuide = await fetch(`${ctx.baseUrl}/api/guides/missing`);
+    assert.equal(missGuide.status, 404);
   } finally {
     await ctx.close();
   }

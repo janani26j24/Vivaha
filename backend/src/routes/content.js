@@ -77,5 +77,20 @@ export function handleContentRoute({ pathname, method, url, catalog, sendJson, r
     return true;
   }
 
+  if (pathname === '/api/guides') {
+    if (method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed' }), true;
+    sendJson(res, 200, { count: catalog.ceremonyGuides.length, guides: catalog.ceremonyGuides });
+    return true;
+  }
+
+  if (pathname.startsWith('/api/guides/')) {
+    if (method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed' }), true;
+    const id = pathname.slice('/api/guides/'.length);
+    const guide = catalog.getGuideDetail(id);
+    if (!guide) sendJson(res, 404, { error: 'Ceremony guide not found.' });
+    else sendJson(res, 200, guide);
+    return true;
+  }
+
   return false;
 }

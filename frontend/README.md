@@ -21,7 +21,8 @@ frontend/
 
 - `#/` — **Home** (hero, featured daily tradition, pillars, region gallery, progress ribbon)
 - `#/about` — **About** (mission, contents overview, cultural respect note)
-- `#/categories` (alias `#/library`) — **Categories** (search, region/stage filters, grid & index toggle)
+- `#/categories` (alias `#/library`) — **Categories** (interactive category cards with photos, search, region/stage filters, grid & index toggle)
+- `#/ceremonies` & `#/ceremonies/:id` — **Step-by-Step Ceremony Guides** (interactive timelines for Hindu, Christian, Muslim, South Indian, East Asian, and African ceremonies)
 - `#/traditions/:id` — **Lesson Detail** (pronunciation, steps, symbols, guest etiquette, personal study note)
 - `#/compare` — **Compare** (side-by-side comparison with shared theme detection)
 - `#/quiz` (alias `#/practice`) — **Quiz** (Knowledge Quiz & Guest Etiquette Scenarios)

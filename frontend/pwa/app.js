@@ -32,6 +32,7 @@ const ui = {
   scenarioIndex: 0,
   scenarioChoice: null,
   welcomeBanner: null,
+  activeGuideId: 'hindu-ceremony-guide',
 };
 
 function esc(value) {
@@ -66,6 +67,7 @@ function defaultState() {
     notes: {},
     quizHistory: [],
     scenariosDone: [],
+    guideStepsDone: [],
     streak: 0,
     lastActiveDay: '',
   };
@@ -88,6 +90,7 @@ function loadState() {
       notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
       quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
       scenariosDone: Array.isArray(parsed.scenariosDone) ? parsed.scenariosDone : [],
+      guideStepsDone: Array.isArray(parsed.guideStepsDone) ? parsed.guideStepsDone : [],
     };
   } catch {
     return defaultState();
@@ -297,34 +300,66 @@ function renderHome() {
     </section>
 
     <article class="home-feature" style="--accent: ${esc(dailyRegion.accent)}">
+      ${
+        daily.image
+          ? `<div class="home-feature-media"><img src="${esc(daily.image)}" alt="${esc(daily.title)}" loading="lazy" /></div>`
+          : ''
+      }
       <div class="home-feature-body">
         <p class="eyebrow">Featured Today · ${esc(dailyRegion.shortName)}</p>
         <h2>${esc(daily.title)}</h2>
         <p class="home-feature-meta">${esc(daily.origin)} · ${esc(dailyStage.shortName)} · <em>"${esc(daily.pronunciation)}"</em></p>
         <p class="home-feature-summary">${esc(daily.summary)}</p>
-      </div>
-      <div class="home-feature-cta">
-        <a class="btn btn-primary btn-sm" href="#/traditions/${encodeURIComponent(daily.id)}">Read lesson →</a>
-        <button class="btn btn-secondary btn-sm" type="button" data-compare-daily="${esc(daily.id)}">Compare</button>
+        <div class="home-feature-cta">
+          <a class="btn btn-primary btn-sm" href="#/traditions/${encodeURIComponent(daily.id)}">Read lesson →</a>
+          <button class="btn btn-secondary btn-sm" type="button" data-compare-daily="${esc(daily.id)}">Compare</button>
+          <a class="btn btn-secondary btn-sm" href="#/ceremonies">Ceremony steps</a>
+        </div>
       </div>
     </article>
 
     <section class="home-pillars" aria-label="How KnotLore works">
-      <a class="pillar-card" href="#/library">
+      <a class="pillar-card" href="#/categories">
         <span class="pillar-icon">${icon('book')}</span>
         <h3>Read</h3>
-        <p>Plain-language lessons with pronunciation, steps, and symbolism.</p>
+        <p>Illustrated lessons with pronunciation, history, and symbolism.</p>
       </a>
-      <a class="pillar-card" href="#/compare">
-        <span class="pillar-icon">${icon('compare')}</span>
-        <h3>Compare</h3>
-        <p>Place any two customs side by side to discover shared values.</p>
+      <a class="pillar-card" href="#/ceremonies">
+        <span class="pillar-icon">${icon('check')}</span>
+        <h3>Step-by-Step</h3>
+        <p>Walk through full Hindu, Christian, Muslim, and global ceremonies.</p>
       </a>
-      <a class="pillar-card" href="#/practice">
+      <a class="pillar-card" href="#/quiz">
         <span class="pillar-icon">${icon('spark')}</span>
         <h3>Practice</h3>
         <p>Build confidence with short quizzes and real guest scenarios.</p>
       </a>
+    </section>
+
+    <section class="home-gallery-section">
+      <div class="section-header">
+        <div>
+          <h2>A Visual Glimpse of Traditions</h2>
+          <p>Step inside sacred vows, golden blessings, heirloom textiles, and joyful feasts.</p>
+        </div>
+        <a class="link-more" href="#/ceremonies">See ceremony guides →</a>
+      </div>
+      <div class="photo-gallery">
+        ${(bundle.ceremonyGuides || [])
+          .slice(0, 6)
+          .map(
+            (g) => `
+          <a class="gallery-tile" href="#/ceremonies/${encodeURIComponent(g.id)}" style="--accent:${esc(g.accent)}">
+            <img src="${esc(g.image)}" alt="${esc(g.title)}" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-meta">${g.steps.length} steps · ${esc(g.totalDuration)}</span>
+              <strong>${esc(g.title)}</strong>
+            </div>
+          </a>
+        `,
+          )
+          .join('')}
+      </div>
     </section>
 
     <div class="section-header">
@@ -471,18 +506,25 @@ function renderLibraryResults() {
           const learned = state.learnedIds.includes(t.id);
           const saved = state.bookmarkedIds.includes(t.id);
           return `
-            <a class="card card-interactive tradition-card" href="#/traditions/${encodeURIComponent(t.id)}" style="--accent: ${esc(region.accent)}">
-              <div class="tradition-card-meta">
-                <span class="tag accent">${esc(region.shortName)}</span>
-                ${category ? `<span class="tag">${esc(category.shortName)}</span>` : `<span class="tag">${esc(stage.shortName)}</span>`}
-              </div>
-              <h3>${esc(t.title)}</h3>
-              <p class="origin">${esc(t.origin)}</p>
-              <p class="desc">${esc(t.summary)}</p>
-              <div class="tradition-card-meta">
-                ${learned ? '<span class="tag learned">Learned</span>' : ''}
-                ${saved ? '<span class="tag saved">Saved</span>' : ''}
-                ${state.notes[t.id]?.trim() ? '<span class="tag">Note</span>' : ''}
+            <a class="card card-interactive tradition-card has-media" href="#/traditions/${encodeURIComponent(t.id)}" style="--accent: ${esc(region.accent)}">
+              ${
+                t.image
+                  ? `<div class="card-media"><img src="${esc(t.image)}" alt="${esc(t.title)}" loading="lazy" /></div>`
+                  : ''
+              }
+              <div class="tradition-card-body">
+                <div class="tradition-card-meta">
+                  <span class="tag accent">${esc(region.shortName)}</span>
+                  ${category ? `<span class="tag">${esc(category.shortName)}</span>` : `<span class="tag">${esc(stage.shortName)}</span>`}
+                </div>
+                <h3>${esc(t.title)}</h3>
+                <p class="origin">${esc(t.origin)}</p>
+                <p class="desc">${esc(t.summary)}</p>
+                <div class="tradition-card-meta">
+                  ${learned ? '<span class="tag learned">Learned</span>' : ''}
+                  ${saved ? '<span class="tag saved">Saved</span>' : ''}
+                  ${state.notes[t.id]?.trim() ? '<span class="tag">Note</span>' : ''}
+                </div>
               </div>
             </a>
           `;
@@ -545,7 +587,7 @@ function renderAbout() {
       </div>
       <div class="hero-actions" style="margin-top:1.15rem">
         <a class="btn btn-primary btn-sm" href="#/categories">${icon('book')} Browse categories</a>
-        <a class="btn btn-secondary btn-sm" href="#/compare">${icon('compare')} Compare customs</a>
+        <a class="btn btn-secondary btn-sm" href="#/ceremonies">${icon('check')} Step-by-step guides</a>
         <a class="btn btn-secondary btn-sm" href="#/quiz">${icon('spark')} Take the quiz</a>
       </div>
     </section>
@@ -578,23 +620,37 @@ function renderLibrary() {
             (c) => `
           <button
             type="button"
-            class="category-card ${ui.libraryCategory === c.id ? 'active' : ''}"
+            class="category-card has-media ${ui.libraryCategory === c.id ? 'active' : ''}"
             data-cat="${esc(c.id)}"
             style="--accent: ${esc(c.accent)}"
             aria-pressed="${ui.libraryCategory === c.id}"
           >
-            <div class="category-card-top">
-              <span class="category-icon" aria-hidden="true">${icon(c.icon)}</span>
-              <span class="tag">${c.count} ${c.count === 1 ? 'custom' : 'customs'}</span>
+            ${
+              c.image
+                ? `<div class="category-media"><img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" /></div>`
+                : ''
+            }
+            <div class="category-card-body">
+              <div class="category-card-top">
+                <span class="category-icon" aria-hidden="true">${icon(c.icon)}</span>
+                <span class="tag">${c.count} ${c.count === 1 ? 'custom' : 'customs'}</span>
+              </div>
+              <h3>${esc(c.name)}</h3>
+              <p>${esc(c.description)}</p>
+              <span class="category-examples">${esc(c.examples)}</span>
             </div>
-            <h3>${esc(c.name)}</h3>
-            <p>${esc(c.description)}</p>
-            <span class="category-examples">${esc(c.examples)}</span>
           </button>
         `,
           )
           .join('')}
       </section>
+      <div class="ceremony-cta-bar">
+        <div>
+          <strong>Want the full ceremony order?</strong>
+          <span>Follow interactive step-by-step walkthroughs for Hindu, Christian, Muslim, South Indian, East Asian, and African weddings.</span>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#/ceremonies">Open ceremony guides →</a>
+      </div>
     `
         : ''
     }
@@ -708,37 +764,53 @@ function renderDetail(id) {
   const related = (t.relatedIds || []).map(getTradition).filter(Boolean);
   const currentNote = state.notes[t.id] || '';
 
+  const matchingGuide = (bundle.ceremonyGuides || []).find((g) =>
+    g.steps.some((st) => st.traditionId === t.id),
+  );
+
   appEl.innerHTML = `
     <a class="back-link" href="#/categories">${icon('arrow-left')} Back to categories</a>
 
-    <section class="detail-hero" style="--accent: ${esc(region.accent)}">
-      <div class="tradition-card-meta">
-        <span class="tag accent">${esc(region.name)}</span>
-        ${category ? `<span class="tag">${esc(category.shortName)}</span>` : ''}
-        <span class="tag">${esc(stage.name)}</span>
-        ${learned ? '<span class="tag learned">Learned</span>' : ''}
-      </div>
-      <h1>${esc(t.title)}</h1>
-      <p class="origin">${esc(t.origin)}</p>
+    <section class="detail-hero ${t.image ? 'has-cover' : ''}" style="--accent: ${esc(region.accent)}">
+      ${
+        t.image
+          ? `<div class="detail-cover"><img src="${esc(t.image)}" alt="${esc(t.title)}" /></div>`
+          : ''
+      }
+      <div class="detail-hero-inner">
+        <div class="tradition-card-meta">
+          <span class="tag accent">${esc(region.name)}</span>
+          ${category ? `<span class="tag">${esc(category.shortName)}</span>` : ''}
+          <span class="tag">${esc(stage.name)}</span>
+          ${learned ? '<span class="tag learned">Learned</span>' : ''}
+        </div>
+        <h1>${esc(t.title)}</h1>
+        <p class="origin">${esc(t.origin)}</p>
 
-      <div class="detail-facts">
-        <span><strong>Pronunciation</strong>${esc(t.pronunciation)}</span>
-        <span><strong>Literal Meaning</strong>${esc(t.literalMeaning)}</span>
-        <span><strong>Typical Duration</strong>${esc(t.duration)}</span>
-      </div>
+        <div class="detail-facts">
+          <span><strong>Pronunciation</strong>${esc(t.pronunciation)}</span>
+          <span><strong>Literal Meaning</strong>${esc(t.literalMeaning)}</span>
+          <span><strong>Typical Duration</strong>${esc(t.duration)}</span>
+        </div>
 
-      <p style="font-size:1.02rem; margin:0 0 1.25rem;">${esc(t.summary)}</p>
+        <p style="font-size:1.02rem; margin:0 0 1.25rem;">${esc(t.summary)}</p>
 
-      <div class="detail-actions">
-        <button class="btn ${learned ? 'btn-sage' : 'btn-primary'}" type="button" id="toggle-learned">
-          ${icon('check')} ${learned ? 'Marked as learned' : 'Mark as learned'}
-        </button>
-        <button class="btn btn-secondary" type="button" id="toggle-saved">
-          ${icon('bookmark')} ${saved ? 'Saved in notebook' : 'Bookmark'}
-        </button>
-        <button class="btn btn-secondary" type="button" id="compare-this">
-          ${icon('compare')} Compare with another
-        </button>
+        <div class="detail-actions">
+          <button class="btn ${learned ? 'btn-sage' : 'btn-primary'}" type="button" id="toggle-learned">
+            ${icon('check')} ${learned ? 'Marked as learned' : 'Mark as learned'}
+          </button>
+          <button class="btn btn-secondary" type="button" id="toggle-saved">
+            ${icon('bookmark')} ${saved ? 'Saved in notebook' : 'Bookmark'}
+          </button>
+          <button class="btn btn-secondary" type="button" id="compare-this">
+            ${icon('compare')} Compare with another
+          </button>
+          ${
+            matchingGuide
+              ? `<a class="btn btn-secondary" href="#/ceremonies/${encodeURIComponent(matchingGuide.id)}">Full ceremony steps →</a>`
+              : ''
+          }
+        </div>
       </div>
     </section>
 
@@ -2217,6 +2289,157 @@ function renderNotebook() {
   });
 }
 
+function renderCeremonies(selectedId) {
+  setActiveNav('categories');
+  const guides = bundle.ceremonyGuides || [];
+  if (!guides.length) {
+    appEl.innerHTML = `<div class="empty-state"><h2>No ceremony guides found</h2></div>`;
+    return;
+  }
+
+  const activeGuide = guides.find((g) => g.id === selectedId) || guides.find((g) => g.id === ui.activeGuideId) || guides[0];
+  ui.activeGuideId = activeGuide.id;
+
+  const doneSet = new Set(state.guideStepsDone || []);
+  const completedCount = activeGuide.steps.filter((_, idx) => doneSet.has(`${activeGuide.id}:${idx}`)).length;
+  const pct = Math.round((completedCount / activeGuide.steps.length) * 100);
+
+  appEl.innerHTML = `
+    <div class="section-header" style="margin-top:0.2rem">
+      <div>
+        <p class="eyebrow">Step-by-Step Ceremony Guides</p>
+        <h1>Follow each wedding ceremony from start to finish</h1>
+        <p>Understand what happens in every stage, why it matters, and what guests are invited to do.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="#/categories">${icon('book')} All traditions</a>
+    </div>
+
+    <div class="guide-picker-grid" role="tablist" aria-label="Select a wedding ceremony">
+      ${guides
+        .map((g) => {
+          const gDone = g.steps.filter((_, idx) => doneSet.has(`${g.id}:${idx}`)).length;
+          const isActive = g.id === activeGuide.id;
+          return `
+            <a
+              href="#/ceremonies/${encodeURIComponent(g.id)}"
+              class="guide-pill ${isActive ? 'active' : ''}"
+              style="--accent:${esc(g.accent)}"
+              role="tab"
+              aria-selected="${isActive}"
+            >
+              <img src="${esc(g.image)}" alt="" loading="lazy" />
+              <div>
+                <strong>${esc(g.title)}</strong>
+                <span>${gDone}/${g.steps.length} steps · ${esc(g.totalDuration)}</span>
+              </div>
+            </a>
+          `;
+        })
+        .join('')}
+    </div>
+
+    <article class="guide-hero" style="--accent:${esc(activeGuide.accent)}">
+      <div class="guide-hero-media">
+        <img src="${esc(activeGuide.image)}" alt="${esc(activeGuide.title)}" />
+      </div>
+      <div class="guide-hero-body">
+        <div class="tradition-card-meta">
+          <span class="tag accent">${esc(getRegion(activeGuide.regionId)?.shortName || 'Global')}</span>
+          <span class="tag">${activeGuide.steps.length} steps</span>
+          <span class="tag">${esc(activeGuide.totalDuration)}</span>
+        </div>
+        <h2>${esc(activeGuide.title)}</h2>
+        <p>${esc(activeGuide.intro)}</p>
+        <div class="guide-progress-row">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:0.3rem;">
+            <strong>Your walkthrough progress</strong>
+            <span>${completedCount} of ${activeGuide.steps.length} steps read (${pct}%)</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:0"><div class="progress-fill" style="width:${pct}%; background:var(--accent)"></div></div>
+        </div>
+      </div>
+    </article>
+
+    <ol class="ceremony-timeline" style="--accent:${esc(activeGuide.accent)}">
+      ${activeGuide.steps
+        .map((step, idx) => {
+          const stepKey = `${activeGuide.id}:${idx}`;
+          const isDone = doneSet.has(stepKey);
+          return `
+            <li class="timeline-step ${isDone ? 'done' : ''}">
+              <div class="timeline-rail" aria-hidden="true">
+                <button
+                  type="button"
+                  class="timeline-node ${isDone ? 'checked' : ''}"
+                  data-toggle-step="${esc(stepKey)}"
+                  aria-label="${isDone ? 'Unmark' : 'Mark'} step ${idx + 1} completed"
+                  aria-pressed="${isDone}"
+                >
+                  ${isDone ? icon('check') : idx + 1}
+                </button>
+              </div>
+              <div class="timeline-card">
+                <div class="timeline-head">
+                  <div>
+                    <div class="tradition-card-meta" style="margin-bottom:0.25rem">
+                      <span class="tag accent">${esc(step.phase)}</span>
+                      <span class="tag">${esc(step.duration)}</span>
+                    </div>
+                    <h3>Step ${idx + 1}: ${esc(step.title)}</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn ${isDone ? 'btn-sage' : 'btn-secondary'} btn-sm"
+                    data-toggle-step="${esc(stepKey)}"
+                  >
+                    ${isDone ? 'Completed' : 'Mark read'}
+                  </button>
+                </div>
+
+                <div class="timeline-details">
+                  <div class="timeline-detail-block">
+                    <strong>What happens</strong>
+                    <p>${esc(step.whatHappens)}</p>
+                  </div>
+                  <div class="timeline-detail-block">
+                    <strong>Why it matters</strong>
+                    <p>${esc(step.whyItMatters)}</p>
+                  </div>
+                  <div class="timeline-detail-block cue">
+                    <strong>Guest cue</strong>
+                    <p>${esc(step.guestCue)}</p>
+                  </div>
+                </div>
+
+                ${
+                  step.traditionId
+                    ? `<div style="margin-top:0.75rem"><a class="link-more" href="#/traditions/${encodeURIComponent(step.traditionId)}">Read full tradition lesson →</a></div>`
+                    : ''
+                }
+              </div>
+            </li>
+          `;
+        })
+        .join('')}
+    </ol>
+  `;
+
+  appEl.querySelectorAll('[data-toggle-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.toggleStep;
+      const list = Array.isArray(state.guideStepsDone) ? state.guideStepsDone : [];
+      if (list.includes(key)) {
+        state.guideStepsDone = list.filter((k) => k !== key);
+        saveState();
+      } else {
+        state.guideStepsDone = [...list, key];
+        saveState({ touchStreak: true });
+      }
+      renderCeremonies(activeGuide.id);
+    });
+  });
+}
+
 function route() {
   if (!bundle) return;
   const hash = location.hash || '#/';
@@ -2224,6 +2447,10 @@ function route() {
     renderHome();
   } else if (hash === '#/about') {
     renderAbout();
+  } else if (hash === '#/ceremonies') {
+    renderCeremonies();
+  } else if (hash.startsWith('#/ceremonies/')) {
+    renderCeremonies(decodeURIComponent(hash.slice('#/ceremonies/'.length)));
   } else if (hash === '#/categories' || hash === '#/library') {
     renderLibrary();
   } else if (hash.startsWith('#/traditions/')) {

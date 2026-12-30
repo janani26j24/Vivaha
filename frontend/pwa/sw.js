@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'knotlore-shell-v11';
-const API_CACHE = 'knotlore-api-v6';
+const SHELL_CACHE = 'knotlore-shell-v12';
+const API_CACHE = 'knotlore-api-v7';
 
 const SHELL_ASSETS = [
   '/',
@@ -8,6 +8,14 @@ const SHELL_ASSETS = [
   '/app.js',
   '/manifest.webmanifest',
   '/icon.svg',
+  '/images/vows-hindu-saptapadi.jpg',
+  '/images/blessings-haldi-mehendi.jpg',
+  '/images/attire-global-heirlooms.jpg',
+  '/images/music-procession.jpg',
+  '/images/family-tea-ceremony.jpg',
+  '/images/vows-christian-rings.jpg',
+  '/images/nikah-arch-lanterns.jpg',
+  '/images/feast-cake-bread-salt.jpg',
 ];
 
 self.addEventListener('install', (event) => {

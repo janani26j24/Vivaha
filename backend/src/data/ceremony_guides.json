@@ -1,0 +1,407 @@
+[
+  {
+    "id": "hindu-ceremony-guide",
+    "title": "Hindu Wedding Ceremony",
+    "subtitle": "From Ganesh Puja and joyful Baraat through the Seven Sacred Steps to Vidaai.",
+    "regionId": "south-asia",
+    "totalDuration": "3–5 hours (across 1–3 days)",
+    "accent": "#b84a39",
+    "intro": "A Hindu wedding (Vivaha) weaves prayer, music, humor, and sacred fire into a joyful union of two families. Exact ordering varies lovingly across North, South, East, and West India as well as Nepal.",
+    "steps": [
+      {
+        "title": "Ganesh Puja (Opening Blessing)",
+        "phase": "Pre-Ceremony",
+        "duration": "20–30 min",
+        "traditionId": "ganesh-puja",
+        "whatHappens": "The officiant kindles an oil lamp (diya) and chants prayers honoring Lord Ganesha, remover of obstacles, while parents tie red kalava threads around wrists.",
+        "whyItMatters": "Pausing in calm gratitude clears stress and invites wisdom and harmony before the lively celebrations begin.",
+        "guestCue": "Remove footwear near the prayer area, silence phones, and accept sweet prasad with your right or both hands."
+      },
+      {
+        "title": "Haldi & Mehendi Blessings",
+        "phase": "Pre-Ceremony",
+        "duration": "2–4 hours",
+        "traditionId": "haldi-ceremony",
+        "whatHappens": "Elders and friends brush golden turmeric paste onto the couple’s cheeks and arms, followed by botanical henna designs and dholak folk songs.",
+        "whyItMatters": "Turmeric purifies and brightens while deepening henna stains symbolize affection and joyful welcome.",
+        "guestCue": "Wear washable yellow or cotton attire for Haldi and join the henna line if invited."
+      },
+      {
+        "title": "Baraat & Milni Welcome",
+        "phase": "Arrival",
+        "duration": "30–60 min",
+        "traditionId": "baraat-procession",
+        "whatHappens": "The groom’s family arrives dancing behind dhol drummers and brass bands; elders from both families embrace and swap garlands (milni) at the gate.",
+        "whyItMatters": "Shared rhythm melts formality and publicly welcomes both extended families as one.",
+        "guestCue": "Clap along, wear comfortable dancing shoes, and leave space near the entrance for the parents’ welcome."
+      },
+      {
+        "title": "Jaimala / Varmala (Garland Exchange)",
+        "phase": "Sacred Rite",
+        "duration": "10–15 min",
+        "traditionId": "jaimala-varmala",
+        "whatHappens": "Facing one another on the stage, the bride and groom place fresh rose, jasmine, or marigold garlands around each other’s necks.",
+        "whyItMatters": "Inspired by ancient swayamvara traditions, it is the couple’s joyful public declaration of mutual acceptance.",
+        "guestCue": "Cheer warmly and toss soft, loose flower petals gently—avoid heavy stems."
+      },
+      {
+        "title": "Kanyadaan (Parents’ Blessing)",
+        "phase": "Sacred Rite",
+        "duration": "15–20 min",
+        "traditionId": "kanyadaan",
+        "whatHappens": "Inside the marigold mandap, parents place their daughter’s hand over her partner’s palm with sacred water, betel leaves, and heartfelt promises of care.",
+        "whyItMatters": "Honors decades of parental love and entrusts both partners to cherish each other with respect and partnership.",
+        "guestCue": "Keep voices hushed—this is often the most tender, emotional moment of the ceremony."
+      },
+      {
+        "title": "Saptapadi (Seven Sacred Steps)",
+        "phase": "Sacred Rite",
+        "duration": "20–25 min",
+        "traditionId": "saptapadi",
+        "whatHappens": "With their garments knotted together (gathbandhan), the couple takes seven steps or circles around the sacred fire (Agni), reciting vows of nourishment, strength, harmony, and friendship.",
+        "whyItMatters": "Agni witnesses each vow; completing the seventh step formally unites the pair as lifelong companions.",
+        "guestCue": "Stay seated respectfully during the Sanskrit chants and shower petals on the seventh step."
+      },
+      {
+        "title": "Mangalsutra, Sindoor & Vidaai",
+        "phase": "Completion",
+        "duration": "25–40 min",
+        "traditionId": "mangalsutra-sindoor",
+        "whatHappens": "The groom ties the auspicious necklace with three knots and applies crimson sindoor; later, puffed rice is tossed backward in gratitude (vidaai) as the couple departs for their new home.",
+        "whyItMatters": "Seals the union in thought, word, and action while honoring both the childhood home and the new threshold.",
+        "guestCue": "Toss akshata rice on cue when the drums crescendo, and give immediate family warm space during farewells."
+      }
+    ],
+    "image": "/images/vows-hindu-saptapadi.jpg"
+  },
+  {
+    "id": "christian-ceremony-guide",
+    "title": "Christian Wedding Ceremony",
+    "subtitle": "Walk through processional hymns, covenant vows, blessed rings, unity candle, and cake toasts.",
+    "regionId": "europe-nordic",
+    "totalDuration": "45–90 minutes (+ reception)",
+    "accent": "#46637f",
+    "intro": "Christian weddings center on public covenant vows witnessed before God and community. While liturgical structure varies between Catholic, Protestant, and Orthodox churches, warmth, music, and shared grace anchor the day.",
+    "steps": [
+      {
+        "title": "Prelude & Seating of Families",
+        "phase": "Pre-Ceremony",
+        "duration": "15–20 min",
+        "traditionId": "church-processional-bells",
+        "whatHappens": "Organ or string music welcomes guests into the sanctuary as ushers guide parents and grandparents to the front pews.",
+        "whyItMatters": "Creates a peaceful atmosphere of reflection and honors the older generations supporting the couple.",
+        "guestCue": "Arrive 15–20 minutes early, silence phones, and follow the usher’s seating cue."
+      },
+      {
+        "title": "Processional Entrance",
+        "phase": "Arrival",
+        "duration": "5–10 min",
+        "traditionId": "church-processional-bells",
+        "whatHappens": "Attendants walk gently down the aisle to stately music, followed by the bride entering as the congregation rises warmly.",
+        "whyItMatters": "Standing together expresses joyful communal welcome and witness to the marriage.",
+        "guestCue": "Rise smoothly when prompted and keep the center aisle clear of phones or bags."
+      },
+      {
+        "title": "Opening Prayer & Scripture Readings",
+        "phase": "Liturgy",
+        "duration": "15–20 min",
+        "traditionId": "christian-wedding-vows-rings",
+        "whatHappens": "Loved ones read selected passages on patience, kindness, and faithful love, followed by a brief homily from the officiant.",
+        "whyItMatters": "Grounds the promises ahead in timeless wisdom and shared values.",
+        "guestCue": "Join softly in printed congregational hymns or spoken responses."
+      },
+      {
+        "title": "Exchange of Vows & Rings",
+        "phase": "Sacred Rite",
+        "duration": "10–15 min",
+        "traditionId": "christian-wedding-vows-rings",
+        "whatHappens": "Joining right hands, both partners speak lifelong vows of faithfulness before blessing and exchanging circular wedding bands.",
+        "whyItMatters": "Vows form the heart of the covenant, while unbroken rings symbolize enduring love without end.",
+        "guestCue": "Listen attentively and avoid flash photography during the vows."
+      },
+      {
+        "title": "Unity Candle, Veil & Cord, or Crowns",
+        "phase": "Sacred Rite",
+        "duration": "5–10 min",
+        "traditionId": "unity-candle-ceremony",
+        "whatHappens": "Depending on heritage, couples may light a shared unity candle, kneel under a Filipino lace veil and infinity cord (yugal), or receive Greek Orthodox stefana crowns.",
+        "whyItMatters": "Turns spiritual unity into a vivid, unforgettable symbol created before loved ones.",
+        "guestCue": "Watch quietly and let soft music carry the sacred pause."
+      },
+      {
+        "title": "Pronouncement, Bells & Recessional",
+        "phase": "Completion",
+        "duration": "5–10 min",
+        "traditionId": "church-processional-bells",
+        "whatHappens": "After the closing blessing and joyful pronouncement, the newlyweds exit hand in hand to upbeat music and ringing church bells.",
+        "whyItMatters": "Publicly announces the new marriage with jubilation and community applause.",
+        "guestCue": "Applaud warmly and follow the aisle flow outdoors for congratulations."
+      },
+      {
+        "title": "Blessing Meal, Toasts & Cake",
+        "phase": "Celebration",
+        "duration": "2–4 hours",
+        "traditionId": "christian-reception-cake-toast",
+        "whatHappens": "Dinner opens with table grace, followed by heartfelt speeches, raised glasses, and cutting the first slice of tiered wedding cake together.",
+        "whyItMatters": "Breaking bread celebrates gratitude, hospitality, and the couple’s first cooperative gesture.",
+        "guestCue": "Pause quietly during grace and wait until a toast concludes before taking a sip."
+      }
+    ],
+    "image": "/images/vows-christian-rings.jpg"
+  },
+  {
+    "id": "muslim-ceremony-guide",
+    "title": "Muslim Wedding Ceremony (Nikah)",
+    "subtitle": "From joyful Dholki nights and free mutual consent to Rukhsati and the Walima banquet.",
+    "regionId": "mediterranean-middle-east",
+    "totalDuration": "1–2 hours (+ feasts)",
+    "accent": "#8f2540",
+    "intro": "A Muslim marriage (Nikah) is a dignified sacred contract centered on mutual consent, kindness, fairness, and community prayer. Celebrations span intimate mosque vows to vibrant South Asian and Middle Eastern feasts.",
+    "steps": [
+      {
+        "title": "Dholki & Henna Gathering",
+        "phase": "Pre-Ceremony",
+        "duration": "2–4 hours",
+        "traditionId": "dholki-mehndi",
+        "whatHappens": "Families gather around a two-sided dholak drum to sing folk songs, place sweets and green henna leaves on palms, and paint intricate motifs.",
+        "whyItMatters": "Brings both households together in laughter, blessing (baraka), and relaxed warmth.",
+        "guestCue": "Wear colorful modest attire and clap warmly along with the singing."
+      },
+      {
+        "title": "Khutbah (Opening Sermon)",
+        "phase": "Liturgy",
+        "duration": "10–15 min",
+        "traditionId": "nikah-ceremony",
+        "whatHappens": "Inside a mosque, home, or decorated hall, the imam recites Quranic verses and speaks gently on mercy, respect, and partnership.",
+        "whyItMatters": "Sets a serene, spiritually grounded tone for the contract and married life.",
+        "guestCue": "Dress modestly, remove shoes in prayer halls, and keep phones completely silent."
+      },
+      {
+        "title": "Mahr Confirmation",
+        "phase": "Sacred Rite",
+        "duration": "5 min",
+        "traditionId": "mahr-gift",
+        "whatHappens": "The officiant respectfully confirms the agreed bridal gift (mahr)—gold, jewelry, or savings belonging exclusively to the bride—and records it in the contract.",
+        "whyItMatters": "Protects the bride’s dignity, honor, and independent security from day one.",
+        "guestCue": "Honor the spirit of generosity—avoid asking private questions about amounts."
+      },
+      {
+        "title": "Ijab-e-Qubool (Spoken Consent)",
+        "phase": "Sacred Rite",
+        "duration": "5–10 min",
+        "traditionId": "nikah-ceremony",
+        "whatHappens": "Before a guardian (wali) and witnesses, both partners freely express acceptance (Qubool hai / 'I accept') and sign the nikahnama.",
+        "whyItMatters": "Free, unpressured consent is the essential spiritual and legal pillar of Islamic marriage.",
+        "guestCue": "Listen quietly so witnesses and family clearly hear the couple’s acceptance."
+      },
+      {
+        "title": "Closing Du’a & Shared Dates",
+        "phase": "Completion",
+        "duration": "10 min",
+        "traditionId": "nikah-ceremony",
+        "whatHappens": "Everyone raises cupped hands in collective prayer (du’a) asking for peace and joy, followed by hugs and sweet dates.",
+        "whyItMatters": "Unites the whole community in wishing mercy, affection, and lasting baraka.",
+        "guestCue": "Offer 'BarakAllahu lakuma!' or warm congratulations and accept dates with gratitude."
+      },
+      {
+        "title": "Aarsi Mushaf & Rukhsati",
+        "phase": "Cultural Rite",
+        "duration": "20–30 min",
+        "traditionId": "aarsi-mushaf",
+        "whatHappens": "In South Asian homes, the couple shares a smiling first glance in a mirror beneath a silk canopy, later departing beneath a cloth-wrapped Quran during Rukhsati.",
+        "whyItMatters": "Blends tender reflection and family gratitude as a new chapter begins.",
+        "guestCue": "Give immediate family calm space for heartfelt embraces and farewells."
+      },
+      {
+        "title": "Walima (Welcoming Banquet)",
+        "phase": "Celebration",
+        "duration": "2–4 hours",
+        "traditionId": "walima-banquet",
+        "whatHappens": "Hosted graciously by the groom’s family, guests enjoy generous regional dishes—biryani, mezzes, roasted meats, and sweet desserts—in alcohol-free fellowship.",
+        "whyItMatters": "Publicly announces the marriage through humble, abundant hospitality.",
+        "guestCue": "Come hungry and bring a thoughtful card or homeware—never alcohol."
+      }
+    ],
+    "image": "/images/nikah-arch-lanterns.jpg"
+  },
+  {
+    "id": "south-indian-ceremony-guide",
+    "title": "South Indian (Tamil & Kerala) Ceremony",
+    "subtitle": "Golden silks, swaying jasmine swings, triple garland exchanges, thaali knots, and banana-leaf sadya.",
+    "regionId": "south-asia",
+    "totalDuration": "2–4 hours (usually morning)",
+    "accent": "#c29534",
+    "intro": "South Indian weddings glow with morning sunlight, temple rhythms of nadaswaram and thavil, gleaming Kanjeevaram or ivory-gold kasavu silks, and heartfelt egalitarian feasts.",
+    "steps": [
+      {
+        "title": "Opening Prayers & Morning Dress",
+        "phase": "Pre-Ceremony",
+        "duration": "20–30 min",
+        "traditionId": "ganesh-puja",
+        "whatHappens": "Families light brass nilavilakku lamps and offer prayers for smooth auspicious timing (muhurtham) dressed in luminous silk sarees and veshtis.",
+        "whyItMatters": "Anchors the brisk, joyful morning schedule in peace and reverence.",
+        "guestCue": "Arrive early in bright silk or breathable linen; traditional colors are warmly welcomed."
+      },
+      {
+        "title": "Oonjal (Jasmine Swing Ceremony)",
+        "phase": "Blessing",
+        "duration": "15–20 min",
+        "traditionId": "tamil-oonjal",
+        "whatHappens": "The couple sits side by side on a swaying flower-decked wooden swing while elders sing Tamil laali songs and circle colored arathi rice balls.",
+        "whyItMatters": "Symbolizes steady balance together amid life’s changing rhythms.",
+        "guestCue": "Clap softly to the melodies and enjoy the calm photographic moment."
+      },
+      {
+        "title": "Maalai Maatral (Triple Garland Swap)",
+        "phase": "Sacred Rite",
+        "duration": "10 min",
+        "traditionId": "jaimala-varmala",
+        "whatHappens": "Uncles hoist the smiling bride and groom playfully as they swap fragrant rose and jasmine garlands three times amid cheers.",
+        "whyItMatters": "Turns mutual choice into a vibrant expression of family playfulness and unity.",
+        "guestCue": "Laugh and cheer warmly—this is one of the brightest crowd moments!"
+      },
+      {
+        "title": "Thaali / Mangalsutra & Pudava",
+        "phase": "Sacred Rite",
+        "duration": "10–15 min",
+        "traditionId": "mangalsutra-sindoor",
+        "whatHappens": "To booming getti melam drums, the auspicious thaali necklace is tied with three sacred knots (in Tamil weddings, the third knot by the groom’s sister). In Kerala, the groom presents a crisp ivory-gold kasavu pudava saree.",
+        "whyItMatters": "Honors lifelong partnership in thought, word, and action plus comfort and care.",
+        "guestCue": "Shower turmeric-tinted akshata rice upward right at the musical crescendo."
+      },
+      {
+        "title": "Saptapadi & Elders’ Blessings",
+        "phase": "Sacred Rite",
+        "duration": "15–20 min",
+        "traditionId": "saptapadi",
+        "whatHappens": "The couple steps gently onto seven small mounds of rice or circles the sacred fire, then touches elders’ feet to receive blessings.",
+        "whyItMatters": "Invites generational wisdom and affirms friendship as the foundation of marriage.",
+        "guestCue": "Greet both families warmly and offer 'Vazhthukkal!' (congratulations)."
+      },
+      {
+        "title": "Banana-Leaf Sadya Feast",
+        "phase": "Celebration",
+        "duration": "1–2 hours",
+        "traditionId": "kerala-sadya-pudava",
+        "whatHappens": "Guests dine side by side along gleaming green plantain leaves piled with 20+ vegetarian dishes ending in warm, sweet payasam.",
+        "whyItMatters": "Shared leaf seating celebrates equality, warmth, and abundance for everyone present.",
+        "guestCue": "Fold your banana leaf inward toward yourself when full to thank the hosts and cooks."
+      }
+    ],
+    "image": "/images/blessings-haldi-mehendi.jpg"
+  },
+  {
+    "id": "east-asian-ceremony-guide",
+    "title": "East Asian Wedding Rituals",
+    "subtitle": "Red porcelain tea ceremonies, serene Shinto sake sips, embroidered silks, and joyful Pyebaek bows.",
+    "regionId": "east-asia",
+    "totalDuration": "1–3 hours (+ banquet)",
+    "accent": "#9c3d4d",
+    "intro": "Across China, Japan, Korea, and Vietnam, weddings balance poetic serenity with profound gratitude toward elders—blending auspicious crimson silks, shared vessels, and warm banquets.",
+    "steps": [
+      {
+        "title": "Dressing in Auspicious Silk",
+        "phase": "Pre-Ceremony",
+        "duration": "30–60 min",
+        "traditionId": "red-silk-attire",
+        "whatHappens": "Couples dress with parents’ help in crimson embroidered qipao/xiuhe, vibrant silk hanbok, or pure white Shinto shiromuku kimono adorned with heirloom gold or jade.",
+        "whyItMatters": "Turns clothing itself into a wearable wish for luck, courage, and generational harmony.",
+        "guestCue": "Ask about dress code; jewel tones and soft pastels complement red or white bridal wear."
+      },
+      {
+        "title": "Tea Ceremony (Jing Cha)",
+        "phase": "Family Rite",
+        "duration": "30–60 min",
+        "traditionId": "chinese-tea-ceremony",
+        "whatHappens": "Kneeling or bowing slightly, the couple serves tea sweetened with red dates and lotus seeds to elders in order of seniority using both hands.",
+        "whyItMatters": "Thanks parents and grandparents deeply while weaving both extended families into one.",
+        "guestCue": "Always offer or accept tea cups and hongbao red envelopes with both hands."
+      },
+      {
+        "title": "San-San-Kudo (Nine Sake Sips)",
+        "phase": "Sacred Rite",
+        "duration": "15 min",
+        "traditionId": "san-san-kudo",
+        "whatHappens": "Inside a tranquil Shinto shrine hall, each partner takes three sips from three stacked lacquered sake cups—completing nine auspicious sips.",
+        "whyItMatters": "Unites heaven, earth, humanity, and both lineages through quiet shared commitment.",
+        "guestCue": "Keep serene stillness inside the shrine and bow respectfully when prompted."
+      },
+      {
+        "title": "Pyebaek (Deep Bows & Chestnut Toss)",
+        "phase": "Post-Ceremony",
+        "duration": "20–40 min",
+        "traditionId": "pyebaek",
+        "whatHappens": "In Korean weddings, newlyweds bow deeply to elders behind a low table before catching playfully tossed jujubes and chestnuts in a stretched silk cloth.",
+        "whyItMatters": "Moves gracefully from ancestral reverence into warm humor and wishes for abundance.",
+        "guestCue": "Stay quiet during the deep bows, then cheer brightly during the fruit catch."
+      },
+      {
+        "title": "Banquet & Multi-Course Toasts",
+        "phase": "Celebration",
+        "duration": "2–3 hours",
+        "traditionId": "red-silk-attire",
+        "whatHappens": "The couple visits every banquet table for cheerful group toasts, often changing into a second reception outfit midway through the feast.",
+        "whyItMatters": "Personally thanks each guest and turns dinner into an intimate reunion.",
+        "guestCue": "Stand warmly when the couple reaches your table to raise a celebratory toast."
+      }
+    ],
+    "image": "/images/family-tea-ceremony.jpg"
+  },
+  {
+    "id": "african-ceremony-guide",
+    "title": "African Traditional Wedding",
+    "subtitle": "Witty knocking delegations, proverb-rich kente wraps, Yoruba greetings, and melse coffee.",
+    "regionId": "sub-saharan-africa",
+    "totalDuration": "3–6 hours (multi-day common)",
+    "accent": "#3f6a52",
+    "intro": "Across Ghana, Nigeria, Ethiopia, and beyond, traditional weddings celebrate the joyous union of two entire communities through eloquence, humor, handwoven cloth, rhythm, and unhurried hospitality.",
+    "steps": [
+      {
+        "title": "Knocking Ceremony (Kokooko)",
+        "phase": "Pre-Ceremony",
+        "duration": "30–60 min",
+        "traditionId": "knocking-on-door",
+        "whatHappens": "The groom’s delegation arrives bearing neat gift trays; articulate spokespersons (okyeame) politely 'knock' and trade playful riddles with the bride’s family.",
+        "whyItMatters": "Verifies respect, sincerity, and transparency while melting shyness with wit.",
+        "guestCue": "Dress crisply, greet elders by seniority, and savor the witty storytelling pace."
+      },
+      {
+        "title": "Coordinated Kente & Aso-Ebi Entrance",
+        "phase": "Arrival",
+        "duration": "15–30 min",
+        "traditionId": "kente-cloth",
+        "whatHappens": "Couples and supportive kin dance joyfully into the hall wearing harmonized handwoven kente strips or matching family aso-ebi fabrics and sculptural headwraps.",
+        "whyItMatters": "Proclaims shared family pride, heritage proverbs, and visual solidarity.",
+        "guestCue": "Wear the family’s chosen color palette if invited and ask about the cloth’s proverb."
+      },
+      {
+        "title": "Dobale & Respectful Elder Greetings",
+        "phase": "Sacred Rite",
+        "duration": "15–20 min",
+        "traditionId": "yoruba-prostration",
+        "whatHappens": "In Yoruba custom, the groom and friends prostrate fully before the bride’s parents amid talking drums; later the bride kneels warmly before the groom’s elders.",
+        "whyItMatters": "Visibly expresses humility, trustworthiness, and lifelong gratitude to parents.",
+        "guestCue": "Stand respectfully during elders’ prayers and clap joyfully when the couple rises."
+      },
+      {
+        "title": "Drums, Dance & Celebration",
+        "phase": "Celebration",
+        "duration": "2–3 hours",
+        "traditionId": "yoruba-prostration",
+        "whatHappens": "Highlife rhythms, talking drums, and joyful dance floors fill the venue as loved ones cheer and gracefully gather small celebratory bills.",
+        "whyItMatters": "Turns everyone into an active participant blessing the couple with abundant energy.",
+        "guestCue": "Bring comfortable dancing shoes and join the celebratory circle with a big smile."
+      },
+      {
+        "title": "Melse Homecoming & Coffee",
+        "phase": "Post-Wedding",
+        "duration": "3–5 hours",
+        "traditionId": "ethiopian-melse",
+        "whatHappens": "In Ethiopian and Eritrean traditions, families reconvene the next day in ivory cotton habesha kemis for three fragrant rounds of roasted coffee and shoulder-shaking eskista dance.",
+        "whyItMatters": "Extends hospitality beyond a rushed night so both families truly bond.",
+        "guestCue": "Stay for all three coffee pours if you can—each carries a distinct blessing."
+      }
+    ],
+    "image": "/images/attire-global-heirlooms.jpg"
+  }
+]

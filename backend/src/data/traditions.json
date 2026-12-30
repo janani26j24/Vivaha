@@ -60,7 +60,8 @@
       "bestMoment": "The seventh step, when the couple becomes lifelong friends and guests shower petals.",
       "whatToWear": "Festive modest attire; avoid stark black or pure white unless requested.",
       "giftOrGreeting": "Wish the couple \"Shubh Vivah\" or offer warm congratulations with both palms joined."
-    }
+    },
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "haldi-ceremony",
@@ -119,7 +120,8 @@
       "bestMoment": "When elders begin with gentle forehead blessings before cousins turn up the music.",
       "whatToWear": "Light, washable yellow or ivory cotton you do not mind staining.",
       "giftOrGreeting": "No formal gift is expected—your laughter and bright energy are the blessing."
-    }
+    },
+    "image": "/images/blessings-haldi-mehendi.jpg"
   },
   {
     "id": "mehendi-night",
@@ -176,7 +178,8 @@
       "bestMoment": "Spotting the artist tuck the partner’s initials into the bride’s palm artwork.",
       "whatToWear": "Short-sleeve or rolled-sleeve festive outfits so henna can dry cleanly.",
       "giftOrGreeting": "Compliment the bride’s motif designs and enjoy the tea and sweet snacks offered."
-    }
+    },
+    "image": "/images/blessings-haldi-mehendi.jpg"
   },
   {
     "id": "baraat-procession",
@@ -234,7 +237,8 @@
       "bestMoment": "Milni at the venue gate, when elders from both families embrace and swap garlands.",
       "whatToWear": "Vibrant festive attire paired with comfortable dancing shoes or backup flats.",
       "giftOrGreeting": "Clap along to the dhol rhythm and cheer warmly when the families meet."
-    }
+    },
+    "image": "/images/music-procession.jpg"
   },
   {
     "id": "san-san-kudo",
@@ -292,7 +296,8 @@
       "bestMoment": "The final ninth sip that silently seals both partners and families together.",
       "whatToWear": "Understated dark or muted formalwear; avoid all-white outfits.",
       "giftOrGreeting": "Offer a gentle bow and present celebratory goshugi cash envelopes at the reception desk."
-    }
+    },
+    "image": "/images/family-tea-ceremony.jpg"
   },
   {
     "id": "chinese-tea-ceremony",
@@ -354,7 +359,8 @@
       "bestMoment": "The couple addressing parents and grandparents by their new family titles for the first time.",
       "whatToWear": "Cheerful reds, golds, pastels, or jewel tones; avoid all-black or stark white.",
       "giftOrGreeting": "Use both hands whenever handing over a red envelope or receiving a cup of tea."
-    }
+    },
+    "image": "/images/family-tea-ceremony.jpg"
   },
   {
     "id": "pyebaek",
@@ -411,7 +417,8 @@
       "bestMoment": "When elders toss jujubes and chestnuts into the silk cloth while everyone counts the catch.",
       "whatToWear": "Smart, respectful attire; guests watching inside sit neatly behind the family line.",
       "giftOrGreeting": "Offer warm applause after the deep bows and cheer during the lighthearted photo moments."
-    }
+    },
+    "image": "/images/family-tea-ceremony.jpg"
   },
   {
     "id": "red-silk-attire",
@@ -471,7 +478,8 @@
       "bestMoment": "The morning outfit reveal when parents help fasten heirloom jewelry or sashes.",
       "whatToWear": "Jewel tones, emerald, champagne, or soft florals—avoid head-to-toe bridal red.",
       "giftOrGreeting": "Compliment the embroidery craftsmanship and ask if any motif holds a family story."
-    }
+    },
+    "image": "/images/attire-global-heirlooms.jpg"
   },
   {
     "id": "henna-night",
@@ -528,7 +536,8 @@
       "bestMoment": "The candlelit procession when mothers and sisters sing traditional blessings.",
       "whatToWear": "Colorful festive kaftans, maxi dresses, or dressy separates.",
       "giftOrGreeting": "Clap along to the rhythm, accept mint tea graciously, and ask before photographing."
-    }
+    },
+    "image": "/images/blessings-haldi-mehendi.jpg"
   },
   {
     "id": "zaffe-procession",
@@ -585,7 +594,8 @@
       "bestMoment": "When the hall doors burst open and the drumline transitions straight into dabke.",
       "whatToWear": "Glamorous eveningwear paired with shoes sturdy enough for energetic circle dancing.",
       "giftOrGreeting": "Say \"Mabrouk!\" (Congratulations!) and leave a clear aisle for the musicians."
-    }
+    },
+    "image": "/images/music-procession.jpg"
   },
   {
     "id": "greek-crowns",
@@ -643,7 +653,8 @@
       "bestMoment": "When the sponsor crosses their arms and exchanges the crowns three times.",
       "whatToWear": "Polished church-appropriate attire with shoulders respectfully covered.",
       "giftOrGreeting": "Say \"Na zisete!\" (\"May you live a long, happy life together!\")."
-    }
+    },
+    "image": "/images/vows-christian-rings.jpg"
   },
   {
     "id": "sofreh-aghd",
@@ -704,7 +715,8 @@
       "bestMoment": "Friends playfully delaying the bride’s \"yes\" before sugar rains across the silk veil.",
       "whatToWear": "Elegant formalwear; step carefully around the delicate spread on the floor.",
       "giftOrGreeting": "Say \"Mobarak basheh!\" and admire the heirloom items after the vows conclude."
-    }
+    },
+    "image": "/images/nikah-arch-lanterns.jpg"
   },
   {
     "id": "kente-cloth",
@@ -764,7 +776,8 @@
       "bestMoment": "The grand coordinated entrance when both families cheer the cloth’s proverb name.",
       "whatToWear": "Crisp, colorful traditional or formal attire; admire rather than imitate royal weaves.",
       "giftOrGreeting": "Ask your host about the proverb behind their kente pattern—it is always cherished."
-    }
+    },
+    "image": "/images/attire-global-heirlooms.jpg"
   },
   {
     "id": "knocking-on-door",
@@ -821,7 +834,8 @@
       "bestMoment": "The witty, playful banter as spokespersons politely introduce the groom’s intent.",
       "whatToWear": "Smart, respectful attire suitable for greeting senior elders.",
       "giftOrGreeting": "Greet elders warmly in order of seniority and enjoy the storytelling pace."
-    }
+    },
+    "image": "/images/family-tea-ceremony.jpg"
   },
   {
     "id": "yoruba-prostration",
@@ -878,7 +892,8 @@
       "bestMoment": "The bride’s parents smiling warmly and pronouncing heartfelt prayers as the groom rises.",
       "whatToWear": "Bold festive colors or the family’s chosen aso-ebi palette if invited.",
       "giftOrGreeting": "Stand respectfully during prayers and clap warmly when the Alaga leads cheers."
-    }
+    },
+    "image": "/images/music-procession.jpg"
   },
   {
     "id": "ethiopian-melse",
@@ -936,7 +951,8 @@
       "bestMoment": "When elders drape fine shawls around the newlyweds and the eskista circle erupts.",
       "whatToWear": "Light ivory, gold-trimmed, or smart festive outfits comfortable for dancing.",
       "giftOrGreeting": "Stay for all three pours of roasted coffee if you can—each carries a blessing."
-    }
+    },
+    "image": "/images/family-tea-ceremony.jpg"
   },
   {
     "id": "handfasting",
@@ -993,7 +1009,8 @@
       "bestMoment": "When the couple gently slides their hands free and lifts the intact keepsake knot.",
       "whatToWear": "Garden- or woodland-friendly formalwear; layers work wonderfully outdoors.",
       "giftOrGreeting": "If invited to drape a ribbon, speak one short, heartfelt wish aloud."
-    }
+    },
+    "image": "/images/vows-christian-rings.jpg"
   },
   {
     "id": "norwegian-crown",
@@ -1049,7 +1066,8 @@
       "bestMoment": "The soft metallic chime as the bride walks behind the Hardanger fiddler.",
       "whatToWear": "Classic formalwear or your own regional folk attire if you have one.",
       "giftOrGreeting": "Wish the couple \"Gratulerer med dagen!\" and admire the heirloom silver gently."
-    }
+    },
+    "image": "/images/attire-global-heirlooms.jpg"
   },
   {
     "id": "bread-and-salt",
@@ -1105,7 +1123,8 @@
       "bestMoment": "The playful tug to see who tears off the larger bite of sweet braided bread.",
       "whatToWear": "Festive formalwear; gather near the doorway when invited for the welcome.",
       "giftOrGreeting": "Offer warm applause and say \"Na zdrowie!\" or \"Sto lat!\" (Wishing 100 joyful years)."
-    }
+    },
+    "image": "/images/feast-cake-bread-salt.jpg"
   },
   {
     "id": "polterabend",
@@ -1161,7 +1180,8 @@
       "bestMoment": "Cheering the couple as they sweep up a cheerful mountain of smashed porcelain together.",
       "whatToWear": "Casual outdoor layers and mandatory closed-toe shoes.",
       "giftOrGreeting": "Bring old ceramic mugs or plates—never glass or mirrors!"
-    }
+    },
+    "image": "/images/feast-cake-bread-salt.jpg"
   },
   {
     "id": "mexican-lasso",
@@ -1218,7 +1238,8 @@
       "bestMoment": "Sponsors gracefully twisting the oversized cord into an infinity loop above both partners.",
       "whatToWear": "Polished church attire suited for a reverent Catholic Mass or ceremony.",
       "giftOrGreeting": "Congratulate warmly with \"¡Felicidades!\" and keep flash cameras quiet during prayer."
-    }
+    },
+    "image": "/images/vows-christian-rings.jpg"
   },
   {
     "id": "jumping-the-broom",
@@ -1275,7 +1296,8 @@
       "bestMoment": "Counting down \"One, two, three!\" as the couple leaps hand in hand into applause.",
       "whatToWear": "Festive formalwear suited to the couple’s venue and dress code.",
       "giftOrGreeting": "Appreciate the historical brief shared by the officiant and cheer wholeheartedly."
-    }
+    },
+    "image": "/images/music-procession.jpg"
   },
   {
     "id": "hora-chair-dance",
@@ -1333,7 +1355,8 @@
       "bestMoment": "Both partners rising skyward waving a linked handkerchief above laughing circles.",
       "whatToWear": "Comfortable formalwear and secure shoes if helping lift a chair.",
       "giftOrGreeting": "Say \"Mazel Tov!\" and jump joyfully into the outer circle at any comfort level."
-    }
+    },
+    "image": "/images/music-procession.jpg"
   },
   {
     "id": "la-tornaboda",
@@ -1389,7 +1412,8 @@
       "bestMoment": "Swapping hilarious dance-floor stories over seconds of warm homemade soup.",
       "whatToWear": "Relaxed smart-casual clothes, sunhats, and comfortable sandals or sneakers.",
       "giftOrGreeting": "Offer to share your favorite candid photos from the night before with the newlyweds."
-    }
+    },
+    "image": "/images/feast-cake-bread-salt.jpg"
   },
   {
     "id": "ganesh-puja",
@@ -1452,7 +1476,8 @@
       "bestMoment": "When elders tie sacred red threads on the couple’s wrists and share sweet prasad.",
       "whatToWear": "Modest, bright traditional or semi-formal attire; easy-to-remove shoes.",
       "giftOrGreeting": "Accept prasad warmly with your right hand (or both hands)."
-    }
+    },
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "jaimala-varmala",
@@ -1510,7 +1535,8 @@
       "bestMoment": "The smiling split-second both garlands rest around each other’s shoulders.",
       "whatToWear": "Festive, colorful attire; comfortable shoes if standing close to the stage.",
       "giftOrGreeting": "Toss soft loose flower petals gently—avoid heavy stems or whole buds."
-    }
+    },
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "kanyadaan",
@@ -1568,7 +1594,8 @@
       "bestMoment": "When parents place their children’s palms together and whisper quiet blessings.",
       "whatToWear": "Respectful festive formalwear suited for a solemn ceremony segment.",
       "giftOrGreeting": "Keep voices soft and hold a tissue handy—this moment often touches everyone deeply."
-    }
+    },
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "mangalsutra-sindoor",
@@ -1630,7 +1657,8 @@
       "bestMoment": "The crescendo of drums as the third knot is tied and tinted rice fills the air.",
       "whatToWear": "Bright traditional silks or elegant modest formalwear.",
       "giftOrGreeting": "Toss auspicious akshata rice upward on cue while smiling warmly."
-    }
+    },
+    "image": "/images/attire-global-heirlooms.jpg"
   },
   {
     "id": "sangeet-night",
@@ -1688,7 +1716,8 @@
       "bestMoment": "The couple’s surprise duet right before the open dance floor erupts.",
       "whatToWear": "Sparkling, breathable outfits built for twirling—pack flats if wearing heels.",
       "giftOrGreeting": "Cheer loudly for every performer, especially shy parents and kids."
-    }
+    },
+    "image": "/images/music-procession.jpg"
   },
   {
     "id": "vidaai-griha-pravesh",
@@ -1750,7 +1779,8 @@
       "bestMoment": "The gentle footstep tipping the gleaming rice kalash inward to welcome abundance.",
       "whatToWear": "Stay comfortably dressed in your ceremony attire; tissues are always helpful.",
       "giftOrGreeting": "Offer quiet space for family embraces and warm smiles as the couple arrives."
-    }
+    },
+    "image": "/images/feast-cake-bread-salt.jpg"
   },
   {
     "id": "christian-wedding-vows-rings",
@@ -1808,7 +1838,8 @@
       "bestMoment": "The quiet breath right after both rings slide onto each other’s fingers.",
       "whatToWear": "Polished, modest church-appropriate formalwear.",
       "giftOrGreeting": "Follow the printed order of service for standing cues and shared responses."
-    }
+    },
+    "image": "/images/vows-christian-rings.jpg"
   },
   {
     "id": "unity-candle-ceremony",
@@ -1865,7 +1896,8 @@
       "bestMoment": "Both tapers tilting gently together until one steady central flame catches.",
       "whatToWear": "Standard wedding ceremony attire matching the sanctuary dress code.",
       "giftOrGreeting": "Enjoy the silent moment without flash photography obstructing the candle glow."
-    }
+    },
+    "image": "/images/vows-christian-rings.jpg"
   },
   {
     "id": "veil-and-cord",
@@ -1927,7 +1959,8 @@
       "bestMoment": "Sponsors fastening the shared veil and draping the shimmering infinity cord over both partners.",
       "whatToWear": "Semi-formal resort attire, barong, or light breathable church wear.",
       "giftOrGreeting": "Say \"Mabuhay!\" or \"Congratulations!\" warmly after the Mass concludes."
-    }
+    },
+    "image": "/images/vows-christian-rings.jpg"
   },
   {
     "id": "something-old-new-borrowed-blue",
@@ -1988,7 +2021,8 @@
       "bestMoment": "Hearing the touching story behind the borrowed or heirloom piece during toasts.",
       "whatToWear": "Festive guest attire—avoid wearing a full white bridal-style gown.",
       "giftOrGreeting": "If lending a keepsake, include a short handwritten note wishing love and luck."
-    }
+    },
+    "image": "/images/attire-global-heirlooms.jpg"
   },
   {
     "id": "church-processional-bells",
@@ -2046,7 +2080,8 @@
       "bestMoment": "Stepping outside into bright daylight as bells peal out over the newlyweds.",
       "whatToWear": "Classic formalwear; arrive 15–20 minutes early to be seated smoothly.",
       "giftOrGreeting": "Stand warmly when the doors open and sing softly along during hymns."
-    }
+    },
+    "image": "/images/vows-christian-rings.jpg"
   },
   {
     "id": "christian-reception-cake-toast",
@@ -2108,7 +2143,8 @@
       "bestMoment": "Raising glasses together after the final toast and cheering the first slice of cake.",
       "whatToWear": "Reception-ready attire suitable for dining and evening dancing.",
       "giftOrGreeting": "Wait until a toast finishes before sipping—and keep speeches gracious and brief."
-    }
+    },
+    "image": "/images/feast-cake-bread-salt.jpg"
   },
   {
     "id": "nikah-ceremony",
@@ -2166,7 +2202,8 @@
       "bestMoment": "The calm silence before both partners speak acceptance and every hand lifts in du’a.",
       "whatToWear": "Modest festive attire (covered shoulders/knees; bring a light scarf for mosque entry).",
       "giftOrGreeting": "Wish the couple \"BarakAllahu lakuma!\" or warm congratulations with a smile."
-    }
+    },
+    "image": "/images/nikah-arch-lanterns.jpg"
   },
   {
     "id": "mahr-gift",
@@ -2223,7 +2260,8 @@
       "bestMoment": "Hearing the officiant respectfully confirm the mahr agreement during the contract reading.",
       "whatToWear": "Same modest celebratory attire worn for the nikah.",
       "giftOrGreeting": "Honor the tradition’s spirit—never ask personal questions about monetary value."
-    }
+    },
+    "image": "/images/nikah-arch-lanterns.jpg"
   },
   {
     "id": "dholki-mehndi",
@@ -2281,7 +2319,8 @@
       "bestMoment": "Friendly singing rounds trading playful teasing songs between both families.",
       "whatToWear": "Bright, relaxed traditional wear you can sit comfortably on floor cushions in.",
       "giftOrGreeting": "Clap along wholeheartedly and enjoy the late-night chai and snacks."
-    }
+    },
+    "image": "/images/blessings-haldi-mehendi.jpg"
   },
   {
     "id": "rukhsati-farewell",
@@ -2338,7 +2377,8 @@
       "bestMoment": "The hushed, loving moment the couple walks slowly beneath the wrapped Quran.",
       "whatToWear": "Stay comfortably dressed in wedding formalwear.",
       "giftOrGreeting": "Give immediate family gentle space for hugs rather than crowding with phones."
-    }
+    },
+    "image": "/images/nikah-arch-lanterns.jpg"
   },
   {
     "id": "walima-banquet",
@@ -2396,7 +2436,8 @@
       "bestMoment": "Sharing abundant regional dishes and sweet kheer or baklava across joyful tables.",
       "whatToWear": "Elegant modest evening or daytime formalwear in soft or jewel tones.",
       "giftOrGreeting": "Bring a thoughtful card, homeware, or cash envelope—never alcohol."
-    }
+    },
+    "image": "/images/nikah-arch-lanterns.jpg"
   },
   {
     "id": "aarsi-mushaf",
@@ -2453,7 +2494,8 @@
       "bestMoment": "The shy, radiant grin when both partners finally lock eyes inside the mirror.",
       "whatToWear": "Festive attire matching the nikah or evening reception.",
       "giftOrGreeting": "Keep respectful space beside the open Quran and cheer warmly at the laughter."
-    }
+    },
+    "image": "/images/nikah-arch-lanterns.jpg"
   },
   {
     "id": "tamil-oonjal",
@@ -2514,7 +2556,8 @@
       "bestMoment": "Elders swaying the swing softly while tossing colorful rice balls aside for protection.",
       "whatToWear": "Vibrant silk sarees, kurtas, or neat festive attire; bright hues are loved.",
       "giftOrGreeting": "Accept your return gift bag (thamboolam) with both hands and say \"Vazhthukkal!\""
-    }
+    },
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "kerala-sadya-pudava",
@@ -2575,7 +2618,8 @@
       "bestMoment": "The steaming final pour of rich palada or ada pradhaman payasam across your leaf.",
       "whatToWear": "Ivory-and-gold kasavu, light linen, or breezy festive attire.",
       "giftOrGreeting": "Fold your banana leaf inward toward yourself when full to thank the cooks."
-    }
+    },
+    "image": "/images/feast-cake-bread-salt.jpg"
   },
   {
     "id": "bengali-shubho-drishti",
@@ -2636,7 +2680,8 @@
       "bestMoment": "When the betel leaves part smoothly and the couple sees each other amid soaring conch sounds.",
       "whatToWear": "Warm crimson, gold, ivory, or jewel-toned festive wear.",
       "giftOrGreeting": "Cheer warmly and say \"Shubho Bibaho!\" to congratulate both families."
-    }
+    },
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "maharashtrian-antarpat",
@@ -2697,7 +2742,8 @@
       "bestMoment": "The final chorus of \"Shubh Mangal Savdhan!\" as the veil drops to booming drums.",
       "whatToWear": "Bright traditional silks, festive kurtas, or joyful colors (green bangles loved!).",
       "giftOrGreeting": "Toss your pinch of akshata rice softly upward right as the veil drops."
-    }
+    },
+    "image": "/images/vows-hindu-saptapadi.jpg"
   },
   {
     "id": "punjabi-chooda-kaleere",
@@ -2754,7 +2800,8 @@
       "bestMoment": "Friends bracing playfully as the bride shakes golden kaleere overhead for luck.",
       "whatToWear": "Bright daytime suits, lehengas, or kurtas in festive pinks, yellows, or greens.",
       "giftOrGreeting": "Hug gently around the delicate kaleere drops and laugh warmly with the group."
-    }
+    },
+    "image": "/images/attire-global-heirlooms.jpg"
   },
   {
     "id": "gujarati-ponkvu",
@@ -2811,6 +2858,7 @@
       "bestMoment": "The groom trying earnestly to dodge the mother-in-law’s smiling nose tug.",
       "whatToWear": "Colorful festive attire (patola, bandhani, kurtas, or bright contemporary outfits).",
       "giftOrGreeting": "Cheer warmly at the entrance and congratulate with \"Shubh Vivah!\""
-    }
+    },
+    "image": "/images/blessings-haldi-mehendi.jpg"
   }
 ]
