@@ -49,6 +49,7 @@ const ui = {
   compareRight: 'handfasting',
   practiceTab: 'quiz',
   quizRegion: '',
+  quizLength: 6,
   quizSession: null,
   scenarioIndex: 0,
   scenarioChoice: null,
@@ -1241,51 +1242,113 @@ function renderCompare() {
   });
 }
 
-function startQuiz() {
-  const pool = ui.quizRegion
-    ? bundle.quizzes.filter((q) => q.regionId === ui.quizRegion)
-    : [...bundle.quizzes];
-  // Shuffle
-  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(6, pool.length));
+function startQuiz(customQuestions = null) {
+  let pool = customQuestions;
+  if (!pool) {
+    const filtered = ui.quizRegion
+      ? bundle.quizzes.filter((q) => q.regionId === ui.quizRegion)
+      : [...bundle.quizzes];
+    const targetLen = Math.min(ui.quizLength || 6, filtered.length);
+    pool = [...filtered].sort(() => Math.random() - 0.5).slice(0, targetLen);
+  }
   ui.quizSession = {
-    questions: shuffled,
+    questions: pool,
     index: 0,
     score: 0,
+    answerStreak: 0,
+    bestStreak: 0,
     selected: null,
+    hintShown: false,
+    answers: [],
     finished: false,
-    region: ui.quizRegion || 'All regions',
+    region: customQuestions
+      ? 'Missed review'
+      : ui.quizRegion
+        ? getRegion(ui.quizRegion)?.name || ui.quizRegion
+        : 'All regions',
   };
 }
 
 function renderQuizTab(host) {
   if (!ui.quizSession) {
+    const available = ui.quizRegion
+      ? bundle.quizzes.filter((q) => q.regionId === ui.quizRegion).length
+      : bundle.quizzes.length;
+    const lengths = [5, 8, 12].filter((n) => n <= available);
+    if (!lengths.length && available > 0) lengths.push(available);
+    if (!lengths.includes(ui.quizLength)) {
+      ui.quizLength = lengths[0] || available;
+    }
+
     host.innerHTML = `
-      <section class="quiz-card">
-        <h2 style="margin-top:0">Test your cultural knowledge</h2>
-        <p style="color:var(--ink-muted)">
-          Answer up to 6 quick multiple-choice questions with short explanations after every choice.
-        </p>
-        <div class="picker-group" style="max-width:320px; margin:1.25rem 0;">
-          <label for="quiz-region">Focus region</label>
-          <select id="quiz-region">
-            <option value="">All regions (mixed)</option>
-            ${bundle.regions
-              .map(
-                (r) =>
-                  `<option value="${esc(r.id)}" ${ui.quizRegion === r.id ? 'selected' : ''}>${esc(r.name)}</option>`,
-              )
-              .join('')}
-          </select>
+      <section class="quiz-card quiz-setup-card">
+        <div class="quiz-setup-top">
+          <div>
+            <p class="eyebrow">Interactive Wedding Quiz</p>
+            <h2 style="margin:0.15rem 0 0.45rem; font-size:1.55rem;">Test your cultural knowledge</h2>
+            <p style="color:var(--ink-muted); margin:0;">
+              Pick a region and round length. Every question includes an optional hint, instant feedback, and a full review at the end.
+            </p>
+          </div>
+          <div class="quiz-mini-stats">
+            <div><strong>${bundle.quizzes.length}</strong><span>Questions</span></div>
+            <div><strong>${bestQuizPct()}%</strong><span>Best score</span></div>
+            <div><strong>${state.quizHistory.length}</strong><span>Rounds</span></div>
+          </div>
         </div>
-        <button class="btn btn-primary" type="button" id="start-quiz-btn">Start quiz</button>
+
+        <div class="quiz-setup-controls">
+          <div class="picker-group">
+            <label for="quiz-region">Focus region</label>
+            <select id="quiz-region">
+              <option value="">All regions (${bundle.quizzes.length} questions)</option>
+              ${bundle.regions
+                .map((r) => {
+                  const cnt = bundle.quizzes.filter((q) => q.regionId === r.id).length;
+                  return `<option value="${esc(r.id)}" ${ui.quizRegion === r.id ? 'selected' : ''}>${esc(r.name)} (${cnt})</option>`;
+                })
+                .join('')}
+            </select>
+          </div>
+
+          <div class="picker-group">
+            <label>Round length</label>
+            <div class="chip-row" role="group" aria-label="Quiz round length">
+              ${lengths
+                .map(
+                  (n) =>
+                    `<button type="button" class="chip ${ui.quizLength === n ? 'active' : ''}" data-qlen="${n}">${n} questions</button>`,
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="margin-top:1.35rem;">
+          <button class="btn btn-primary" type="button" id="start-quiz-btn">${icon('spark')} Start quiz</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="jump-scenarios">Try guest scenarios instead</button>
+        </div>
+        <p class="quiz-kbd-note">Tip: Press <strong>1–4</strong> to pick an answer and <strong>Enter</strong> for the next question.</p>
       </section>
     `;
+
     document.getElementById('quiz-region').addEventListener('change', (e) => {
       ui.quizRegion = e.target.value;
+      renderQuizTab(host);
+    });
+    host.querySelectorAll('[data-qlen]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.quizLength = Number(btn.dataset.qlen);
+        renderQuizTab(host);
+      });
     });
     document.getElementById('start-quiz-btn').addEventListener('click', () => {
       startQuiz();
       renderQuizTab(host);
+    });
+    document.getElementById('jump-scenarios').addEventListener('click', () => {
+      ui.practiceTab = 'scenarios';
+      renderPractice();
     });
     return;
   }
@@ -1293,19 +1356,72 @@ function renderQuizTab(host) {
   const sess = ui.quizSession;
   if (sess.finished) {
     const pct = Math.round((sess.score / sess.questions.length) * 100);
+    const missed = sess.answers.filter((a) => !a.isCorrect).map((a) => a.question);
+    const title =
+      pct === 100
+        ? 'Perfect score!'
+        : pct >= 80
+          ? 'Wonderful cultural fluency!'
+          : pct >= 50
+            ? 'Lovely progress!'
+            : 'Great warm-up!';
+
     host.innerHTML = `
       <section class="quiz-card">
-        <p class="eyebrow">Quiz Complete</p>
-        <h2 style="font-size:2rem; margin:0.2rem 0 0.5rem;">${sess.score} / ${sess.questions.length} (${pct}%)</h2>
-        <p style="color:var(--ink-muted); margin-bottom:1.3rem;">
-          ${pct >= 80 ? 'Wonderful cultural fluency!' : 'Great warm-up—explore the library or try a scenario next.'}
-        </p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" type="button" id="retry-quiz">Play another round</button>
-          <button class="btn btn-secondary" type="button" id="switch-scenario">Try guest scenarios</button>
+        <div class="quiz-result-hero">
+          <div class="score-ring" style="--pct:${pct}" role="img" aria-label="${pct}% score">
+            <div class="score-ring-inner">
+              <strong>${pct}%</strong>
+              <span>${sess.score}/${sess.questions.length}</span>
+            </div>
+          </div>
+          <div>
+            <p class="eyebrow">Quiz Complete · ${esc(sess.region)}</p>
+            <h2 style="font-size:1.85rem; margin:0.15rem 0 0.45rem;">${esc(title)}</h2>
+            <p style="color:var(--ink-muted); margin:0 0 1rem;">
+              Best streak this round: <strong>${sess.bestStreak}</strong> in a row.
+              ${missed.length ? `Review the ${missed.length} missed ${missed.length === 1 ? 'question' : 'questions'} below or retry them immediately.` : 'You answered every single custom right!'}
+            </p>
+            <div class="hero-actions">
+              ${missed.length ? `<button class="btn btn-primary" type="button" id="retry-missed">Retry missed (${missed.length})</button>` : ''}
+              <button class="btn ${missed.length ? 'btn-secondary' : 'btn-primary'}" type="button" id="retry-quiz">Play another round</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="switch-scenario">Guest scenarios</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-review">
+          <h3>Round Review</h3>
+          <div class="quiz-review-list">
+            ${sess.answers
+              .map(
+                (entry, idx) => `
+              <article class="quiz-review-item ${entry.isCorrect ? 'is-ok' : 'is-miss'}">
+                <div class="quiz-review-head">
+                  <span class="tag ${entry.isCorrect ? 'learned' : 'accent'}">${entry.isCorrect ? 'Correct' : 'Missed'}</span>
+                  <span style="font-size:0.8rem; color:var(--ink-muted);">Q${idx + 1}</span>
+                </div>
+                <p class="quiz-review-q">${esc(entry.question.question)}</p>
+                <p class="quiz-review-a">
+                  ${
+                    entry.isCorrect
+                      ? `<strong>Answer:</strong> ${esc(entry.question.options[entry.question.answerIndex])}`
+                      : `<strong>Your pick:</strong> ${esc(entry.question.options[entry.selected])} · <strong>Correct:</strong> ${esc(entry.question.options[entry.question.answerIndex])}`
+                  }
+                </p>
+                <a class="link-more" style="font-size:0.82rem" href="#/traditions/${encodeURIComponent(entry.question.traditionId)}">Open lesson →</a>
+              </article>
+            `,
+              )
+              .join('')}
+          </div>
         </div>
       </section>
     `;
+    document.getElementById('retry-missed')?.addEventListener('click', () => {
+      startQuiz(missed);
+      renderQuizTab(host);
+    });
     document.getElementById('retry-quiz').addEventListener('click', () => {
       ui.quizSession = null;
       renderQuizTab(host);
@@ -1318,27 +1434,61 @@ function renderQuizTab(host) {
   }
 
   const q = sess.questions[sess.index];
-  const progressPct = Math.round((sess.index / sess.questions.length) * 100);
+  const tradition = getTradition(q.traditionId);
+  const region = getRegion(q.regionId);
+  const progressPct = Math.round(((sess.index + (sess.selected !== null ? 1 : 0)) / sess.questions.length) * 100);
   const answered = sess.selected !== null;
+  const letters = ['A', 'B', 'C', 'D'];
 
   host.innerHTML = `
     <section class="quiz-card">
       <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
-      <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--ink-muted); margin-bottom:0.65rem;">
-        <span>Question ${sess.index + 1} of ${sess.questions.length}</span>
-        <span>${esc(getRegion(q.regionId).shortName)}</span>
+      <div class="quiz-hud">
+        <div class="tradition-card-meta">
+          <span class="tag accent" style="--accent:${esc(region?.accent || 'var(--primary)')}">${esc(region?.shortName || 'Global')}</span>
+          <span class="tag">Q${sess.index + 1} / ${sess.questions.length}</span>
+          <span class="tag learned">Score ${sess.score}</span>
+          ${sess.answerStreak >= 2 ? `<span class="tag saved">${sess.answerStreak} streak</span>` : ''}
+        </div>
+        <button type="button" class="link-more btn-link" id="exit-quiz" style="font-size:0.82rem">Change setup</button>
       </div>
-      <h2 style="margin:0; font-size:1.3rem;">${esc(q.question)}</h2>
+
+      ${
+        tradition?.image
+          ? `<div class="quiz-media"><img src="${esc(tradition.image)}" alt="" /></div>`
+          : ''
+      }
+
+      <h2 style="margin:0.15rem 0 0; font-size:1.32rem;">${esc(q.question)}</h2>
+
+      ${
+        !answered && tradition
+          ? `
+        <div class="quiz-hint-wrap">
+          ${
+            sess.hintShown
+              ? `<div class="quiz-hint-box"><strong>Hint:</strong> Origin — ${esc(tradition.origin)} · Literal meaning: <em>"${esc(tradition.literalMeaning)}"</em>.</div>`
+              : `<button type="button" class="btn btn-secondary btn-sm" id="show-hint-btn">Need a hint?</button>`
+          }
+        </div>
+      `
+          : ''
+      }
 
       <div class="option-list">
         ${q.options
           .map((opt, idx) => {
-            let cls = 'option-btn';
+            let cls = 'option-btn option-lettered';
             if (answered) {
               if (idx === q.answerIndex) cls += ' correct';
               else if (idx === sess.selected) cls += ' wrong';
             }
-            return `<button type="button" class="${cls}" data-opt="${idx}" ${answered ? 'disabled' : ''}>${esc(opt)}</button>`;
+            return `
+              <button type="button" class="${cls}" data-opt="${idx}" ${answered ? 'disabled' : ''}>
+                <span class="option-key" aria-hidden="true">${letters[idx] || idx + 1}</span>
+                <span>${esc(opt)}</span>
+              </button>
+            `;
           })
           .join('')}
       </div>
@@ -1346,13 +1496,13 @@ function renderQuizTab(host) {
       ${
         answered
           ? `
-        <div class="feedback-box ${sess.selected === q.answerIndex ? 'ok' : 'warn'}">
+        <div class="feedback-box ${sess.selected === q.answerIndex ? 'ok' : 'warn'}" role="status" aria-live="polite">
           <strong>${sess.selected === q.answerIndex ? 'Spot on!' : 'Good to know:'}</strong>
           ${esc(q.explanation)}
         </div>
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" id="next-question">
-            ${sess.index + 1 < sess.questions.length ? 'Next question' : 'See results'}
+            ${sess.index + 1 < sess.questions.length ? 'Next question →' : 'See results'}
           </button>
           <a class="btn btn-secondary btn-sm" href="#/traditions/${encodeURIComponent(q.traditionId)}">Review custom</a>
         </div>
@@ -1362,11 +1512,29 @@ function renderQuizTab(host) {
     </section>
   `;
 
+  document.getElementById('exit-quiz')?.addEventListener('click', () => {
+    ui.quizSession = null;
+    renderQuizTab(host);
+  });
+
+  document.getElementById('show-hint-btn')?.addEventListener('click', () => {
+    sess.hintShown = true;
+    renderQuizTab(host);
+  });
+
   host.querySelectorAll('[data-opt]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.opt);
+      const isCorrect = idx === q.answerIndex;
       sess.selected = idx;
-      if (idx === q.answerIndex) sess.score += 1;
+      if (isCorrect) {
+        sess.score += 1;
+        sess.answerStreak += 1;
+        if (sess.answerStreak > sess.bestStreak) sess.bestStreak = sess.answerStreak;
+      } else {
+        sess.answerStreak = 0;
+      }
+      sess.answers.push({ question: q, selected: idx, isCorrect });
       renderQuizTab(host);
     });
   });
@@ -1375,6 +1543,7 @@ function renderQuizTab(host) {
     if (sess.index + 1 < sess.questions.length) {
       sess.index += 1;
       sess.selected = null;
+      sess.hintShown = false;
     } else {
       sess.finished = true;
       state.quizHistory.unshift({
@@ -2895,6 +3064,33 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     openSearchModal('');
     return;
+  }
+
+  // Interactive Quiz keyboard shortcuts (1-4 to pick, Enter to advance)
+  if (
+    searchModalEl?.hidden &&
+    !isTypingField &&
+    (location.hash === '#/quiz' || location.hash === '#/practice') &&
+    ui.practiceTab === 'quiz' &&
+    ui.quizSession &&
+    !ui.quizSession.finished
+  ) {
+    if (ui.quizSession.selected === null && ['1', '2', '3', '4'].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      const optBtn = appEl.querySelector(`[data-opt="${idx}"]`);
+      if (optBtn) {
+        e.preventDefault();
+        optBtn.click();
+        return;
+      }
+    } else if (ui.quizSession.selected !== null && e.key === 'Enter') {
+      const nextBtn = document.getElementById('next-question');
+      if (nextBtn) {
+        e.preventDefault();
+        nextBtn.click();
+        return;
+      }
+    }
   }
 
   if (!searchModalEl || searchModalEl.hidden) return;
