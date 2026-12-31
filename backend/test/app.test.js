@@ -45,6 +45,7 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(bundle.traditions.length, 48);
     assert.equal(bundle.ceremonyGuides.length, 6);
     assert.ok(bundle.traditions.every((t) => typeof t.image === 'string' && t.image.startsWith('/images/')));
+    assert.ok(bundle.categories.every((c) => typeof c.image === 'string' && c.image.startsWith('/images/')));
     assert.equal(bundle.regions.reduce((sum, r) => sum + r.count, 0), 48);
     assert.equal(bundle.stages.reduce((sum, s) => sum + s.count, 0), 48);
     assert.equal(bundle.categories.reduce((sum, c) => sum + c.count, 0), 48);
@@ -141,17 +142,19 @@ test('quizzes and scenarios endpoints return valid educational content', async (
     }
 
     const guidesRes = await fetch(`${ctx.baseUrl}/api/guides`);
-    const guidesBody = await guidesRes.json();
     assert.equal(guidesRes.status, 200);
+    const guidesBody = await guidesRes.json();
     assert.equal(guidesBody.count, 6);
+    assert.ok(guidesBody.guides.every((g) => Array.isArray(g.steps) && g.steps.length >= 5));
 
-    const hinduGuide = await fetch(`${ctx.baseUrl}/api/guides/hindu-ceremony-guide`);
-    assert.equal(hinduGuide.status, 200);
-    const hg = await hinduGuide.json();
-    assert.equal(hg.steps.length, 7);
+    const guideDetailRes = await fetch(`${ctx.baseUrl}/api/guides/hindu-ceremony-guide`);
+    assert.equal(guideDetailRes.status, 200);
+    const guideDetail = await guideDetailRes.json();
+    assert.equal(guideDetail.id, 'hindu-ceremony-guide');
+    assert.equal(guideDetail.steps.length, 7);
 
-    const missGuide = await fetch(`${ctx.baseUrl}/api/guides/missing`);
-    assert.equal(missGuide.status, 404);
+    const guideMissRes = await fetch(`${ctx.baseUrl}/api/guides/does-not-exist`);
+    assert.equal(guideMissRes.status, 404);
   } finally {
     await ctx.close();
   }
@@ -215,6 +218,10 @@ test('static hosting serves shell, no-cache sw.js, real 404s, and blocks travers
     const sw = await fetch(`${ctx.baseUrl}/sw.js`);
     assert.equal(sw.status, 200);
     assert.equal(sw.headers.get('cache-control'), 'no-cache');
+
+    const imgRes = await fetch(`${ctx.baseUrl}/images/vows-hindu-saptapadi.jpg`);
+    assert.equal(imgRes.status, 200);
+    assert.equal(imgRes.headers.get('content-type'), 'image/jpeg');
 
     const missAsset = await fetch(`${ctx.baseUrl}/does-not-exist.js`);
     assert.equal(missAsset.status, 404);
