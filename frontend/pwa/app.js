@@ -43,6 +43,7 @@ const ui = {
   libraryRegion: '',
   libraryStage: '',
   libraryCategory: '',
+  librarySavedOnly: false,
   libraryView: 'grid',
   compareLeft: 'saptapadi',
   compareRight: 'handfasting',
@@ -287,6 +288,32 @@ function renderError(message) {
   document.getElementById('retry-load')?.addEventListener('click', () => bootstrap());
 }
 
+function toggleBookmark(id) {
+  const already = state.bookmarkedIds.includes(id);
+  if (already) {
+    state.bookmarkedIds = state.bookmarkedIds.filter((x) => x !== id);
+    showToast('Removed from bookmarks.');
+  } else {
+    state.bookmarkedIds = [...state.bookmarkedIds, id];
+    showToast('Saved to your bookmarks.');
+  }
+  saveState();
+  return !already;
+}
+
+function renderBookmarkBtn(id, { className = 'bookmark-fab', showLabel = false } = {}) {
+  const saved = state.bookmarkedIds.includes(id);
+  const label = saved ? 'Saved' : 'Save';
+  return `<button
+    type="button"
+    class="${className} ${saved ? 'is-saved' : ''}"
+    data-bookmark-toggle="${esc(id)}"
+    aria-pressed="${saved}"
+    aria-label="${saved ? 'Remove bookmark' : 'Save to bookmarks'}"
+    title="${saved ? 'Remove from saved favourites' : 'Bookmark this tradition'}"
+  >${icon('bookmark')}${showLabel ? `<span>${label}</span>` : ''}</button>`;
+}
+
 function renderHome() {
   setActiveNav('home');
   const daily = pickDailyTradition();
@@ -348,7 +375,10 @@ function renderHome() {
       </div>
       <div class="home-feature-cta">
         <a class="btn btn-primary btn-sm" href="#/traditions/${encodeURIComponent(daily.id)}">Read lesson →</a>
-        <button class="btn btn-secondary btn-sm" type="button" data-compare-daily="${esc(daily.id)}">Compare</button>
+        <div class="home-feature-subcta">
+          ${renderBookmarkBtn(daily.id, { className: 'btn btn-secondary btn-sm bookmark-inline-btn', showLabel: true })}
+          <button class="btn btn-secondary btn-sm" type="button" data-compare-daily="${esc(daily.id)}">Compare</button>
+        </div>
       </div>
     </article>
 
@@ -467,6 +497,15 @@ function renderHome() {
     });
   });
 
+  appEl.querySelectorAll('[data-bookmark-toggle]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleBookmark(btn.dataset.bookmarkToggle);
+      renderHome();
+    });
+  });
+
   appEl.querySelector('[data-compare-daily]')?.addEventListener('click', (e) => {
     const id = e.currentTarget.dataset.compareDaily;
     ui.compareLeft = id;
@@ -481,6 +520,7 @@ function getFilteredTraditions() {
     if (ui.libraryRegion && t.regionId !== ui.libraryRegion) return false;
     if (ui.libraryStage && t.stageId !== ui.libraryStage) return false;
     if (ui.libraryCategory && t.categoryId !== ui.libraryCategory) return false;
+    if (ui.librarySavedOnly && !state.bookmarkedIds.includes(t.id)) return false;
     if (!q) return true;
     const text = [
       t.title,
@@ -509,9 +549,9 @@ function renderLibraryResults() {
   if (list.length === 0) {
     host.innerHTML = `
       <div class="empty-state">
-        <h3>No matching traditions</h3>
-        <p>Try clearing a filter or searching for another symbol like "fire", "tea", or "ribbon".</p>
-        <button class="btn btn-secondary btn-sm" type="button" id="clear-filters">Reset filters</button>
+        <h3>${ui.librarySavedOnly ? 'No saved favourites yet' : 'No matching traditions'}</h3>
+        <p>${ui.librarySavedOnly ? 'Tap the bookmark icon on any wedding tradition card to keep your favourites right here.' : 'Try clearing a filter or searching for another symbol like "fire", "tea", or "ribbon".'}</p>
+        <button class="btn btn-secondary btn-sm" type="button" id="clear-filters">${ui.librarySavedOnly ? 'Show all traditions' : 'Reset filters'}</button>
       </div>
     `;
     document.getElementById('clear-filters')?.addEventListener('click', () => {
@@ -519,6 +559,7 @@ function renderLibraryResults() {
       ui.libraryRegion = '';
       ui.libraryStage = '';
       ui.libraryCategory = '';
+      ui.librarySavedOnly = false;
       renderLibrary();
     });
     return;
@@ -534,23 +575,35 @@ function renderLibraryResults() {
             const learned = state.learnedIds.includes(t.id);
             const saved = state.bookmarkedIds.includes(t.id);
             return `
-              <a class="index-row" href="#/traditions/${encodeURIComponent(t.id)}" style="--accent: ${esc(region.accent)}">
-                <div>
-                  <strong>${esc(t.title)}</strong>
-                  <div class="origin">${esc(t.origin)}</div>
-                </div>
-                <div class="idx-region">${esc(region.shortName)}</div>
-                <div class="idx-stage">${esc(stage.shortName)}</div>
-                <div class="tradition-card-meta">
-                  ${learned ? '<span class="tag learned">Learned</span>' : ''}
-                  ${saved ? '<span class="tag saved">Saved</span>' : ''}
-                </div>
-              </a>
+              <div class="index-row index-row-actions" style="--accent: ${esc(region.accent)}">
+                <a class="index-row-link" href="#/traditions/${encodeURIComponent(t.id)}">
+                  <div>
+                    <strong>${esc(t.title)}</strong>
+                    <div class="origin">${esc(t.origin)}</div>
+                  </div>
+                  <div class="idx-region">${esc(region.shortName)}</div>
+                  <div class="idx-stage">${esc(stage.shortName)}</div>
+                  <div class="tradition-card-meta">
+                    ${learned ? '<span class="tag learned">Learned</span>' : ''}
+                    ${saved ? '<span class="tag saved">Saved</span>' : ''}
+                  </div>
+                </a>
+                ${renderBookmarkBtn(t.id, { className: 'bookmark-icon-btn' })}
+              </div>
             `;
           })
           .join('')}
       </div>
     `;
+    host.querySelectorAll('[data-bookmark-toggle]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleBookmark(btn.dataset.bookmarkToggle);
+        updateSavedChipCount();
+        renderLibraryResults();
+      });
+    });
     return;
   }
 
@@ -564,28 +617,47 @@ function renderLibraryResults() {
           const learned = state.learnedIds.includes(t.id);
           const saved = state.bookmarkedIds.includes(t.id);
           return `
-            <a class="card card-interactive tradition-card media-card" href="#/traditions/${encodeURIComponent(t.id)}" style="--accent: ${esc(region.accent)}">
-              ${t.image ? `<div class="card-media"><img src="${esc(t.image)}" alt="${esc(t.title)}" loading="lazy" /></div>` : ''}
-              <div class="media-card-body">
-                <div class="tradition-card-meta">
-                  <span class="tag accent">${esc(region.shortName)}</span>
-                  ${category ? `<span class="tag">${esc(category.shortName)}</span>` : `<span class="tag">${esc(stage.shortName)}</span>`}
+            <article class="card card-interactive tradition-card media-card bookmarkable-card" style="--accent: ${esc(region.accent)}">
+              ${renderBookmarkBtn(t.id, { className: 'bookmark-fab' })}
+              <a class="card-hit" href="#/traditions/${encodeURIComponent(t.id)}">
+                ${t.image ? `<div class="card-media"><img src="${esc(t.image)}" alt="${esc(t.title)}" loading="lazy" /></div>` : ''}
+                <div class="media-card-body">
+                  <div class="tradition-card-meta">
+                    <span class="tag accent">${esc(region.shortName)}</span>
+                    ${category ? `<span class="tag">${esc(category.shortName)}</span>` : `<span class="tag">${esc(stage.shortName)}</span>`}
+                  </div>
+                  <h3>${esc(t.title)}</h3>
+                  <p class="origin">${esc(t.origin)}</p>
+                  <p class="desc">${esc(t.summary)}</p>
+                  <div class="tradition-card-meta">
+                    ${learned ? '<span class="tag learned">Learned</span>' : ''}
+                    ${saved ? '<span class="tag saved">Saved</span>' : ''}
+                    ${state.notes[t.id]?.trim() ? '<span class="tag">Note</span>' : ''}
+                  </div>
                 </div>
-                <h3>${esc(t.title)}</h3>
-                <p class="origin">${esc(t.origin)}</p>
-                <p class="desc">${esc(t.summary)}</p>
-                <div class="tradition-card-meta">
-                  ${learned ? '<span class="tag learned">Learned</span>' : ''}
-                  ${saved ? '<span class="tag saved">Saved</span>' : ''}
-                  ${state.notes[t.id]?.trim() ? '<span class="tag">Note</span>' : ''}
-                </div>
-              </div>
-            </a>
+              </a>
+            </article>
           `;
         })
         .join('')}
     </div>
   `;
+  host.querySelectorAll('[data-bookmark-toggle]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleBookmark(btn.dataset.bookmarkToggle);
+      updateSavedChipCount();
+      renderLibraryResults();
+    });
+  });
+}
+
+function updateSavedChipCount() {
+  const chip = document.getElementById('saved-only-chip');
+  if (chip) {
+    chip.innerHTML = `${icon('bookmark')} Saved (${state.bookmarkedIds.length})`;
+  }
 }
 
 function renderAbout() {
@@ -727,6 +799,9 @@ function renderLibrary() {
       </div>
 
       <div class="chip-row">
+        <button class="chip chip-saved ${ui.librarySavedOnly ? 'active' : ''}" type="button" id="saved-only-chip" aria-pressed="${ui.librarySavedOnly}">
+          ${icon('bookmark')} Saved (${state.bookmarkedIds.length})
+        </button>
         <button class="chip ${ui.libraryStage === '' ? 'active' : ''}" type="button" data-stage="">All stages</button>
         ${bundle.stages
           .map(
@@ -760,6 +835,13 @@ function renderLibrary() {
 
   document.getElementById('library-region').addEventListener('change', (e) => {
     ui.libraryRegion = e.target.value;
+    renderLibraryResults();
+  });
+
+  document.getElementById('saved-only-chip')?.addEventListener('click', (e) => {
+    ui.librarySavedOnly = !ui.librarySavedOnly;
+    e.currentTarget.classList.toggle('active', ui.librarySavedOnly);
+    e.currentTarget.setAttribute('aria-pressed', String(ui.librarySavedOnly));
     renderLibraryResults();
   });
 
@@ -839,8 +921,8 @@ function renderDetail(id) {
         <button class="btn ${learned ? 'btn-sage' : 'btn-primary'}" type="button" id="toggle-learned">
           ${icon('check')} ${learned ? 'Marked as learned' : 'Mark as learned'}
         </button>
-        <button class="btn btn-secondary" type="button" id="toggle-saved">
-          ${icon('bookmark')} ${saved ? 'Saved in notebook' : 'Bookmark'}
+        <button class="btn ${saved ? 'btn-gold' : 'btn-secondary'} bookmark-inline-btn ${saved ? 'is-saved' : ''}" type="button" id="toggle-saved" aria-pressed="${saved}">
+          ${icon('bookmark')} ${saved ? 'Saved in bookmarks' : 'Bookmark'}
         </button>
         <button class="btn btn-secondary" type="button" id="compare-this">
           ${icon('compare')} Compare with another
@@ -1008,14 +1090,7 @@ function renderDetail(id) {
   });
 
   document.getElementById('toggle-saved').addEventListener('click', () => {
-    if (state.bookmarkedIds.includes(t.id)) {
-      state.bookmarkedIds = state.bookmarkedIds.filter((x) => x !== t.id);
-      showToast('Removed bookmark.');
-    } else {
-      state.bookmarkedIds = [...state.bookmarkedIds, t.id];
-      showToast('Saved to your Notebook.');
-    }
-    saveState();
+    toggleBookmark(t.id);
     renderDetail(t.id);
   });
 
@@ -2179,21 +2254,27 @@ function renderNotebook() {
 
     <div class="grid-2">
       <section class="panel">
-        <h2>Bookmarked Customs (${savedItems.length})</h2>
+        <div class="panel-head-row">
+          <h2>Bookmarked Customs (${savedItems.length})</h2>
+          <button type="button" class="link-more btn-link" id="view-saved-in-cat">Filter in Categories →</button>
+        </div>
         ${
           savedItems.length
             ? `<div class="index-list">
                 ${savedItems
                   .map(
                     (t) =>
-                      `<a class="index-row" style="grid-template-columns:1fr auto; --accent:${esc(getRegion(t.regionId).accent)}" href="#/traditions/${encodeURIComponent(t.id)}">
-                        <div><strong>${esc(t.title)}</strong><div class="origin">${esc(t.origin)}</div></div>
-                        <span class="tag accent">${esc(getRegion(t.regionId).shortName)}</span>
-                      </a>`,
+                      `<div class="index-row index-row-actions" style="--accent:${esc(getRegion(t.regionId).accent)}">
+                        <a class="index-row-link" style="grid-template-columns:1fr auto;" href="#/traditions/${encodeURIComponent(t.id)}">
+                          <div><strong>${esc(t.title)}</strong><div class="origin">${esc(t.origin)}</div></div>
+                          <span class="tag accent">${esc(getRegion(t.regionId).shortName)}</span>
+                        </a>
+                        ${renderBookmarkBtn(t.id, { className: 'bookmark-icon-btn' })}
+                      </div>`,
                   )
                   .join('')}
               </div>`
-            : '<p style="color:var(--ink-muted); margin:0;">No bookmarks yet. Open any tradition lesson to save it here.</p>'
+            : '<p style="color:var(--ink-muted); margin:0;">No bookmarks yet. Tap the bookmark icon on any tradition card or lesson to save your favourites here.</p>'
         }
       </section>
 
@@ -2256,6 +2337,24 @@ function renderNotebook() {
       </section>
     </div>
   `;
+
+  document.getElementById('view-saved-in-cat')?.addEventListener('click', () => {
+    ui.librarySavedOnly = true;
+    ui.libraryRegion = '';
+    ui.libraryStage = '';
+    ui.libraryCategory = '';
+    ui.libraryQ = '';
+    location.hash = '#/categories';
+  });
+
+  appEl.querySelectorAll('[data-bookmark-toggle]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleBookmark(btn.dataset.bookmarkToggle);
+      renderNotebook();
+    });
+  });
 
   document.getElementById('dismiss-welcome')?.addEventListener('click', () => {
     ui.welcomeBanner = null;
