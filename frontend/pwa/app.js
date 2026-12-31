@@ -10,6 +10,26 @@ const toastEl = document.getElementById('toast');
 const offlineChip = document.getElementById('offline-chip');
 const themeToggleBtn = document.getElementById('theme-toggle');
 const headerLogoutBtn = document.getElementById('header-logout');
+const headerSearchBtn = document.getElementById('header-search');
+const searchModalEl = document.getElementById('search-modal');
+const searchInputEl = document.getElementById('global-search-input');
+const searchClearBtn = document.getElementById('global-search-clear');
+const searchCloseBtn = document.getElementById('search-modal-close');
+const searchResultsEl = document.getElementById('global-search-results');
+const searchViewAllBtn = document.getElementById('search-view-all');
+
+const POPULAR_SEARCHES = [
+  'Saptapadi',
+  'Nikah',
+  'Tea Ceremony',
+  'Rings',
+  'Henna',
+  'Kerala',
+  'Baraat',
+  'Kente',
+];
+let searchActiveIndex = -1;
+let lastFocusedBeforeSearch = null;
 
 let bundle = null;
 let state = loadState();
@@ -290,6 +310,24 @@ function renderHome() {
       <p class="home-hero-sub">
         A calm guide to ${totalCount} rituals, symbols, and guest etiquette tips across ${bundle.counts.regions} regions of the world.
       </p>
+      <form class="home-search-form" id="home-search-form" role="search">
+        <div class="home-search-wrap">
+          ${icon('search')}
+          <input
+            id="home-search-input"
+            class="home-search-input"
+            type="search"
+            placeholder="Find a wedding custom (e.g. Haldi, Nikah, Vows, Sadya)…"
+            aria-label="Search wedding customs"
+          />
+          <button class="btn btn-primary btn-sm" type="submit">Search</button>
+        </div>
+        <div class="home-search-tags" aria-label="Popular searches">
+          ${POPULAR_SEARCHES.slice(0, 6)
+            .map((term) => `<button type="button" class="chip chip-sm" data-quick-term="${esc(term)}">${esc(term)}</button>`)
+            .join('')}
+        </div>
+      </form>
       <div class="home-hero-actions">
         <a class="btn btn-primary" href="#/library">${icon('book')} Explore traditions</a>
         <a class="btn btn-secondary" href="#/practice">${icon('spark')} Try a quick quiz</a>
@@ -410,6 +448,22 @@ function renderHome() {
       ui.libraryCategory = '';
       ui.libraryQ = '';
       location.hash = '#/categories';
+    });
+  });
+
+  appEl.querySelector('#home-search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const query = appEl.querySelector('#home-search-input')?.value.trim() || '';
+    ui.libraryQ = query;
+    ui.libraryRegion = '';
+    ui.libraryStage = '';
+    ui.libraryCategory = '';
+    location.hash = '#/categories';
+  });
+
+  appEl.querySelectorAll('[data-quick-term]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openSearchModal(btn.dataset.quickTerm);
     });
   });
 
@@ -2455,6 +2509,319 @@ async function bootstrap() {
     renderError(`Unable to load wedding customs data (${err.message}).`);
   }
 }
+
+function searchCatalog(query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q || !bundle) return { traditions: [], guides: [], categories: [] };
+
+  const traditions = bundle.traditions.filter((t) => {
+    const region = getRegion(t.regionId);
+    const category = getCategory(t.categoryId);
+    const stage = getStage(t.stageId);
+    const haystack = [
+      t.title,
+      t.origin,
+      t.pronunciation,
+      t.literalMeaning,
+      t.summary,
+      t.meaning,
+      t.historicalOrigin || '',
+      t.attireAndSetting || '',
+      region?.name || '',
+      category?.name || '',
+      stage?.name || '',
+      ...(t.traditionalElements || []),
+      ...t.symbols.map((s) => `${s.item} ${s.meaning}`),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(q);
+  });
+
+  const guides = (bundle.ceremonyGuides || []).filter((g) => {
+    const text = [
+      g.title,
+      g.subtitle,
+      g.intro,
+      ...g.steps.map((s) => `${s.title} ${s.phase} ${s.whatHappens}`),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return text.includes(q);
+  });
+
+  const categories = (bundle.categories || []).filter((c) => {
+    const text = `${c.name} ${c.description} ${c.examples}`.toLowerCase();
+    return text.includes(q);
+  });
+
+  return { traditions, guides, categories };
+}
+
+function renderGlobalSearchResults() {
+  if (!searchResultsEl || !searchInputEl) return;
+  const query = searchInputEl.value.trim();
+  if (searchClearBtn) searchClearBtn.hidden = !query;
+  searchActiveIndex = -1;
+
+  if (!bundle) {
+    searchResultsEl.innerHTML = '<div class="search-empty"><p>Loading wedding customs…</p></div>';
+    return;
+  }
+
+  if (!query) {
+    const suggested = bundle.traditions.slice(0, 4);
+    searchResultsEl.innerHTML = `
+      <div class="search-section">
+        <p class="search-section-label">Popular Searches</p>
+        <div class="chip-row">
+          ${POPULAR_SEARCHES.map((term) => `<button type="button" class="chip" data-modal-term="${esc(term)}">${esc(term)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="search-section">
+        <p class="search-section-label">Featured Customs</p>
+        <div class="search-result-list">
+          ${suggested
+            .map((t) => {
+              const region = getRegion(t.regionId);
+              return `
+                <a class="search-result-item" href="#/traditions/${encodeURIComponent(t.id)}" data-search-item>
+                  ${t.image ? `<img class="search-thumb" src="${esc(t.image)}" alt="" />` : '<span class="search-thumb search-thumb-ph"></span>'}
+                  <div class="search-result-copy">
+                    <strong>${esc(t.title)}</strong>
+                    <span>${esc(t.origin)} · ${esc(region?.shortName || '')}</span>
+                  </div>
+                  <span class="tag accent" style="--accent:${esc(region?.accent || 'var(--primary)')}">Custom</span>
+                </a>
+              `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+    searchResultsEl.querySelectorAll('[data-modal-term]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        searchInputEl.value = btn.dataset.modalTerm;
+        renderGlobalSearchResults();
+        searchInputEl.focus();
+      });
+    });
+    return;
+  }
+
+  const { traditions, guides, categories } = searchCatalog(query);
+  const total = traditions.length + guides.length + categories.length;
+
+  if (total === 0) {
+    searchResultsEl.innerHTML = `
+      <div class="search-empty">
+        <h3>No matches for "${esc(query)}"</h3>
+        <p>Try searching by custom name, culture, country, or symbol like "fire", "tea", "henna", or "rings".</p>
+        <div class="chip-row" style="justify-content:center; margin-top:0.75rem">
+          ${POPULAR_SEARCHES.slice(0, 4).map((term) => `<button type="button" class="chip" data-modal-term="${esc(term)}">${esc(term)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+    searchResultsEl.querySelectorAll('[data-modal-term]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        searchInputEl.value = btn.dataset.modalTerm;
+        renderGlobalSearchResults();
+        searchInputEl.focus();
+      });
+    });
+    return;
+  }
+
+  const parts = [];
+  if (traditions.length) {
+    parts.push(`
+      <div class="search-section">
+        <p class="search-section-label">Wedding Customs (${traditions.length})</p>
+        <div class="search-result-list">
+          ${traditions
+            .slice(0, 8)
+            .map((t) => {
+              const region = getRegion(t.regionId);
+              const cat = getCategory(t.categoryId);
+              return `
+                <a class="search-result-item" href="#/traditions/${encodeURIComponent(t.id)}" data-search-item>
+                  ${t.image ? `<img class="search-thumb" src="${esc(t.image)}" alt="" />` : '<span class="search-thumb search-thumb-ph"></span>'}
+                  <div class="search-result-copy">
+                    <strong>${esc(t.title)}</strong>
+                    <span>${esc(t.origin)}${cat ? ` · ${esc(cat.shortName)}` : ''}</span>
+                  </div>
+                  <span class="tag accent" style="--accent:${esc(region?.accent || 'var(--primary)')}">${esc(region?.shortName || 'Custom')}</span>
+                </a>
+              `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `);
+  }
+
+  if (guides.length) {
+    parts.push(`
+      <div class="search-section">
+        <p class="search-section-label">Ceremony Walkthroughs (${guides.length})</p>
+        <div class="search-result-list">
+          ${guides
+            .map(
+              (g) => `
+              <a class="search-result-item" href="#/guides/${encodeURIComponent(g.id)}" data-search-item>
+                ${g.image ? `<img class="search-thumb" src="${esc(g.image)}" alt="" />` : '<span class="search-thumb search-thumb-ph"></span>'}
+                <div class="search-result-copy">
+                  <strong>${esc(g.title)}</strong>
+                  <span>${g.steps.length} steps · ${esc(g.totalDuration)}</span>
+                </div>
+                <span class="tag">Guide</span>
+              </a>
+            `,
+            )
+            .join('')}
+        </div>
+      </div>
+    `);
+  }
+
+  if (categories.length) {
+    parts.push(`
+      <div class="search-section">
+        <p class="search-section-label">Categories (${categories.length})</p>
+        <div class="search-result-list">
+          ${categories
+            .map(
+              (c) => `
+              <button type="button" class="search-result-item search-result-btn" data-search-cat="${esc(c.id)}" data-search-item>
+                ${c.image ? `<img class="search-thumb" src="${esc(c.image)}" alt="" />` : '<span class="search-thumb search-thumb-ph"></span>'}
+                <div class="search-result-copy">
+                  <strong>${esc(c.name)}</strong>
+                  <span>${esc(c.examples)}</span>
+                </div>
+                <span class="tag">${c.count} customs</span>
+              </button>
+            `,
+            )
+            .join('')}
+        </div>
+      </div>
+    `);
+  }
+
+  searchResultsEl.innerHTML = parts.join('');
+  searchResultsEl.querySelectorAll('[data-search-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ui.libraryCategory = btn.dataset.searchCat;
+      ui.libraryRegion = '';
+      ui.libraryStage = '';
+      ui.libraryQ = '';
+      closeSearchModal();
+      location.hash = '#/categories';
+    });
+  });
+}
+
+function updateSearchActiveItem(items) {
+  items.forEach((el, idx) => {
+    const active = idx === searchActiveIndex;
+    el.classList.toggle('is-active', active);
+    if (active) el.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function openSearchModal(initialQuery = '') {
+  if (!searchModalEl || !searchInputEl) return;
+  lastFocusedBeforeSearch = document.activeElement;
+  searchModalEl.hidden = false;
+  document.body.classList.add('modal-open');
+  if (typeof initialQuery === 'string') {
+    searchInputEl.value = initialQuery;
+  }
+  renderGlobalSearchResults();
+  requestAnimationFrame(() => searchInputEl.focus());
+}
+
+function closeSearchModal() {
+  if (!searchModalEl || searchModalEl.hidden) return;
+  searchModalEl.hidden = true;
+  document.body.classList.remove('modal-open');
+  if (lastFocusedBeforeSearch && typeof lastFocusedBeforeSearch.focus === 'function') {
+    lastFocusedBeforeSearch.focus();
+  }
+}
+
+headerSearchBtn?.addEventListener('click', () => openSearchModal(''));
+searchCloseBtn?.addEventListener('click', () => closeSearchModal());
+searchClearBtn?.addEventListener('click', () => {
+  if (!searchInputEl) return;
+  searchInputEl.value = '';
+  renderGlobalSearchResults();
+  searchInputEl.focus();
+});
+
+searchModalEl?.addEventListener('click', (e) => {
+  if (e.target === searchModalEl) closeSearchModal();
+});
+
+searchResultsEl?.addEventListener('click', (e) => {
+  const link = e.target.closest('a[data-search-item]');
+  if (link) closeSearchModal();
+});
+
+searchInputEl?.addEventListener('input', () => renderGlobalSearchResults());
+
+searchViewAllBtn?.addEventListener('click', () => {
+  ui.libraryQ = searchInputEl?.value.trim() || '';
+  ui.libraryRegion = '';
+  ui.libraryStage = '';
+  ui.libraryCategory = '';
+  closeSearchModal();
+  if (location.hash === '#/categories') renderLibrary();
+  else location.hash = '#/categories';
+});
+
+document.addEventListener('keydown', (e) => {
+  const isModK = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
+  const targetTag = (e.target?.tagName || '').toLowerCase();
+  const isTypingField = targetTag === 'input' || targetTag === 'textarea' || targetTag === 'select';
+
+  if (isModK) {
+    e.preventDefault();
+    if (searchModalEl && !searchModalEl.hidden) closeSearchModal();
+    else openSearchModal('');
+    return;
+  }
+
+  if (e.key === '/' && !isTypingField && searchModalEl?.hidden) {
+    e.preventDefault();
+    openSearchModal('');
+    return;
+  }
+
+  if (!searchModalEl || searchModalEl.hidden) return;
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeSearchModal();
+    return;
+  }
+
+  const items = Array.from(searchResultsEl?.querySelectorAll('[data-search-item]') || []);
+  if (!items.length) return;
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    searchActiveIndex = (searchActiveIndex + 1) % items.length;
+    updateSearchActiveItem(items);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    searchActiveIndex = (searchActiveIndex - 1 + items.length) % items.length;
+    updateSearchActiveItem(items);
+  } else if (e.key === 'Enter' && searchActiveIndex >= 0 && items[searchActiveIndex]) {
+    e.preventDefault();
+    items[searchActiveIndex].click();
+  }
+});
 
 headerLogoutBtn?.addEventListener('click', () => {
   performLogout({ redirectTo: '#/login' });

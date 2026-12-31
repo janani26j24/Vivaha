@@ -145,6 +145,17 @@
         <div class="topbar-actions">
           <span class="status-chip" id="offline-chip" hidden>Offline</span>
           <button
+            class="search-trigger"
+            id="header-search"
+            type="button"
+            aria-label="Search wedding customs"
+            title="Search wedding customs (Ctrl+K or /)"
+          >
+            <svg aria-hidden="true"><use href="#i-search"></use></svg>
+            <span class="search-trigger-label">Search</span>
+            <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+          </button>
+          <button
             class="btn btn-secondary btn-sm logout-header-btn"
             id="header-logout"
             type="button"
@@ -189,6 +200,29 @@
       <a href="#/quiz" data-nav="quiz"><svg><use href="#i-spark"></use></svg><span>Quiz</span></a>
       <a href="#/profile" data-nav="profile"><svg><use href="#i-user"></use></svg><span>Profile</span></a>
     </nav>
+
+    <div class="search-modal-backdrop" id="search-modal" hidden>
+      <div class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+        <div class="search-modal-head">
+          <svg aria-hidden="true"><use href="#i-search"></use></svg>
+          <input
+            id="global-search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Search customs, rituals, origins, symbols (e.g. Saptapadi, Nikah, tea)…"
+            aria-label="Search all wedding customs, guides, and categories"
+          />
+          <button class="search-clear-btn" id="global-search-clear" type="button" aria-label="Clear search" hidden>×</button>
+          <button class="btn btn-secondary btn-sm" id="search-modal-close" type="button">Esc</button>
+        </div>
+        <div class="search-modal-title-sr" id="search-modal-title">Search KnotLore</div>
+        <div class="search-modal-body" id="global-search-results"></div>
+        <div class="search-modal-foot">
+          <span class="search-hint">↑↓ Navigate · Enter Open · Esc Close</span>
+          <button class="link-more search-view-all" id="search-view-all" type="button">View all in Categories →</button>
+        </div>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
     <script src="/app.js" type="module"></script>
