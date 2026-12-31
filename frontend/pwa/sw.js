@@ -1,5 +1,5 @@
 const SHELL_CACHE = 'knotlore-shell-v15';
-const API_CACHE = 'knotlore-api-v7';
+const API_CACHE = 'knotlore-api-v8';
 
 const SHELL_ASSETS = [
   '/',

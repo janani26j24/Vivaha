@@ -36,7 +36,7 @@ test('health and bundle expose valid counts across all datasets', async () => {
     assert.equal(health.counts.categories, 6);
     assert.equal(health.counts.traditions, 48);
     assert.equal(health.counts.ceremonyGuides, 6);
-    assert.equal(health.counts.quizzes, 30);
+    assert.equal(health.counts.quizzes, 48);
     assert.equal(health.counts.scenarios, 12);
 
     const bundleRes = await fetch(`${ctx.baseUrl}/api/bundle`);
@@ -131,7 +131,12 @@ test('quizzes and scenarios endpoints return valid educational content', async (
     const qRes = await fetch(`${ctx.baseUrl}/api/quizzes?region=europe-nordic`);
     const qBody = await qRes.json();
     assert.equal(qRes.status, 200);
-    assert.equal(qBody.count, 5);
+    assert.equal(qBody.count, 7);
+
+    const allQuizzesRes = await fetch(`${ctx.baseUrl}/api/quizzes`);
+    const allQuizzesBody = await allQuizzesRes.json();
+    assert.equal(allQuizzesBody.count, 48);
+    assert.ok(allQuizzesBody.quizzes.every((q) => Array.isArray(q.options) && q.options.length === 4));
 
     const scRes = await fetch(`${ctx.baseUrl}/api/scenarios`);
     const scBody = await scRes.json();

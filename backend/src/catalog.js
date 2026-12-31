@@ -114,8 +114,8 @@ export function loadCatalog(dataDir) {
     if (!traditionMap.has(q.traditionId)) {
       throw new Error(`Quiz "${q.id}" references unknown tradition "${q.traditionId}"`);
     }
-    if (!Array.isArray(q.options) || q.options.length < 2) {
-      throw new Error(`Quiz "${q.id}" must have at least 2 options`);
+    if (!Array.isArray(q.options) || q.options.length !== 4) {
+      throw new Error(`Quiz "${q.id}" must have exactly 4 options`);
     }
     if (!Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex >= q.options.length) {
       throw new Error(`Quiz "${q.id}" has out-of-range answerIndex`);

@@ -418,5 +418,257 @@
     ],
     "answerIndex": 1,
     "explanation": "The playful nose tug melts nerves and warmly reminds the groom to remain humble and cherishing in his new family."
+  },
+  {
+    "id": "q-mehendi-initials",
+    "regionId": "south-asia",
+    "traditionId": "mehendi-night",
+    "question": "What playful keepsake detail do henna artists often hide inside a bride’s Mehendi design?",
+    "options": [
+      "The date of the next monsoon season",
+      "Her partner’s initials for a wedding-night search game",
+      "The guest seating chart numbers",
+      "The caterer’s spice list"
+    ],
+    "answerIndex": 1,
+    "explanation": "Artists lovingly tuck the partner’s initials into the paisley or lotus artwork, turning the evening into a joyful search game."
+  },
+  {
+    "id": "q-baraat-milni",
+    "regionId": "south-asia",
+    "traditionId": "baraat-procession",
+    "question": "What happens during the “milni” moment when a Baraat procession reaches the venue gate?",
+    "options": [
+      "Guests quietly disperse for an hour",
+      "Elders from both families embrace and exchange flower garlands",
+      "The musicians lock away the drums outside",
+      "The groom runs a footrace around the courtyard"
+    ],
+    "answerIndex": 1,
+    "explanation": "Milni formally welcomes both extended families together through warm embraces, sweets, and garland exchanges."
+  },
+  {
+    "id": "q-henna-night-candles",
+    "regionId": "mediterranean-middle-east",
+    "traditionId": "henna-night",
+    "question": "During a traditional Laylat al-Henna (Henna Night), what do glowing candles carried on the henna tray symbolize?",
+    "options": [
+      "Illuminating a bright, safe path forward for the new home",
+      "A countdown to the midnight fireworks",
+      "Heating the spice tea beside the stage",
+      "Keeping the garden musicians in time"
+    ],
+    "answerIndex": 0,
+    "explanation": "Candles honor warmth, protection, and blessing (baraka) lighting the couple’s next chapter."
+  },
+  {
+    "id": "q-ethiopian-coffee",
+    "regionId": "sub-saharan-africa",
+    "traditionId": "ethiopian-melse",
+    "question": "At an Ethiopian or Eritrean Melse homecoming, how many ceremonial rounds of roasted coffee are traditionally poured?",
+    "options": [
+      "One quick espresso shot",
+      "Two chilled glasses",
+      "Three fragrant rounds, each carrying a blessing",
+      "Five spiced rounds at sunrise"
+    ],
+    "answerIndex": 2,
+    "explanation": "The traditional three-round coffee ceremony invites unhurried warmth, hospitality, and deep conversation across both families."
+  },
+  {
+    "id": "q-norwegian-spangles",
+    "regionId": "europe-nordic",
+    "traditionId": "norwegian-crown",
+    "question": "Why are tiny dangling silver spangles attached around a Norwegian Brudekrone bridal crown?",
+    "options": [
+      "To create a soft musical chime symbolizing joy and protection",
+      "To clip the wedding program onto the hair",
+      "To measure wind direction on fjords",
+      "To keep flowers weighed down during dinner"
+    ],
+    "answerIndex": 0,
+    "explanation": "Historically lent by local parishes, the crown’s shimmering pendants chimed softly to celebrate joy and keep misfortune away."
+  },
+  {
+    "id": "q-tornaboda-purpose",
+    "regionId": "americas-caribbean",
+    "traditionId": "la-tornaboda",
+    "question": "What is the main spirit of “La Tornaboda” held the day after a Latin American wedding?",
+    "options": [
+      "A strict black-tie rehearsal for formal portraits",
+      "A relaxed, cozy gathering with comforting soup and storytelling",
+      "A silent morning hike before breakfast",
+      "An auction of leftover centerpieces"
+    ],
+    "answerIndex": 1,
+    "explanation": "Guests return comfortably dressed for steaming bowls of pozole, tamales, or broth—turning two wedding parties into lasting friends."
+  },
+  {
+    "id": "q-ganesh-puja-purpose",
+    "regionId": "south-asia",
+    "traditionId": "ganesh-puja",
+    "question": "Why do Hindu wedding celebrations traditionally begin with Ganesh Puja?",
+    "options": [
+      "To announce the dinner menu aloud",
+      "To honor Lord Ganesha, remover of obstacles, inviting harmony",
+      "To test the volume of the reception speakers",
+      "To divide guests into two dancing teams"
+    ],
+    "answerIndex": 1,
+    "explanation": "Invoking Ganesha invites calm wisdom, smooth celebrations, and auspicious beginnings for both households."
+  },
+  {
+    "id": "q-kanyadaan-spirit",
+    "regionId": "south-asia",
+    "traditionId": "kanyadaan",
+    "question": "During Kanyadaan, what do the bride’s parents place together with sacred water and betel leaves?",
+    "options": [
+      "A ribbon tied around two silver flutes",
+      "Their daughter’s hand into her partner’s palm with blessings of care",
+      "A handwritten map of the honeymoon city",
+      "A pair of porcelain teacups"
+    ],
+    "answerIndex": 1,
+    "explanation": "Parents entrust love, trust, and shared stewardship between both families—honoring decades of care and mutual respect."
+  },
+  {
+    "id": "q-sangeet-meaning",
+    "regionId": "south-asia",
+    "traditionId": "sangeet-night",
+    "question": "What does the word “Sangeet” literally mean?",
+    "options": [
+      "Golden lantern",
+      "Sung together",
+      "Sweet harvest",
+      "Silent promise"
+    ],
+    "answerIndex": 1,
+    "explanation": "“Sangeet” means “sung together,” reflecting an exuberant evening where both families bond through folk songs, skits, and dances."
+  },
+  {
+    "id": "q-unity-candle-tapers",
+    "regionId": "americas-caribbean",
+    "traditionId": "unity-candle-ceremony",
+    "question": "In a Christian Unity Candle ceremony, what do the two slender outer taper candles represent?",
+    "options": [
+      "Each partner’s individuality and loving upbringing",
+      "The first and last songs of the reception",
+      "The venue’s morning and evening hours",
+      "Guests traveling from north and south"
+    ],
+    "answerIndex": 0,
+    "explanation": "The two individual flames combine to light one central pillar candle, expressing a new shared home lit by warmth and faith."
+  },
+  {
+    "id": "q-church-bells-role",
+    "regionId": "europe-nordic",
+    "traditionId": "church-processional-bells",
+    "question": "Why do church bells joyfully ring out as newlyweds step outside after a Christian ceremony?",
+    "options": [
+      "To remind the caterer to chill the fruitcake",
+      "To publicly announce the marriage with celebration and blessing",
+      "To cue guests to swap seats inside",
+      "To signal the end of organ tuning"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pealing bells have announced joyful marriages across communities for centuries, welcoming the couple into their new chapter."
+  },
+  {
+    "id": "q-christian-cake-cut",
+    "regionId": "americas-caribbean",
+    "traditionId": "christian-reception-cake-toast",
+    "question": "What does jointly cutting the first slice of tiered wedding cake symbolize at a reception?",
+    "options": [
+      "Deciding which family travels home first",
+      "The couple’s first cooperative gesture feeding one another with care",
+      "Checking whether the icing survived the trip",
+      "Ending all speeches permanently"
+    ],
+    "answerIndex": 1,
+    "explanation": "Holding the knife together celebrates partnership, sweetness, and mutual care as married hosts."
+  },
+  {
+    "id": "q-dholki-instrument",
+    "regionId": "south-asia",
+    "traditionId": "dholki-mehndi",
+    "question": "Which traditional instrument anchors the singing and laughter of a South Asian Dholki night?",
+    "options": [
+      "A double-sided barrel drum called a dholak",
+      "A brass French horn",
+      "A vertical wooden flute",
+      "A concert grand piano"
+    ],
+    "answerIndex": 0,
+    "explanation": "Relatives gather around the rhythmic two-sided dholak drum singing folk songs (tappe) and offering henna leaf blessings."
+  },
+  {
+    "id": "q-rukhsati-canopy",
+    "regionId": "south-asia",
+    "traditionId": "rukhsati-farewell",
+    "question": "During a South Asian Muslim Rukhsati farewell, what is often gently held overhead as the couple departs?",
+    "options": [
+      "A folded paper umbrella painted with doves",
+      "A cloth-wrapped copy of the Holy Quran as a prayer for guidance",
+      "A woven bamboo fishing net",
+      "A tray of unlit beeswax candles"
+    ],
+    "answerIndex": 1,
+    "explanation": "Walking beneath the Quran (“Quran ke saye mein”) invokes mercy, divine guidance, and safe shelter over the new marriage."
+  },
+  {
+    "id": "q-aarsi-mushaf-object",
+    "regionId": "south-asia",
+    "traditionId": "aarsi-mushaf",
+    "question": "In the poetic Aarsi Mushaf custom, how do the newlyweds share their first joyful glance?",
+    "options": [
+      "Through a hand mirror placed beside an open Quran under a silk veil",
+      "From opposite ends of a long banquet hall",
+      "By waving colored ribbons across a courtyard",
+      "While balancing clay cups on their palms"
+    ],
+    "answerIndex": 0,
+    "explanation": "Looking down into an ornate mirror together symbolizes reflection, clarity, and seeing one’s true self in a partner."
+  },
+  {
+    "id": "q-tamil-oonjal-meaning",
+    "regionId": "south-asia",
+    "traditionId": "tamil-oonjal",
+    "question": "What does the gentle swaying motion of the flower-decked Tamil Oonjal swing represent?",
+    "options": [
+      "Counting how many relatives brought gifts",
+      "Staying steady and supportive through life’s ups and downs",
+      "Deciding which side sits closest to the stage",
+      "Cooling down the jasmine garlands"
+    ],
+    "answerIndex": 1,
+    "explanation": "As elders sing calming laali songs, the rhythmic swing reminds the couple to move smoothly together through every season."
+  },
+  {
+    "id": "q-antarpat-veil",
+    "regionId": "south-asia",
+    "traditionId": "maharashtrian-antarpat",
+    "question": "Who traditionally holds the silk Antarpat veil between the bride and groom during Maharashtrian mangalashtak verses?",
+    "options": [
+      "The youngest cousins dressed as ring bearers",
+      "The maternal uncles (mamas)",
+      "The reception photographers",
+      "The wedding band musicians"
+    ],
+    "answerIndex": 1,
+    "explanation": "Maternal uncles hold the painted silk veil until the final “Shubh Mangal Savdhan!” verse, dropping it amid showers of akshata rice."
+  },
+  {
+    "id": "q-punjabi-chooda-giver",
+    "regionId": "south-asia",
+    "traditionId": "punjabi-chooda-kaleere",
+    "question": "Which relative traditionally slips the milk-purified red and ivory Chooda bangles onto a Punjabi bride’s wrists?",
+    "options": [
+      "Her maternal uncle (mama)",
+      "The neighborhood florist",
+      "The groom’s college roommate",
+      "The banquet hall manager"
+    ],
+    "answerIndex": 0,
+    "explanation": "The maternal uncle (mama) presents the chooda bangles as a tender blessing of vitality, love, and lifelong maternal family warmth."
   }
 ]
